@@ -16,7 +16,7 @@ export function LocaleToggle({ className = '' }: LocaleToggleProps) {
       type="button"
       lang={next}
       onClick={() => changeLocale(next)}
-      className={`rounded-lg px-2 py-1 text-sm font-semibold text-sub hover:bg-secondary hover:text-primary ${className}`}
+      className={`grid h-8 min-w-8 place-items-center px-1 font-pixel text-base leading-none text-ink hover:text-primary ${className}`}
     >
       {/* 음성으로 보이는 글자("EN")를 말해도 찾을 수 있게 이름에 보이는 글자를 그대로 넣는다(KWCAG 6.5.3) */}
       {SITE_LOCALE_SHORT[next]}

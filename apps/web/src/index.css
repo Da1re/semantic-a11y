@@ -19,11 +19,20 @@
   font-display: swap;
 }
 
+/* Silkscreen(SIL OFL 1.1, public/fonts/silkscreen/OFL.txt): 헤더 언어 버튼의 픽셀 글자. 라틴 글자만 있어 3.5KB */
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('/fonts/silkscreen/silkscreen-regular-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* 글자에 쓰는 짝은 모두 4.5:1 이상(종이 위 글자 14.4, 보조 글자 6.7, 코코아 위 흰 글자 8.5) */
 @theme {
   /* 읽고 고치는 본문은 또렷한 Pretendard, 첫인상을 만드는 제목·메뉴·버튼만 HS활공굴림(display) */
   --font-sans: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
   --font-display: 'HSHwalgongGulim', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  --font-pixel: 'Silkscreen', 'HSHwalgongGulim', ui-monospace, monospace;
 
   --color-paper: #fffaf2;
   --color-surface: #ffffff;
