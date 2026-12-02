@@ -3,7 +3,6 @@ import { CiSection } from './ci';
 import { DocSection, PageToc } from './doc';
 import { McpSection } from './mcp';
 import { OptionsSection } from './options';
-import { PrebuildNotice } from './prebuild-notice';
 import { QuickSection } from './quick';
 import { ResultsSection } from './results';
 import { StartHeader } from './start-header';
@@ -42,9 +41,6 @@ export function StartPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       <StartHeader />
-      <div className="mt-8">
-        <PrebuildNotice />
-      </div>
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,46em)_16rem] lg:gap-12">
         {/* 폰에서 차례가 본문보다 먼저 보이고 읽히도록 앞에 두고, 넓은 화면에서만 오른쪽으로 보낸다 */}
         <div className="lg:sticky lg:top-6 lg:order-last lg:self-start">

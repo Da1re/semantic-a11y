@@ -4,9 +4,9 @@ import { CodeBlock, DocSubheading, InlineCode } from '../doc';
 import { McpFlow } from './mcp-flow';
 
 const CLIENTS = [
-  { name: 'Claude Code', command: 'claude mcp add semantic-a11y -- npx -y semantic-a11y mcp' },
-  { name: 'OpenAI Codex CLI', command: 'codex mcp add semantic-a11y -- npx -y semantic-a11y mcp' },
-  { name: 'GitHub Copilot CLI', command: 'copilot mcp add semantic-a11y -- npx -y semantic-a11y mcp' },
+  { name: 'Claude Code', command: 'claude mcp add semantic-a11y -- npx -y @dalre/semantic-a11y mcp' },
+  { name: 'OpenAI Codex CLI', command: 'codex mcp add semantic-a11y -- npx -y @dalre/semantic-a11y mcp' },
+  { name: 'GitHub Copilot CLI', command: 'copilot mcp add semantic-a11y -- npx -y @dalre/semantic-a11y mcp' },
 ] as const;
 
 interface McpMessages {
@@ -73,7 +73,7 @@ export function McpSection() {
         <CodeBlock key={client.name} caption={client.name} code={client.command} />
       ))}
       <p>{messages.team}</p>
-      <CodeBlock caption={messages.teamCaption} code="claude mcp add --scope project semantic-a11y -- npx -y semantic-a11y mcp" />
+      <CodeBlock caption={messages.teamCaption} code="claude mcp add --scope project semantic-a11y -- npx -y @dalre/semantic-a11y mcp" />
       <p>{messages.ask}</p>
       <DocSubheading>{messages.flowTitle}</DocSubheading>
       <McpFlow />

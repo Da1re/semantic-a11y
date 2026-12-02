@@ -35,7 +35,7 @@ const MESSAGES: Record<SiteLocale, OptionsMessages> = {
     ],
     help: (
       <>
-        전체 옵션은 <InlineCode>npx semantic-a11y --help</InlineCode>로 볼 수 있어요.
+        전체 옵션은 <InlineCode>npx @dalre/semantic-a11y --help</InlineCode>로 볼 수 있어요.
       </>
     ),
   },
@@ -63,7 +63,7 @@ const MESSAGES: Record<SiteLocale, OptionsMessages> = {
     ],
     help: (
       <>
-        See all options with <InlineCode>npx semantic-a11y --help</InlineCode>.
+        See all options with <InlineCode>npx @dalre/semantic-a11y --help</InlineCode>.
       </>
     ),
   },

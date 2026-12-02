@@ -16,7 +16,7 @@ jobs:
           node-version: 22
       - run: npm ci && npm run build
       - run: npx playwright install chrome
-      - run: npx semantic-a11y ./dist --judge none
+      - run: npx @dalre/semantic-a11y ./dist --judge none
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -80,7 +80,7 @@ export function CiSection() {
       <CodeBlock caption=".github/workflows/a11y.yml" code={WORKFLOW} />
       <DocSubheading>{messages.aiTitle}</DocSubheading>
       <p>{messages.ai}</p>
-      <CodeBlock caption={messages.aiCaption} code="ANTHROPIC_API_KEY=... npx semantic-a11y http://localhost:5173" />
+      <CodeBlock caption={messages.aiCaption} code="ANTHROPIC_API_KEY=... npx @dalre/semantic-a11y http://localhost:5173" />
       <ul className="list-disc space-y-1.5 pl-5">
         {messages.notes.map((note) => (
           <li key={note}>{note}</li>
