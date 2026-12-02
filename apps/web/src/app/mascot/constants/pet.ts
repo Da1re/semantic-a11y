@@ -11,7 +11,7 @@ export const PET_KINDS = Object.values(PET_KIND);
 
 export const PET_NAME: Record<PetKind, { ko: string; en: string }> = {
   rabbit: { ko: '아롱이', en: 'Arong' },
-  bear: { ko: '모롱이', en: 'Morong' },
+  bear: { ko: '모룽이', en: 'Morung' },
   cat: { ko: '미옹이', en: 'Miong' },
   dog: { ko: '누룽이', en: 'Nurung' },
 };

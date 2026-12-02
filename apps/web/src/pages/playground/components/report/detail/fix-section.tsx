@@ -19,7 +19,7 @@ export function FixSection({ fix }: FixSectionProps) {
   return (
     <div className="grid gap-2">
       <CodeBlock label={messages.before} code={fix.before} />
-      {/* 고친 코드는 모롱이 민트 바탕으로 지금 코드와 구분한다. 공용 CodeBlock의 props는 그대로 두고 감싸서 바꾼다 */}
+      {/* 고친 코드는 모룽이 민트 바탕으로 지금 코드와 구분한다. 공용 CodeBlock의 props는 그대로 두고 감싸서 바꾼다 */}
       <div className="[&_pre]:bg-bear [&_pre]:inset-ring-0">
         <CodeBlock label={messages.after} code={fix.after} />
       </div>
