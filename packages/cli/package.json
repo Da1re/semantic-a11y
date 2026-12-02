@@ -1,0 +1,44 @@
+{
+  "name": "semantic-a11y",
+  "version": "0.1.0",
+  "description": "규칙 엔진이 통과시킨 접근성 문제까지 AI 판정과 키보드 실측으로 찾는 CLI·MCP 서버 (KWCAG 2.2·WCAG)",
+  "type": "module",
+  "bin": {
+    "semantic-a11y": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Da1re/semantic-a11y.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/Da1re/semantic-a11y/tree/main/packages/cli#readme",
+  "keywords": ["accessibility", "a11y", "kwcag", "wcag", "axe-core", "keyboard", "cli", "mcp"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "axe-core": "^4.14.0",
+    "playwright-core": "^1.65.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@semantic-a11y/core": "workspace:*",
+    "@types/node": "^26.6.5",
+    "eslint": "^10.13.0",
+    "globals": "^17.13.0",
+    "rolldown": "~1.2.14",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.2"
+  }
+}

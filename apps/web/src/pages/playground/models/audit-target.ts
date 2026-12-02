@@ -1,6 +1,8 @@
-import type { LlmProviderId } from '../constants/llm-provider';
+import { fingerprint } from '@semantic-a11y/core';
+import type { LlmProviderId } from '@semantic-a11y/core';
+
 import type { SampleId } from '../constants/sample';
-import { fingerprint } from '../engine/fingerprint';
+
 import type { AuditFormValues } from './audit-form';
 
 /** 점검할 때 쓸 모델. API 키는 담지 않는다(점검 대상이 그대로 queryKey가 되므로) */

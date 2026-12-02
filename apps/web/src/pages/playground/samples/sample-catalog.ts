@@ -1,6 +1,6 @@
 import type { SampleId } from '../constants/sample';
-import type { RawJudgementFile } from '../engine/judge/mock-judge';
-import type { ExpectedLabel } from '../models/evaluate-judgements';
+import type { RawJudgementFile, ExpectedLabel } from '@semantic-a11y/core';
+
 import noticeExpected from './notice/expected.json';
 import noticeJudgements from './notice/judgements.json';
 import noticeHtml from './notice/page.html?raw';

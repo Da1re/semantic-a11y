@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>목차·카드 시험 페이지 | keyboard.example</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2937; }
+    a { color: #1d4ed8; }
+    :focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+    .toc { position: fixed; top: 0; bottom: 0; left: 0; width: 200px; overflow: auto; border-right: 1px solid #d1d5db; }
+    .toc ul { margin: 0; padding: 8px 16px; list-style: none; }
+    .toc li { padding: 6px 0; }
+    main { margin-left: 216px; padding: 16px; }
+    .slider { overflow: hidden; max-width: 600px; }
+    .track { display: flex; gap: 16px; }
+    .card { display: block; box-sizing: border-box; width: 160px; padding: 16px; color: #111827; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); }
+    .card:focus-visible { outline: 3px solid #1d4ed8; outline-offset: -3px; }
+    section { min-height: 120px; }
+    /* 좁은 화면에서는 흔히 목차를 고정에서 풀어 본문 위에 둔다 */
+    @media (max-width: 600px) {
+      .toc { position: static; width: auto; border-right: 0; border-bottom: 1px solid #d1d5db; }
+      main { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 정상 짝: 화면에 고정된 목차가 스스로 스크롤된다. 끝에 걸친 링크의 초점 표시가 잠깐 잘리는 것은 목차를 스크롤해 볼 수 있어 결함이 아니다 -->
+  <nav class="toc" aria-label="문서 목차">
+    <ul>
+      <li><a href="#part-1" id="toc-1">문서 1</a></li>
+      <li><a href="#part-2" id="toc-2">문서 2</a></li>
+      <li><a href="#part-3" id="toc-3">문서 3</a></li>
+      <li><a href="#part-4" id="toc-4">문서 4</a></li>
+      <li><a href="#part-5" id="toc-5">문서 5</a></li>
+      <li><a href="#part-6" id="toc-6">문서 6</a></li>
+      <li><a href="#part-7" id="toc-7">문서 7</a></li>
+      <li><a href="#part-8" id="toc-8">문서 8</a></li>
+      <li><a href="#part-9" id="toc-9">문서 9</a></li>
+      <li><a href="#part-10" id="toc-10">문서 10</a></li>
+      <li><a href="#part-11" id="toc-11">문서 11</a></li>
+      <li><a href="#part-12" id="toc-12">문서 12</a></li>
+      <li><a href="#part-13" id="toc-13">문서 13</a></li>
+      <li><a href="#part-14" id="toc-14">문서 14</a></li>
+      <li><a href="#part-15" id="toc-15">문서 15</a></li>
+      <li><a href="#part-16" id="toc-16">문서 16</a></li>
+      <li><a href="#part-17" id="toc-17">문서 17</a></li>
+      <li><a href="#part-18" id="toc-18">문서 18</a></li>
+      <li><a href="#part-19" id="toc-19">문서 19</a></li>
+      <li><a href="#part-20" id="toc-20">문서 20</a></li>
+      <li><a href="#part-21" id="toc-21">문서 21</a></li>
+      <li><a href="#part-22" id="toc-22">문서 22</a></li>
+      <li><a href="#part-23" id="toc-23">문서 23</a></li>
+      <li><a href="#part-24" id="toc-24">문서 24</a></li>
+      <li><a href="#part-25" id="toc-25">문서 25</a></li>
+      <li><a href="#part-26" id="toc-26">문서 26</a></li>
+      <li><a href="#part-27" id="toc-27">문서 27</a></li>
+      <li><a href="#part-28" id="toc-28">문서 28</a></li>
+      <li><a href="#part-29" id="toc-29">문서 29</a></li>
+      <li><a href="#part-30" id="toc-30">문서 30</a></li>
+    </ul>
+  </nav>
+  <main>
+    <h1>문서</h1>
+    <!-- 정상 짝: 카드의 장식 그림자는 overflow: hidden 슬라이더에서 잘려도 초점 표시가 아니다(초점 표시는 안쪽 outline) -->
+    <div class="slider">
+      <div class="track">
+        <a class="card" href="#part-1" id="card-1">추천 1</a>
+        <a class="card" href="#part-2" id="card-2">추천 2</a>
+        <a class="card" href="#part-3" id="card-3">추천 3</a>
+      </div>
+    </div>
+    <section id="part-1"><h2>절 1</h2><p>본문 내용입니다.</p></section>
+    <section id="part-2"><h2>절 2</h2><p>본문 내용입니다.</p></section>
+    <section id="part-3"><h2>절 3</h2><p>본문 내용입니다.</p></section>
+    <section id="part-4"><h2>절 4</h2><p>본문 내용입니다.</p></section>
+    <section id="part-5"><h2>절 5</h2><p>본문 내용입니다.</p></section>
+    <section id="part-6"><h2>절 6</h2><p>본문 내용입니다.</p></section>
+    <section id="part-7"><h2>절 7</h2><p>본문 내용입니다.</p></section>
+    <section id="part-8"><h2>절 8</h2><p>본문 내용입니다.</p></section>
+    <section id="part-9"><h2>절 9</h2><p>본문 내용입니다.</p></section>
+    <section id="part-10"><h2>절 10</h2><p>본문 내용입니다.</p></section>
+    <section id="part-11"><h2>절 11</h2><p>본문 내용입니다.</p></section>
+    <section id="part-12"><h2>절 12</h2><p>본문 내용입니다.</p></section>
+    <section id="part-13"><h2>절 13</h2><p>본문 내용입니다.</p></section>
+    <section id="part-14"><h2>절 14</h2><p>본문 내용입니다.</p></section>
+    <section id="part-15"><h2>절 15</h2><p>본문 내용입니다.</p></section>
+    <section id="part-16"><h2>절 16</h2><p>본문 내용입니다.</p></section>
+    <section id="part-17"><h2>절 17</h2><p>본문 내용입니다.</p></section>
+    <section id="part-18"><h2>절 18</h2><p>본문 내용입니다.</p></section>
+    <section id="part-19"><h2>절 19</h2><p>본문 내용입니다.</p></section>
+    <section id="part-20"><h2>절 20</h2><p>본문 내용입니다.</p></section>
+    <section id="part-21"><h2>절 21</h2><p>본문 내용입니다.</p></section>
+    <section id="part-22"><h2>절 22</h2><p>본문 내용입니다.</p></section>
+    <section id="part-23"><h2>절 23</h2><p>본문 내용입니다.</p></section>
+    <section id="part-24"><h2>절 24</h2><p>본문 내용입니다.</p></section>
+    <section id="part-25"><h2>절 25</h2><p>본문 내용입니다.</p></section>
+    <section id="part-26"><h2>절 26</h2><p>본문 내용입니다.</p></section>
+    <section id="part-27"><h2>절 27</h2><p>본문 내용입니다.</p></section>
+    <section id="part-28"><h2>절 28</h2><p>본문 내용입니다.</p></section>
+    <section id="part-29"><h2>절 29</h2><p>본문 내용입니다.</p></section>
+    <section id="part-30"><h2>절 30</h2><p>본문 내용입니다.</p></section>
+  </main>
+</body>
+</html>

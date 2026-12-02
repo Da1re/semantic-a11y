@@ -1,4 +1,4 @@
-import type { Fix } from '../../../engine/types';
+import type { Fix } from '@semantic-a11y/core';
 import { CodeBlock } from './code-block';
 import { CopyFixButton } from './copy-fix-button';
 

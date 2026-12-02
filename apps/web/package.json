@@ -11,6 +11,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@semantic-a11y/core": "workspace:*",
     "@tanstack/react-query": "^5.104.4",
     "axe-core": "^4.14.0",
     "dompurify": "^3.4.17",

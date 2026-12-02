@@ -1,9 +1,9 @@
 import { useId, type KeyboardEvent } from 'react';
-import { JUDGED_BY_LABEL } from '../../constants/judged-by';
-import { SEVERITY_LABEL, type Severity } from '../../constants/severity';
-import type { Violation } from '../../engine/types';
+import { JUDGED_BY_LABEL, SEVERITY_LABEL, type Severity, toViolationTitle } from '@semantic-a11y/core';
+import type { Violation } from '@semantic-a11y/core';
+
 import { toNextIndex } from '../../models/list-navigation';
-import { toViolationTitle } from '../../models/violation-text';
+
 import { usePlaygroundStore } from '../../store/use-playground-store';
 import { ViolationDetail } from './detail/violation-detail';
 import { ReviewBadge } from './review-badge';

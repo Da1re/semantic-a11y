@@ -1,6 +1,6 @@
 import type { SampleId } from '../constants/sample';
 import { applyFixes } from '../engine/apply-fixes';
-import type { Fix } from '../engine/types';
+import type { Fix } from '@semantic-a11y/core';
 import { SAMPLE_CATALOG } from './sample-catalog';
 
 // 첫 점검 결과에 의존하지 않도록 고칠 목록을 샘플의 판정 파일에서 바로 만든다

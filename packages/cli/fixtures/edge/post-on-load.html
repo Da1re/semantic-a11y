@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>POST를 보내는 페이지 | edge.example</title>
+</head>
+<body>
+  <main>
+    <h1>불러올 때 저장 요청을 보내는 페이지</h1>
+    <p id="status">불러오는 중</p>
+  </main>
+  <script>
+    // CLI가 GET이 아닌 요청을 막고 그 수를 리포트에 적는지 확인한다
+    fetch('/api/save', { method: 'POST', body: '{}' })
+      .then(() => { document.getElementById('status').textContent = '저장됨'; })
+      .catch(() => { document.getElementById('status').textContent = '저장 요청이 막힘'; });
+  </script>
+</body>
+</html>

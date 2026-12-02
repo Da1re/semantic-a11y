@@ -22,7 +22,7 @@ export function ExportActions() {
           Markdown 내려받기
         </button>
         <button type="button" onClick={printPdf} className={BUTTON_CLASS}>
-          PDF로 인쇄
+          PDF로 인쇄(새 창)
         </button>
       </div>
       <p role="status" className="mt-2 text-sm text-slate-700">

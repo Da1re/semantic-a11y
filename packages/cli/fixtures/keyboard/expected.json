@@ -1,0 +1,13 @@
+[
+  { "id": "kbd-01", "selector": "#skip-link", "kwcag": "6.4.1", "judgedBy": "keyboard", "answer": "fail", "note": "건너뛰기 뒤 초점이 본문이 아니라 고정 점 메뉴로 감" },
+  { "id": "kbd-02", "selector": "#row-delete", "kwcag": "5.3.2", "judgedBy": "keyboard", "answer": "fail", "note": "삭제 버튼이 order로 뒤에 보이는데 먼저 초점을 받음" },
+  { "id": "kbd-03", "selector": "#cancel-btn", "kwcag": "5.3.2", "judgedBy": "keyboard", "answer": "fail", "note": "모바일에서만 column-reverse로 Tab이 위로 감" },
+  { "id": "kbd-04", "selector": "#dot-1", "kwcag": "5.3.2", "judgedBy": "keyboard", "answer": "fail", "note": "고정 점 메뉴가 DOM 맨 끝" },
+  { "id": "kbd-05", "selector": "#side-last", "kwcag": "5.3.2", "judgedBy": "keyboard", "answer": "pass", "note": "2단 배치에서 오른쪽 단 위쪽으로 가는 정상 순서" },
+  { "id": "kbd-06", "selector": "#no-outline-btn", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "fail", "note": "outline을 지우고 다른 초점 표시가 없음" },
+  { "id": "kbd-07", "selector": "#fake-fixed-btn", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "fail", "note": "초점 테두리 클래스를 뒤 규칙이 !important로 지움" },
+  { "id": "kbd-08", "selector": "#scroll-last", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "fail", "note": "스크롤 영역 끝 버튼의 초점 표시가 아래쪽에서 잘림" },
+  { "id": "kbd-09", "selector": "#card-delete", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "fail", "note": "모바일에서만 overflow: hidden 카드 끝에서 초점 표시가 잘림" },
+  { "id": "kbd-10", "selector": "#good-btn", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "pass", "note": "초점 때 점선 테두리가 보임" },
+  { "id": "kbd-11", "selector": "#within-btn", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "pass", "note": "자기 스타일은 그대로지만 감싼 상자의 :focus-within 테두리가 화면에 보임" }
+]

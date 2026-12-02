@@ -1,4 +1,4 @@
-import { REPORT_LOCALE, REPORT_LOCALE_LABEL } from '../../constants/report-locale';
+import { REPORT_LOCALE, REPORT_LOCALE_LABEL } from '@semantic-a11y/core';
 import { usePlaygroundStore } from '../../store/use-playground-store';
 
 export function ReportLocaleToggle() {

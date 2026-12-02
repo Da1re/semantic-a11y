@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { LLM_MODEL_PRESET } from '../../../constants/llm-provider';
+import { LLM_MODEL_PRESET } from '@semantic-a11y/core';
 import { CUSTOM_MODEL, type AiConnectionFormValues } from '../../../models/ai-connection';
 
 export function ModelField() {

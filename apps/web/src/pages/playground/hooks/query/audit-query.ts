@@ -1,11 +1,9 @@
-import { LLM_PROVIDER } from '../../constants/llm-provider';
+import { LLM_PROVIDER, createDisconnectedJudge, LlmError, createMockJudge } from '@semantic-a11y/core';
+import type { AuditReport, Judge } from '@semantic-a11y/core';
+
 import type { SampleId } from '../../constants/sample';
 import { auditHtml } from '../../engine/audit-html';
-import { createDisconnectedJudge } from '../../engine/judge/disconnected-judge';
-import type { Judge } from '../../engine/judge/judge';
-import { LlmError } from '../../engine/judge/llm-error';
-import { createMockJudge } from '../../engine/judge/mock-judge';
-import type { AuditReport } from '../../engine/types';
+
 import type { AiConnection } from '../../models/ai-connection';
 import type { AuditTarget, LlmTarget } from '../../models/audit-target';
 import { SAMPLE_CATALOG, toFixedSampleHtml } from '../../samples';
@@ -29,13 +27,13 @@ async function createConnectedJudge(llm: LlmTarget, connection: AiConnection | n
     throw new LlmError('AI 연결이 끊겼거나 바뀌었습니다. AI 연결을 확인한 뒤 다시 점검해 주세요.');
   }
   // 기준서·제공자 어댑터는 AI를 연결한 사람만 쓰므로 첫 화면 번들에 넣지 않고 이때 불러온다
-  const { createLlmJudge } = await import('../../engine/judge/llm-judge');
+  const { createLlmJudge } = await import('@semantic-a11y/core/llm-judge');
   return createLlmJudge({ provider, model: llm.model, vision: llm.vision, apiKey: connection.apiKey });
 }
 
 // 내 AI는 키가 필요 없어서 연결 상태와 상관없이 점검 대상에 담긴 답만으로 다시 만들 수 있다
 async function createManualJudgeFor(llm: LlmTarget): Promise<Judge> {
-  const { createManualJudge } = await import('../../engine/judge/manual/manual-judge');
+  const { createManualJudge } = await import('@semantic-a11y/core/manual-judge');
   return createManualJudge({ vision: llm.vision, response: llm.response });
 }
 

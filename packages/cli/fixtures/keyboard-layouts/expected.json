@@ -1,0 +1,4 @@
+[
+  { "id": "lay-01", "selector": "#toc-30", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "pass", "note": "스스로 스크롤되는 고정 목차는 화면 끝에서 잠깐 잘려도 결함이 아님" },
+  { "id": "lay-02", "selector": "#card-1", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "pass", "note": "장식 그림자가 잘리는 것은 초점 표시 잘림이 아님" }
+]

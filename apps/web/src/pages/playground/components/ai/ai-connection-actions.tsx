@@ -1,4 +1,4 @@
-import { LLM_PROVIDER } from '../../constants/llm-provider';
+import { LLM_PROVIDER } from '@semantic-a11y/core';
 import { useAiConnectionActions } from '../../hooks/use-ai-connection-actions';
 import { useAiConnectionStore } from '../../store/use-ai-connection-store';
 
