@@ -1,4 +1,4 @@
-import { PET_NAME, PET_TONE, PetSprite, type PetKind } from '@/app/mascot';
+import { PET_ROLE, PET_TONE, PetSprite, type PetKind } from '@/app/mascot';
 import { usePlaygroundStore } from '../../../store/use-playground-store';
 
 interface PetFilterButtonProps {
@@ -18,10 +18,11 @@ export function PetFilterButton({ kind, count }: PetFilterButtonProps) {
       type="button"
       aria-pressed={pressed}
       onClick={() => togglePetFilter(kind)}
-      className={`grid justify-items-center gap-0.5 rounded-[14px] px-1 py-2 text-[13px] font-bold ${tone}`}
+      className={`grid grid-rows-[auto_1fr_auto] items-center justify-items-center gap-0.5 rounded-[14px] px-1 py-2 text-center text-[13px] leading-snug font-bold ${tone}`}
     >
-      <PetSprite kind={kind} className={`w-[30px] ${sprite}`} />
-      <span>{PET_NAME[kind].ko}</span>{' '}
+      <PetSprite kind={kind} className={`w-7.5 ${sprite}`} />
+      {/* 친구 이름만으로는 무엇을 거르는지 알 수 없어서 맡은 분야를 적는다 */}
+      <span>{PET_ROLE[kind].ko}</span>{' '}
       <span className="text-base">
         {count}
         <span className="sr-only">건</span>
