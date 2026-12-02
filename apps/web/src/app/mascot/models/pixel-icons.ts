@@ -58,5 +58,5 @@ export const PIXEL_ICON_IMAGE: Record<PixelIconName, PixelImage> = {
   pause: toPixelImage(['o.o', 'o.o', 'o.o', 'o.o', 'o.o'], { o: 'currentColor' }),
   sun: toPixelImage(['o.o.o', '.ooo.', 'ooooo', '.ooo.', 'o.o.o'], { o: 'currentColor' }),
   moon: toPixelImage(['.ooo', 'oo..', 'oo..', 'oo..', '.ooo'], { o: 'currentColor' }),
-  'arrow-up': toPixelImage(['...o...', '..ooo..', '.ooooo.', 'ooooooo', '..ooo..', '..ooo..', '..ooo..'], { o: 'currentColor' }),
+  'arrow-up': toPixelImage(['...o...', '..ooo..', '.ooooo.', 'ooooooo', '..ooo..', '..ooo..'], { o: 'currentColor' }),
 };

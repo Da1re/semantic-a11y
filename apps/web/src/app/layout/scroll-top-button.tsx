@@ -1,13 +1,14 @@
 import { useMessages } from '@/app/i18n';
 import { PIXEL_ICON, PixelIcon, useMotionStore } from '@/app/mascot';
-import { useNearBottom } from './hooks/use-near-bottom';
+import { useScrolledDown } from './hooks/use-scrolled-down';
 
-// 올라간 뒤 키보드 사용자가 맨 위에서 다시 시작하도록 초점을 헤더 첫 링크(처음으로)로 옮긴다
+// 올라간 뒤 키보드 사용자가 맨 위에서 다시 시작하도록 초점을 헤더 첫 링크(처음으로)로 옮긴다.
+// 푸터(진한 코코아) 위에서도 보이도록 연한 테두리를 두른다
 export function ScrollTopButton() {
-  const near = useNearBottom();
+  const scrolled = useScrolledDown();
   const paused = useMotionStore((state) => state.paused);
   const label = useMessages({ ko: '맨 위로', en: 'Back to top' });
-  if (!near) return null;
+  if (!scrolled) return null;
 
   const toTop = () => {
     const still = paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,10 +21,12 @@ export function ScrollTopButton() {
       type="button"
       onClick={toTop}
       title={label}
-      className="fixed right-5 bottom-5 z-40 grid size-12 place-items-center rounded-full bg-wood-light text-ground shadow-[0_6px_16px_-6px_rgb(0_0_0/0.45)] ring-2 ring-ground hover:brightness-110"
+      className="fixed right-5 bottom-5 z-40 grid size-14 content-center justify-items-center gap-1 rounded-[18px] bg-primary text-paper shadow-[0_4px_0_color-mix(in_srgb,var(--color-primary)_68%,black),0_10px_18px_-8px_rgb(0_0_0/0.45)] ring-2 ring-primary-soft hover:brightness-110 active:translate-y-[3px]"
     >
-      <PixelIcon name={PIXEL_ICON.ARROW_UP} className="h-[21px] w-auto" />
-      <span className="sr-only">{label}</span>
+      <PixelIcon name={PIXEL_ICON.ARROW_UP} className="h-3 w-auto" />
+      {/* 보이는 글자(TOP)를 이름에 그대로 넣어 음성으로도 찾을 수 있게 한다(KWCAG 6.5.3) */}
+      <span className="font-pixel text-[11px] leading-none">TOP</span>
+      <span className="sr-only"> {label}</span>
     </button>
   );
 }
