@@ -8,10 +8,10 @@ const NAV_ITEMS = [
 
 // 밑줄이 헤더 아랫선 위에 겹쳐 앉도록 링크를 줄 높이만큼 늘리고 밑줄을 아랫선 두께만큼 내린다.
 // 현재 페이지는 색만으로 구분하지 않도록 밑줄과 굵기를 함께 바꾼다
-const NAV_LINK = 'relative flex h-full items-center px-0.5 py-2.5 sm:py-0';
-const NAV_ACTIVE =
-  'font-bold text-primary after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:rounded-full after:bg-primary';
-const NAV_IDLE = 'font-medium text-sub hover:text-primary';
+const NAV_LINK =
+  'relative flex h-full items-center px-0.5 py-2.5 sm:py-0 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[3px] after:origin-left after:rounded-full after:transition-[scale,background-color] after:duration-200 motion-reduce:after:transition-none';
+const NAV_ACTIVE = 'font-bold text-primary after:scale-x-100 after:bg-primary';
+const NAV_IDLE = 'font-medium text-sub hover:text-primary after:scale-x-0 after:bg-line-strong hover:after:scale-x-100';
 
 export function SiteHeader() {
   return (
