@@ -87,7 +87,7 @@ export function QuickSection() {
   return (
     <>
       <p>{messages.intro}</p>
-      <CodeBlock caption={messages.caption} code="npx semantic-a11y http://localhost:5173" />
+      <CodeBlock caption={messages.caption} code="npx @dalre/semantic-a11y http://localhost:5173" />
       <p>{messages.chrome}</p>
       <DocSubheading>{messages.inputsTitle}</DocSubheading>
       <DocTable caption={messages.tableCaption} columns={messages.columns} rows={messages.rows} />
