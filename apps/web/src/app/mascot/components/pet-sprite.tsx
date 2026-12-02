@@ -25,7 +25,7 @@ export function PetSprite({ kind, mode = PET_MODE.IDLE, offset = 0, className = 
         style={{ transform: `translate(${frame.x}%, ${frame.y}%)` }}
       />
       {frame.emote && (
-        <PixelSvg image={emoteImage(frame.emote)} className="absolute -top-[34%] -right-[24%] w-[46%]" />
+        <PixelSvg image={emoteImage(frame.emote)} className="absolute -top-[25%] -right-[20%] w-[36%]" />
       )}
     </span>
   );
