@@ -11,7 +11,7 @@ export function SiteFooter() {
   const { navItems, footer } = useMessages(LAYOUT_MESSAGES);
 
   return (
-    <footer className="relative mt-18 bg-primary-deep text-primary-soft [&_a:focus-visible]:outline-wood-light">
+    <footer className="relative mt-18 bg-ground text-ground-ink [&_a:focus-visible]:outline-wood-light">
       <PetTeam className="absolute -top-11 left-[clamp(16px,8vw,120px)] flex" petClassName="-ml-3 w-11.5 first:ml-0" />
       <div
         aria-hidden="true"
@@ -19,12 +19,12 @@ export function SiteFooter() {
       />
       <div
         aria-hidden="true"
-        className="h-1.5 bg-[repeating-linear-gradient(90deg,var(--color-primary)_0_6px,var(--color-soil)_6px_12px)]"
+        className="h-1.5 bg-[repeating-linear-gradient(90deg,var(--color-wood)_0_6px,var(--color-soil)_6px_12px)]"
       />
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 pt-10 pb-7 sm:px-6 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr]">
         <div className="col-span-2 lg:col-span-1">
           <p className="font-display text-2xl [-webkit-text-stroke:0.03em_currentColor]">semantic-a11y</p>
-          <p className="mt-2 text-[15px] text-primary-soft/85">
+          <p className="mt-2 text-[15px] text-ground-ink/85">
             {footer.tagline}
             <br />
             {footer.standard}
@@ -66,7 +66,7 @@ export function SiteFooter() {
           </FooterColumn>
         </div>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 border-t-2 border-dashed border-primary-soft/20 px-4 pt-3.5 pb-6.5 text-[13px] text-primary-soft/80 sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-6 gap-y-2 border-t-2 border-dashed border-ground-ink/20 px-4 pt-3.5 pb-6.5 text-[13px] text-ground-ink/80 sm:px-6">
         <p>{footer.note}</p>
         <p>© 2026 semantic-a11y</p>
       </div>

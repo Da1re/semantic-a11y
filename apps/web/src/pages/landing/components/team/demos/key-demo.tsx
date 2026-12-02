@@ -30,7 +30,7 @@ export function KeyDemo() {
         ))}
         <span className="relative grid h-11 place-items-center rounded-xl bg-surface text-center text-sm leading-tight font-bold text-sub inset-ring-2 inset-ring-line-strong">
           {messages.unreachable}
-          <span className="demo-miss absolute -top-3 -right-1.5 rounded-lg bg-dog-ink px-2 py-px text-xs whitespace-nowrap text-white">
+          <span className="demo-miss absolute -top-3 -right-1.5 rounded-lg bg-dog-ink px-2 py-px text-xs whitespace-nowrap text-paper">
             {messages.miss}
           </span>
         </span>

@@ -15,7 +15,7 @@ export function ViolationPin({ number, severity, judgedBy }: ViolationPinProps) 
   const shape = judgedBy === 'rule' ? 'rounded-full' : 'rounded-md';
 
   return (
-    <span className={`inline-grid size-6 place-items-center text-xs font-bold text-white ${shape} ${SEVERITY_TONE[severity].pin}`}>
+    <span className={`inline-grid size-6 place-items-center text-xs font-bold text-paper ${shape} ${SEVERITY_TONE[severity].pin}`}>
       {locale === 'ko' ? (
         <span>
           {number}

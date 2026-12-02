@@ -4,7 +4,7 @@ import { usePlaygroundStore } from '../../store/use-playground-store';
 import { useReviewStore } from '../../store/use-review-store';
 
 const STATUS_STYLE: Record<ReviewStatus, string> = {
-  approved: 'bg-primary text-white',
+  approved: 'bg-primary text-paper',
   rejected: 'bg-paper text-sub line-through inset-ring-[1.5px] inset-ring-line-strong',
 };
 

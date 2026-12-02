@@ -27,7 +27,7 @@ export function MarkerSample({ judgedBy }: MarkerSampleProps) {
       <span aria-hidden="true" className="relative inline-block h-7 w-12 flex-none">
         <span className={`absolute inset-0 top-2.5 left-2.5 rounded-sm border-2 border-ink ${shape.box}`} />
         <span
-          className={`absolute top-0 left-0 grid size-5 place-items-center border-2 border-surface bg-primary text-[11px] leading-none font-bold text-white ${shape.pin}`}
+          className={`absolute top-0 left-0 grid size-5 place-items-center border-2 border-surface bg-primary text-[11px] leading-none font-bold text-paper ${shape.pin}`}
         >
           1
         </span>
