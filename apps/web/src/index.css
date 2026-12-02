@@ -154,9 +154,12 @@
     color: var(--color-ink);
   }
 
+  /* 누르는 것(버튼·펼치기)도 제목처럼 첫인상을 만드는 글자라 HS활공굴림. 긴 글을 담는 카드형 버튼은 쓰는 곳에서 font-sans로 되돌린다 */
   h1,
   h2,
-  h3 {
+  h3,
+  button,
+  summary {
     font-family: var(--font-display);
   }
 
