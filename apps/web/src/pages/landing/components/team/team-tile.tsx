@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { useLocaleStore } from '@/app/i18n';
 import { PET_NAME, PET_ROLE, PET_TONE, TalkBox, type PetKind } from '@/app/mascot';
 import { PetBadge } from '../../shared';
 import { useInView } from './use-in-view';
@@ -14,6 +15,7 @@ interface TeamTileProps {
 
 export function TeamTile({ kind, kwcag, className = '', demo, line }: TeamTileProps) {
   const { ref, inView } = useInView<HTMLElement>(0.35);
+  const locale = useLocaleStore((state) => state.locale);
   const tone = PET_TONE[kind];
 
   return (
@@ -25,9 +27,9 @@ export function TeamTile({ kind, kwcag, className = '', demo, line }: TeamTilePr
       <div className="flex items-center gap-3.5">
         <PetBadge kind={kind} size="lg" />
         <div>
-          <h3 className="text-[22px] font-bold tracking-tight">{PET_NAME[kind].ko}</h3>
+          <h3 className="text-[22px] font-bold tracking-tight">{PET_NAME[kind][locale]}</h3>
           <p className="mt-0.5 flex flex-wrap items-center gap-1 text-sm font-semibold text-sub">
-            {PET_ROLE[kind].ko} ·<span className="sr-only">KWCAG</span>
+            {PET_ROLE[kind][locale]} ·<span className="sr-only">KWCAG</span>
             {kwcag.map((code) => (
               <span key={code} className={`rounded-lg px-2 py-px text-[13px] font-bold ${tone.bg} ${tone.text}`}>
                 {code}
