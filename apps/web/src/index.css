@@ -163,6 +163,72 @@
     color: var(--color-ink);
   }
 
+  /* 스크롤바는 코코아 알약 모양. 어두운 칸은 --scrollbar-thumb·--scrollbar-track을 바꿔 쓴다.
+     표준 속성(scrollbar-color)을 주면 크롬이 둥근 모양을 무시하므로 그 속성은 파이어폭스에만 준다 */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: var(--scrollbar-track, transparent);
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--scrollbar-thumb, var(--color-primary)) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover, var(--color-primary-deep));
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--scrollbar-thumb, var(--color-primary)) var(--scrollbar-track, transparent);
+      scrollbar-width: thin;
+    }
+  }
+
+  /* 펼치기(details)는 높이가 0에서 내용 높이까지 부드럽게 열린다. 지원하지 않는 브라우저는 그냥 바로 열린다 */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 260ms ease-out,
+      opacity 260ms ease-out,
+      content-visibility 260ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
+  }
+
+  /* Pretendard는 기본 자간이 넓어 보여 살짝 좁힌다. HS활공굴림·픽셀 글자는 본래 자간으로 둔다 */
+  body,
+  .font-sans {
+    letter-spacing: -0.02em;
+  }
+  h1,
+  h2,
+  h3,
+  button,
+  summary,
+  .font-display,
+  .font-pixel {
+    letter-spacing: 0;
+  }
+
   /* 누르는 것(버튼·펼치기)도 제목처럼 첫인상을 만드는 글자라 HS활공굴림. 긴 글을 담는 카드형 버튼은 쓰는 곳에서 font-sans로 되돌린다 */
   h1,
   h2,

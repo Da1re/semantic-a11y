@@ -55,7 +55,7 @@ export function TerminalCard() {
     <div
       role="img"
       aria-label={messages.label}
-      className="relative mt-10 rounded-[20px] bg-[#211b29] px-4.5 pt-4 pb-5.5 text-[#efe9f7] shadow-[0_24px_40px_-28px_rgb(33_27_41/0.8)] lg:mt-0"
+      className="relative mt-10 rounded-[20px] bg-[#211b29] [--scrollbar-thumb-hover:var(--color-wood-light)] [--scrollbar-thumb:var(--color-wood-light)] [--scrollbar-track:rgb(255_255_255/0.08)] px-4.5 pt-4 pb-5.5 text-[#efe9f7] shadow-[0_24px_40px_-28px_rgb(33_27_41/0.8)] lg:mt-0"
     >
       <span aria-hidden="true" className="absolute -top-11.5 right-5 w-14.5">
         <PetSprite kind={PET_KIND.DOG} className="w-full" />
