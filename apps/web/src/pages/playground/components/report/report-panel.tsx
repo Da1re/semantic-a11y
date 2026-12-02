@@ -74,7 +74,7 @@ export function ReportPanel() {
     <section
       ref={sectionRef}
       aria-labelledby="report-title"
-      className="grid min-w-0 content-start gap-3.5 min-[1060px]:sticky min-[1060px]:top-4 min-[1060px]:flex min-[1060px]:max-h-[calc(100dvh-2rem)] min-[1060px]:flex-col"
+      className="grid min-w-0 content-start gap-3.5 min-[1060px]:sticky min-[1060px]:top-[calc(var(--header-offset,0px)+1rem)] min-[1060px]:flex min-[1060px]:max-h-[calc(100dvh-var(--header-offset,0px)-2rem)] min-[1060px]:flex-col min-[1060px]:transition-[top,max-height] min-[1060px]:duration-200 motion-reduce:transition-none"
     >
       <h2 id="report-title" className="text-[19px] font-bold">
         {messages.title}
