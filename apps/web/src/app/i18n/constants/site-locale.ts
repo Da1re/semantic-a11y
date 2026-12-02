@@ -10,3 +10,8 @@ export const SITE_LOCALE_NAME: Record<SiteLocale, string> = {
   ko: '한국어',
   en: 'English',
 };
+
+export const SITE_LOCALE_SHORT: Record<SiteLocale, string> = {
+  ko: 'KR',
+  en: 'EN',
+};

@@ -38,7 +38,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="my-2.5 ml-auto flex items-center gap-2 self-center">
+        <div className="my-2.5 ml-auto flex items-center gap-1 self-center">
           <LocaleToggle />
           <MotionToggle />
         </div>
