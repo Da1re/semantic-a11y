@@ -1,7 +1,5 @@
-import { SEVERITY_LABEL, toSourceText, toViolationTitle } from '@semantic-a11y/core';
 import type { Violation } from '@semantic-a11y/core';
-
-import { CodeBlock } from '../report/detail/code-block';
+import { CodeFigure, ConfidenceMeter, ReviewItemHead } from './item-card';
 import { ReviewActions } from './review-actions';
 
 interface ReviewItemProps {
@@ -10,14 +8,14 @@ interface ReviewItemProps {
 
 export function ReviewItem({ violation }: ReviewItemProps) {
   return (
-    <li className="space-y-3 rounded-lg border border-slate-200 p-4">
-      <h3 className="font-semibold">{toViolationTitle(violation, 'ko')}</h3>
-      <p className="text-sm text-slate-700">
-        {SEVERITY_LABEL[violation.severity].ko} · {toSourceText(violation, 'ko')} · 위치 <code>{violation.selector}</code>
-      </p>
-      <p className="text-sm text-slate-800">{violation.reason.ko}</p>
-      <CodeBlock label="코드 조각" code={violation.snippet} />
-      {violation.fix && <CodeBlock label="AI가 제안한 수정 코드" code={violation.fix.after} />}
+    <li className="grid gap-3 rounded-3xl border-2 border-line bg-surface p-5">
+      <ReviewItemHead violation={violation} />
+      {violation.confidence !== undefined && <ConfidenceMeter confidence={violation.confidence} />}
+      <p className="leading-relaxed">{violation.reason.ko}</p>
+      <div className="grid gap-2">
+        <CodeFigure label="코드 조각" code={violation.snippet} toneClassName="border-2 border-line bg-paper" />
+        {violation.fix && <CodeFigure label="AI가 제안한 수정 코드" code={violation.fix.after} toneClassName="bg-bear" />}
+      </div>
       <ReviewActions fingerprint={violation.fingerprint} />
     </li>
   );

@@ -1,5 +1,6 @@
 import { useEffect, useId } from 'react';
 import { useForm } from 'react-hook-form';
+import { SMALL_BUTTON } from './constants/small-button';
 
 interface RejectFormValues {
   reason: string;
@@ -25,32 +26,28 @@ export function RejectForm({ onSubmit, onCancel }: RejectFormProps) {
   useEffect(() => setFocus('reason'), [setFocus]);
 
   return (
-    <form onSubmit={handleSubmit(({ reason }) => onSubmit(reason.trim()))} noValidate className="space-y-2">
-      <label htmlFor={inputId} className="block text-sm font-semibold">
-        반려 사유 <span className="font-normal text-slate-600">(필수)</span>
+    <form onSubmit={handleSubmit(({ reason }) => onSubmit(reason.trim()))} noValidate className="grid basis-full gap-2">
+      <label htmlFor={inputId} className="text-sm font-bold">
+        반려 사유 <span className="font-normal text-sub">(필수)</span>
       </label>
       <textarea
         id={inputId}
         rows={3}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        {...register('reason', { validate: (value) => value.trim() !== '' || '반려 사유를 적어 주세요.' })}
-        className="block w-full rounded-md border border-slate-400 p-2 text-sm aria-invalid:border-red-700"
+        {...register('reason', { validate: (value) => value.trim() !== '' || '사유가 비어 있어요. 왜 반려하는지 적어 주세요.' })}
+        className="block min-h-18 w-full resize-y rounded-xl border-2 border-line-strong bg-surface px-3 py-2.5 aria-invalid:border-crit"
       />
       {error && (
-        <p id={errorId} className="text-sm font-semibold text-red-800">
+        <p id={errorId} className="text-sm font-bold text-crit">
           {error}
         </p>
       )}
       <div className="flex gap-2">
-        <button type="submit" className="rounded-md bg-red-800 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-900">
-          반려 확정
+        <button type="submit" className={`btn-primary ${SMALL_BUTTON}`}>
+          반려하기
         </button>
-        <button
-          type="button"
-          onClick={onCancel}
-          className="rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold hover:border-slate-500"
-        >
+        <button type="button" onClick={onCancel} className={`btn-secondary ${SMALL_BUTTON}`}>
           취소
         </button>
       </div>
