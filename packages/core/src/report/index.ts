@@ -4,6 +4,7 @@ export * from './facts-lookup';
 export * from './fingerprint';
 export * from './judge-facts';
 export * from './judge-mode';
+export { toHsFontFace, toReportPrintHtml, type PrintReportOptions, type PrintReportPage } from './print/to-report-print-html';
 export * from './report-document';
 export * from './source-key';
 export * from './to-markdown';

@@ -1,16 +1,17 @@
-import type { AuditReport, ReportLocale } from '@semantic-a11y/core';
-import { PET_KINDS, PET_ROLE, pixelIconSvgMarkup, type PetKind } from '@/app/mascot';
+import type { ReportLocale } from '../../constants/report-locale';
+import { PET_KINDS, PET_ROLE, pixelIconSvgMarkup, type PetKind } from '../../mascot';
 import { esc, petName, petTile, pin, sevChip } from './print-report-parts';
 import { PRINT_TEXT } from './print-report-text';
-import { SEVERITY_ORDER, type PrintItem } from './to-print-items';
+import { SEVERITY_ORDER, type PrintItem, type PrintReportPage } from './to-print-items';
 
-function toStats(report: AuditReport, items: PrintItem[], locale: ReportLocale): string {
+function toStats(pages: PrintReportPage[], items: PrintItem[], locale: ReportLocale): string {
   const text = PRINT_TEXT[locale].stats;
   const count = (judgedBy: string) => items.filter((item) => item.violation.judgedBy === judgedBy).length;
-  const keyboardRan = report.stats.byJudge.keyboard !== undefined;
+  const sum = (pick: (page: PrintReportPage) => number) => pages.reduce((total, page) => total + pick(page), 0);
+  const keyboardRan = pages.some((page) => page.report.stats.byJudge.keyboard !== undefined);
   const rows: [string, number][] = [
-    [text.checked, report.stats.checkedElements],
-    [text.candidates, report.stats.candidates],
+    [text.checked, sum((page) => page.report.stats.checkedElements)],
+    [text.candidates, sum((page) => page.report.stats.candidates)],
     [text.rule, count('rule')],
     [text.ai, count('ai')],
     ...(keyboardRan ? [[text.keyboard, count('keyboard')] as [string, number]] : []),
@@ -27,15 +28,22 @@ function toPetCard(kind: PetKind, items: PrintItem[], locale: ReportLocale): str
   return `<article class="petcard"><header>${petTile(kind)}<div><b class="pet-ink-${kind}">${esc(petName(kind, locale))}</b><small>${esc(PET_ROLE[kind][locale])}</small></div><span class="pc">${mine.length}<small>${esc(text.unit)}</small></span></header><ul>${body}</ul></article>`;
 }
 
-// 한눈에 보기: 숫자 네 칸, 친구별로 찾은 것, 먼저 고칠 것 세 건, 읽는 법
-export function toSummaryHtml(report: AuditReport, items: PrintItem[], locale: ReportLocale): string {
+// 여러 페이지를 묶을 때는 먼저 고칠 것에 어느 페이지인지 덧붙인다
+function toFirstItem(item: PrintItem, locale: ReportLocale, multi: boolean): string {
+  const where = multi ? `<p class="where">${esc(item.page)}</p>` : '';
+  return `<li>${pin(item)}<div><p class="t">${esc(item.title)} ${sevChip(item.violation.severity, locale)}</p>${where}<p class="r">${esc(item.violation.reason[locale])}</p></div></li>`;
+}
+
+// 한눈에 보기: 숫자 칸, 친구별로 찾은 것, 먼저 고칠 것 세 건, 읽는 법
+export function toSummaryHtml(pages: PrintReportPage[], items: PrintItem[], locale: ReportLocale): string {
   const text = PRINT_TEXT[locale];
-  const first = items.slice(0, 3).map((item) => `<li>${pin(item)}<div><p class="t">${esc(item.title)} ${sevChip(item.violation.severity, locale)}</p><p class="r">${esc(item.violation.reason[locale])}</p></div></li>`);
+  const multi = pages.length > 1;
+  const first = items.slice(0, 3).map((item) => toFirstItem(item, locale, multi));
   const firstBlock = first.length ? `<h3>${esc(text.first)}</h3><ol class="first">${first.join('')}</ol>` : '';
   const icons = SEVERITY_ORDER.map((severity) => pixelIconSvgMarkup(`sev-${severity}`)).join('');
   return `<section class="summary">
   <h2>${esc(text.summaryTitle)}</h2>
-  ${toStats(report, items, locale)}
+  ${toStats(pages, items, locale)}
   <h3>${esc(text.byPet)}</h3>
   <div class="petgrid">${PET_KINDS.map((kind) => toPetCard(kind, items, locale)).join('')}</div>
   ${firstBlock}

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { PixelImage } from '../models/pixel-art';
+import type { PixelImage } from '@semantic-a11y/core';
 
 interface PixelSvgProps {
   image: PixelImage;

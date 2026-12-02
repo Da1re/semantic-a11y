@@ -1,4 +1,4 @@
-import type { PetKind } from '../constants/pet';
+import type { PetKind } from './pet-identity';
 import {
   BLUSH,
   BODY,

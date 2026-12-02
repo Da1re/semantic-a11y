@@ -1,4 +1,4 @@
-import type { ReportLocale } from '@semantic-a11y/core';
+import type { ReportLocale } from '../../constants/report-locale';
 
 interface PrintText {
   kicker: string;
@@ -26,6 +26,7 @@ interface PrintText {
   noKwcag: string;
   aboutTitle: string;
   about: string[];
+  pages: (count: number) => string;
 }
 
 export const PRINT_TEXT: Record<ReportLocale, PrintText> = {
@@ -46,7 +47,7 @@ export const PRINT_TEXT: Record<ReportLocale, PrintText> = {
     none: '찾은 문제 없음',
     unit: '건',
     first: '먼저 고칠 것',
-    legend: { title: '읽는 법', shape: '둥근 핀은 규칙 판정, 네모 핀은 AI·키보드 판정', number: '번호는 체험하기 미리보기의 표시와 같아요' },
+    legend: { title: '읽는 법', shape: '둥근 핀은 규칙 판정, 네모 핀은 AI·키보드 판정', number: '번호는 그 페이지의 위반 순서예요' },
     cardsTitle: '위반 하나씩',
     cardsSub: (count) => `심각한 것부터 · ${count}건`,
     noViolations: '찾은 위반이 없어요.',
@@ -63,6 +64,7 @@ export const PRINT_TEXT: Record<ReportLocale, PrintText> = {
       "'사람 확인' 표시가 붙은 항목은 판정이 확신하지 못한 것이라 사람이 한 번 더 봐야 해요.",
       '키보드만으로, 화면낭독기로 주요 흐름을 사람이 직접 확인하는 일은 이 리포트로 대신할 수 없어요.',
     ],
+    pages: (count) => `페이지 ${count}개`,
   },
   en: {
     kicker: 'Accessibility report · KWCAG 2.2 · WCAG 2.2',
@@ -81,7 +83,7 @@ export const PRINT_TEXT: Record<ReportLocale, PrintText> = {
     none: 'Nothing found',
     unit: '',
     first: 'Fix these first',
-    legend: { title: 'How to read', shape: 'Round pins are rule checks, square pins are AI or keyboard checks', number: 'Numbers match the markers in the Try it preview' },
+    legend: { title: 'How to read', shape: 'Round pins are rule checks, square pins are AI or keyboard checks', number: 'Numbers are the order of violations on each page' },
     cardsTitle: 'Violation by violation',
     cardsSub: (count) => `Most severe first · ${count}`,
     noViolations: 'No violations found.',
@@ -98,5 +100,6 @@ export const PRINT_TEXT: Record<ReportLocale, PrintText> = {
       "Items marked 'Needs review' were not judged with confidence, so a person should check them again.",
       'This report cannot replace a person checking the main flows with only a keyboard and with a screen reader.',
     ],
+    pages: (count) => `${count} page${count === 1 ? '' : 's'}`,
   },
 };

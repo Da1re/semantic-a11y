@@ -19,6 +19,7 @@ const MESSAGES: Record<SiteLocale, OptionsMessages> = {
       ['--max-pages 20', '따라갈 페이지 수 상한이에요.'],
       ['--viewport pc,mobile', '키보드 검사를 할 화면 폭이에요(pc 1440×900, mobile 390×844).'],
       ['--no-keyboard', '키보드 검사를 꺼요.'],
+      ['--no-pdf', '디자인 PDF 보고서(report.pdf)를 만들지 않아요.'],
       ['--exclude <선택자>', '검사에서 뺄 영역이에요(광고·서드파티 위젯 등). 여러 번 쓸 수 있어요.'],
       [
         '--judge none|api',
@@ -47,6 +48,7 @@ const MESSAGES: Record<SiteLocale, OptionsMessages> = {
       ['--max-pages 20', 'The maximum number of pages to follow.'],
       ['--viewport pc,mobile', 'Screen widths for the keyboard test (pc 1440×900, mobile 390×844).'],
       ['--no-keyboard', 'Turns off the keyboard test.'],
+      ['--no-pdf', "Doesn't create the designed PDF report (report.pdf)."],
       ['--exclude <selector>', 'An area to leave out of the check (ads, third-party widgets, etc.). Can be used more than once.'],
       [
         '--judge none|api',

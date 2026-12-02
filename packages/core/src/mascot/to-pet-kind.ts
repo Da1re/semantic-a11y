@@ -1,5 +1,5 @@
-import type { KwcagId } from '@semantic-a11y/core';
-import { PET_KIND, type PetKind } from '../constants/pet';
+import type { KwcagId } from '../constants/kwcag-catalog';
+import { PET_KIND, type PetKind } from './pet-identity';
 
 const { RABBIT, BEAR, CAT, DOG } = PET_KIND;
 

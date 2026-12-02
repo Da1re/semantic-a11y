@@ -16,7 +16,8 @@ export const HELP_TEXT = `semantic-a11y — 규칙 엔진이 통과시킨 접근
   --max-candidates 300   페이지당 AI 판정 상한(비용)
   --strict               KWCAG에 대응하지 않는 axe 권장 사항도 실패로 칩니다
   --lang ko|en           리포트 언어(기본 ko)
-  --out .semantic-a11y   리포트 폴더
+  --out .semantic-a11y   리포트 폴더(report.md · report.json · report.pdf)
+  --no-pdf               디자인 PDF 보고서(report.pdf)를 만들지 않습니다
   --expect <파일>        정답표(expected.json)와 비교해 맞음·놓침·오탐을 출력합니다
   -h, --help             이 도움말
 

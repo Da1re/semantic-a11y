@@ -1,12 +1,13 @@
-import { SEVERITY_LABEL, type ReportLocale } from '@semantic-a11y/core';
-import { PET_KINDS, petSvgMarkup, pixelIconSvgMarkup } from '@/app/mascot';
+import type { ReportLocale } from '../../constants/report-locale';
+import { SEVERITY_LABEL } from '../../constants/severity';
+import { PET_KINDS, petSvgMarkup, pixelIconSvgMarkup } from '../../mascot';
 import { esc } from './print-report-parts';
 import { PRINT_TEXT } from './print-report-text';
 import { SEVERITY_ORDER, type PrintItem } from './to-print-items';
 
 export interface CoverInfo {
   target: string;
-  /** 보기(수정 전·후)와 날짜 */
+  /** 보기(수정 전·후)·페이지 수와 날짜 */
   metaLine: string;
   /** 어떤 판정으로 만들었는지. 리포트를 믿을 만한지 판단하는 근거라 표지에 둔다 */
   judgeLine: string;
@@ -28,7 +29,7 @@ export function toCoverHtml(items: PrintItem[], { target, metaLine, judgeLine }:
   <p class="kicker">${esc(text.kicker)}</p>
   <div class="lcd">
     <span class="pets cover-pets">${pets}</span>
-    <h1>${text.coverTitle(esc(target))}</h1>
+    <h1 class="${target.length > 28 ? 'long' : ''}">${text.coverTitle(esc(target))}</h1>
     <p class="lcd-sub">${esc(metaLine)}</p>
   </div>
   <div class="big">

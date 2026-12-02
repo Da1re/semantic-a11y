@@ -1,5 +1,4 @@
-import type { Severity } from '@semantic-a11y/core';
-import { PIXEL_ICON, type PixelIconName } from '../models/pixel-icons';
+import { PIXEL_ICON, type PixelIconName, type Severity } from '@semantic-a11y/core';
 import { PixelIcon } from './pixel-icon';
 
 const ICON: Record<Severity, PixelIconName> = {

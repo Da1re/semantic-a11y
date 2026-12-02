@@ -1,5 +1,5 @@
 import { PET_MODE, type PetKind, type PetMode } from '../constants/pet';
-import { emoteImage, petImage } from '../models/pixel-art';
+import { emoteImage, petImage } from '@semantic-a11y/core';
 import { toPetFrame } from '../models/pet-frame';
 import { useMotionStore } from '../store/use-motion-store';
 import { PixelSvg } from './pixel-svg';

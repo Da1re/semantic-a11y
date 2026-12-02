@@ -1,4 +1,4 @@
-import type { PetKind } from '../constants/pet';
+import type { PetKind } from './pet-identity';
 
 export type PixelRows = readonly string[];
 export type PixelOverlay = Readonly<Record<number, string>>;
