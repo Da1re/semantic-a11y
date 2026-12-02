@@ -1,0 +1,3 @@
+[
+  { "id": "modal-01", "selector": "#modal-ok", "kwcag": "6.1.1", "judgedBy": "keyboard", "answer": "pass", "note": "열린 모달의 의도된 초점 가두기" }
+]
