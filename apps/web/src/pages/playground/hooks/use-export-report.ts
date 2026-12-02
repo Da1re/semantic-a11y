@@ -5,7 +5,6 @@ import type { AuditReport, AuditSource } from '@semantic-a11y/core';
 import { toWebReportContext } from '../models/report-context';
 import { toRejectedSet } from '../models/review-decision';
 
-import { toPrintHtml } from '../models/to-print-html';
 import { usePlaygroundStore } from '../store/use-playground-store';
 import { useReviewStore } from '../store/use-review-store';
 import { useCurrentAudit } from './use-current-audit';
@@ -41,14 +40,20 @@ function exportMarkdown(report: AuditReport, context: ReportContext, fileStem: s
   return 'markdown';
 }
 
-// 전역 print CSS를 건드리지 않으려고, 리포트만 담은 문서를 새 창에 띄워 인쇄한다
+// 전역 print CSS를 건드리지 않으려고, 리포트만 담은 문서를 새 창에 띄워 인쇄한다.
+// 팝업 차단을 피하려고 창은 누른 순간 열고, 글꼴 정의까지 든 무거운 리포트 모듈은 그다음에 불러와 채운다
 function printPdf(report: AuditReport, context: ReportContext): ExportStatus {
-  const html = toPrintHtml(toReportDocument(report, context));
-  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  const opened = window.open(url, '_blank');
-  // 새 창이 문서를 다 읽기 전에 주소를 없애면 빈 창이 뜨므로 넉넉히 기다렸다 해제한다
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  const opened = window.open('', '_blank');
   if (!opened) return 'popup-blocked';
+  import('../models/print-report/to-report-print-html')
+    .then(({ toReportPrintHtml }) => {
+      const html = toReportPrintHtml(report, context, window.location.origin);
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      opened.location.href = url;
+      // 새 창이 문서를 다 읽기 전에 주소를 없애면 빈 창이 뜨므로 넉넉히 기다렸다 해제한다
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    })
+    .catch(() => opened.close());
   return 'print-opened';
 }
 
