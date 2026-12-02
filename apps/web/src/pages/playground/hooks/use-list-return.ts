@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
+import { getPageScroller } from '@/app/layout/models/page-scroller';
 import { usePlaygroundStore } from '../store/use-playground-store';
 
 interface ScrollPoint {
@@ -7,7 +8,7 @@ interface ScrollPoint {
 }
 
 // 상세를 열면 목록이 사라져 스크롤이 밀리므로, 목록을 보는 동안의 위치를 적어 두었다가 "목록으로" 때 되돌리고 그 항목에 초점을 준다.
-// 넓은 화면은 결과 칸이, 좁은 화면은 창이 스크롤되어 둘 다 적는다
+// 넓은 화면은 결과 칸이, 좁은 화면은 본문 영역이 스크롤되어 둘 다 적는다
 export function useListReturn(panelRef: RefObject<HTMLElement | null>, isDetailOpen: boolean) {
   const returnTo = usePlaygroundStore((state) => state.returnTo);
   const saved = useRef<ScrollPoint>({ windowY: 0, panelTop: 0 });
@@ -16,7 +17,7 @@ export function useListReturn(panelRef: RefObject<HTMLElement | null>, isDetailO
   useLayoutEffect(() => {
     const panel = panelRef.current;
     if (!returnTo || isDetailOpen || !panel) return;
-    window.scrollTo(0, saved.current.windowY);
+    getPageScroller().scrollTop = saved.current.windowY;
     panel.scrollTop = saved.current.panelTop;
     panel.querySelector<HTMLElement>(`[data-fingerprint="${CSS.escape(returnTo)}"]`)?.focus();
   }, [returnTo, isDetailOpen, panelRef]);
@@ -25,14 +26,15 @@ export function useListReturn(panelRef: RefObject<HTMLElement | null>, isDetailO
   useLayoutEffect(() => {
     const panel = panelRef.current;
     if (isDetailOpen || !panel) return;
+    const page = getPageScroller();
     const save = () => {
-      saved.current = { windowY: window.scrollY, panelTop: panel.scrollTop };
+      saved.current = { windowY: page.scrollTop, panelTop: panel.scrollTop };
     };
     save();
-    window.addEventListener('scroll', save, { passive: true });
+    page.addEventListener('scroll', save, { passive: true });
     panel.addEventListener('scroll', save, { passive: true });
     return () => {
-      window.removeEventListener('scroll', save);
+      page.removeEventListener('scroll', save);
       panel.removeEventListener('scroll', save);
     };
   }, [isDetailOpen, panelRef]);
