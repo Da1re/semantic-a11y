@@ -1,7 +1,28 @@
 @import 'tailwindcss';
 
+/* HS활공굴림(토활공): 개인·상업용 무료, 웹 임베딩 허용, 글꼴 파일 판매만 금지(배포처 라이선스 기준).
+   화면이 쓰는 굵기가 400·500·600·700뿐이라 세 굵기만 싣는다. 600은 브라우저가 700으로 맞춘다 */
+@font-face {
+  font-family: 'HSHwalgongGulim';
+  src: url('/fonts/hs-hwalgong-gulim-regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HSHwalgongGulim';
+  src: url('/fonts/hs-hwalgong-gulim-medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HSHwalgongGulim';
+  src: url('/fonts/hs-hwalgong-gulim-bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
 @theme {
-  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  --font-sans: 'HSHwalgongGulim', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
 }
 
 /* 키보드 사용자를 위해 포커스 표시를 브라우저 기본보다 분명하게 */
