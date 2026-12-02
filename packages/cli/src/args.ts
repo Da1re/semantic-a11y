@@ -7,6 +7,7 @@ const OPTIONS = {
   'max-pages': { type: 'string' },
   viewport: { type: 'string' },
   'no-keyboard': { type: 'boolean' },
+  'no-pdf': { type: 'boolean' },
   exclude: { type: 'string', multiple: true },
   judge: { type: 'string' },
   model: { type: 'string' },
@@ -79,6 +80,7 @@ export function defaultOptions(input: string): CliOptions {
     strict: false,
     locale: 'ko',
     outDir: '.semantic-a11y',
+    pdf: true,
   };
 }
 
@@ -103,6 +105,7 @@ export function parseCliArgs(argv: string[]): ParsedArgs {
       strict: values.strict ?? base.strict,
       locale: toLocale(values.lang),
       outDir: values.out ?? base.outDir,
+      pdf: !values['no-pdf'],
       expect: values.expect,
     },
   };
