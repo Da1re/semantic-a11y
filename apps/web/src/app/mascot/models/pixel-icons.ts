@@ -11,6 +11,8 @@ export const PIXEL_ICON = {
   SEV_MODERATE: 'sev-moderate',
   PLAY: 'play',
   PAUSE: 'pause',
+  SUN: 'sun',
+  MOON: 'moon',
 } as const;
 export type PixelIconName = (typeof PIXEL_ICON)[keyof typeof PIXEL_ICON];
 
@@ -53,4 +55,6 @@ export const PIXEL_ICON_IMAGE: Record<PixelIconName, PixelImage> = {
   // 옆 언어 버튼의 픽셀 글자(Silkscreen 16px)와 같은 높이 5칸 · 한 칸 2px · 획 굵기 1칸으로 맞춘다
   play: toPixelImage(['o..', 'oo.', 'ooo', 'oo.', 'o..'], { o: 'currentColor' }),
   pause: toPixelImage(['o.o', 'o.o', 'o.o', 'o.o', 'o.o'], { o: 'currentColor' }),
+  sun: toPixelImage(['o.o.o', '.ooo.', 'ooooo', '.ooo.', 'o.o.o'], { o: 'currentColor' }),
+  moon: toPixelImage(['.ooo', 'oo..', 'oo..', 'oo..', '.ooo'], { o: 'currentColor' }),
 };

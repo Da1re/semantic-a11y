@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router';
 import { LocaleToggle, useMessages } from '@/app/i18n';
 import { MotionToggle, PetTeam } from '@/app/mascot';
+import { ThemeToggle } from '@/app/theme';
 import { LAYOUT_MESSAGES } from './constants/layout-messages';
 
 const NAV_PATHS = ['/try', '/start', '/how'] as const;
@@ -41,6 +42,7 @@ export function SiteHeader() {
         </nav>
         <div className="my-2.5 ml-auto flex items-center gap-1 self-center">
           <LocaleToggle />
+          <ThemeToggle />
           <MotionToggle />
         </div>
       </div>

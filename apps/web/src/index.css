@@ -79,6 +79,48 @@
   --color-ground-ink: #fff1d9;
 }
 
+/* 밤 다마고치: 바탕은 어두운 코코아로, 진한 색(글자·버튼·심각도·친구 글자)은 밝게, 연한 색(바탕 칩)은 어둡게 뒤집는다.
+   글자에 쓰는 짝은 모두 4.5:1 이상(바탕 위 글자 14.9, 보조 글자 8.4, 버튼 위 글자 8.7, 심각도 칩 7.1 이상) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #1c1814;
+  --color-surface: #27211c;
+  --color-ink: #f2ebe3;
+  --color-sub: #bdb1a4;
+  --color-line: #3a312a;
+  --color-line-strong: #54483e;
+
+  --color-primary: #e3ab74;
+  --color-primary-deep: #f4c896;
+  --color-primary-soft: #3a2a1c;
+  --color-secondary: #30271f;
+
+  --color-rabbit: #4a2a3a;
+  --color-rabbit-ink: #ffc2d8;
+  --color-bear: #1f3c33;
+  --color-bear-ink: #a6e4cc;
+  --color-cat: #342b52;
+  --color-cat-ink: #d6c9ff;
+  --color-dog: #433219;
+  --color-dog-ink: #f3d19c;
+
+  --color-crit: #ff8fa8;
+  --color-crit-soft: #3f1823;
+  --color-ser: #f2b562;
+  --color-ser-soft: #3b2812;
+  --color-mod: #8ccbe6;
+  --color-mod-soft: #16303b;
+
+  --color-lcd: #1f2a23;
+  --color-lcd-grid: rgb(210 235 210 / 0.05);
+  --color-lcd-stripe: rgb(210 235 210 / 0.12);
+  --color-lcd-stripe-soft: rgb(210 235 210 / 0.05);
+  --color-talk: #2f2519;
+  --color-talk-ink: #f6e3c4;
+  --color-wood: #c99560;
+  --color-ground: #2b1c11;
+}
+
 @utility lcd-screen {
   position: relative;
   overflow: hidden;
