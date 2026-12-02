@@ -22,7 +22,7 @@ export function SourcePicker() {
         {Object.values(INPUT_SOURCE).map((source) => (
           <label
             key={source}
-            className="flex cursor-pointer items-center gap-2 rounded-xl bg-surface px-4 py-2 font-semibold inset-ring-2 inset-ring-line-strong has-checked:bg-primary-soft has-checked:text-primary has-checked:inset-ring-primary"
+            className="flex cursor-pointer items-center gap-2 font-display rounded-xl bg-surface px-4 py-2 font-semibold inset-ring-2 inset-ring-line-strong has-checked:bg-primary-soft has-checked:text-primary has-checked:inset-ring-primary"
           >
             <input
               type="radio"

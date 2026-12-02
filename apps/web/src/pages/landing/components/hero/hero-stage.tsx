@@ -6,7 +6,7 @@ export function HeroStage() {
   const locale = useLocaleStore((state) => state.locale);
 
   return (
-    <ul className="mx-auto mt-[clamp(36px,5vw,56px)] mb-8.5 grid max-w-260 grid-cols-4 text-center font-bold">
+    <ul className="mx-auto mt-[clamp(36px,5vw,56px)] mb-8.5 grid max-w-260 grid-cols-4 text-center font-display font-bold">
       {PET_KINDS.map((kind, index) => (
         <li key={kind}>
           <PetSprite kind={kind} mode={PET_MODE.LOOP} offset={index} className="mx-auto w-[min(150px,72%)]" />

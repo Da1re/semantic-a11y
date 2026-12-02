@@ -43,7 +43,7 @@ export function ViolationItem({ violation, number }: ViolationItemProps) {
         onFocus={() => focusItem(fingerprint)}
         onBlur={() => focusItem(null)}
         onKeyDown={moveFocus}
-        className="grid w-full grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-[14px] p-3 text-left hover:bg-paper"
+        className="grid w-full grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-[14px] p-3 text-left font-sans hover:bg-paper"
       >
         <ViolationWho kwcag={violation.kwcag} locale={locale} />
         <span className="min-w-0">

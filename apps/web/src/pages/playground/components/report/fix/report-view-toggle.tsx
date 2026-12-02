@@ -20,7 +20,7 @@ export function ReportViewToggle() {
         {Object.values(REPORT_VIEW).map((value) => (
           <label
             key={value}
-            className="flex cursor-pointer items-center gap-2 rounded-xl bg-surface px-3 py-1.5 text-sm font-semibold inset-ring-2 inset-ring-line-strong has-checked:bg-primary-soft has-checked:text-primary has-checked:inset-ring-primary"
+            className="flex cursor-pointer items-center gap-2 font-display rounded-xl bg-surface px-3 py-1.5 text-sm font-semibold inset-ring-2 inset-ring-line-strong has-checked:bg-primary-soft has-checked:text-primary has-checked:inset-ring-primary"
           >
             <input
               type="radio"
