@@ -92,6 +92,7 @@ apps/web/src/
 ## 브랜치·커밋
 
 - 브랜치: `feat/{기능}-v{n}-dalre` (`fix`, `chore`도 같은 형식)
+- 트렁크 방식: main이 줄기다. 기능 브랜치는 main에서 짧게 파고, 끝나면 PR을 만들어 merge commit으로 main에 머지한다. main에 머지하면 Vercel이 배포하고, 머지한 브랜치는 지운다.
 - 설계 문서는 승인 없이 커밋하지 않는다.
 
 ## 완료 보고 전 자가 점검
