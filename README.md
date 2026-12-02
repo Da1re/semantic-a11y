@@ -17,7 +17,7 @@
 
 ## CLI·MCP
 
-개발하면서 돌리는 검사 도구입니다. 앱을 띄워 둔 채 `npx semantic-a11y http://localhost:5173`을 실행하면 페이지를 돌며 axe-core 규칙과 키보드 실측(Tab 순서·초점 표시·초점 잘림·트랩·건너뛰기)을 하고, `.semantic-a11y/`에 리포트를 남깁니다. 종료 코드로 CI에서 막을 수 있고, AI 판정은 API 키로 직접 하거나 쓰고 있는 코딩 AI에 MCP로 맡깁니다(`claude mcp add semantic-a11y -- npx -y semantic-a11y mcp`). 옵션과 CI 예시는 [`packages/cli/README.md`](./packages/cli/README.md)에 있습니다.
+개발하면서 돌리는 검사 도구입니다. 앱을 띄워 둔 채 `npx @dalre/semantic-a11y http://localhost:5173`을 실행하면 페이지를 돌며 axe-core 규칙과 키보드 실측(Tab 순서·초점 표시·초점 잘림·트랩·건너뛰기)을 하고, `.semantic-a11y/`에 리포트를 남깁니다. 종료 코드로 CI에서 막을 수 있고, AI 판정은 API 키로 직접 하거나 쓰고 있는 코딩 AI에 MCP로 맡깁니다(`claude mcp add semantic-a11y -- npx -y semantic-a11y mcp`). 옵션과 CI 예시는 [`packages/cli/README.md`](./packages/cli/README.md)에 있습니다.
 
 ## 로드맵
 
