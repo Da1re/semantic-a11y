@@ -1,11 +1,17 @@
 import type { JudgedBy } from '@semantic-a11y/core';
+import { useMessages, type SiteLocale } from '@/app/i18n';
 
 type MarkedJudge = Exclude<JudgedBy, 'keyboard'>;
 
 // 체험하기 미리보기(overlay-box)와 같은 모양이다. 출처를 색이 아니라 선과 핀 모양으로 가른다
-const SHAPE: Record<MarkedJudge, { box: string; pin: string; label: string }> = {
-  rule: { box: 'border-solid', pin: 'rounded-full', label: '실선 테두리 · 둥근 핀' },
-  ai: { box: 'border-dashed', pin: 'rounded-md', label: '점선 테두리 · 네모 핀' },
+const SHAPE: Record<MarkedJudge, { box: string; pin: string }> = {
+  rule: { box: 'border-solid', pin: 'rounded-full' },
+  ai: { box: 'border-dashed', pin: 'rounded-md' },
+};
+
+const MESSAGES: Record<SiteLocale, Record<MarkedJudge, string>> = {
+  ko: { rule: '실선 테두리 · 둥근 핀', ai: '점선 테두리 · 네모 핀' },
+  en: { rule: 'Solid border · round pin', ai: 'Dashed border · square pin' },
 };
 
 interface MarkerSampleProps {
@@ -13,6 +19,7 @@ interface MarkerSampleProps {
 }
 
 export function MarkerSample({ judgedBy }: MarkerSampleProps) {
+  const labels = useMessages(MESSAGES);
   const shape = SHAPE[judgedBy];
 
   return (
@@ -25,7 +32,7 @@ export function MarkerSample({ judgedBy }: MarkerSampleProps) {
           1
         </span>
       </span>
-      {shape.label}
+      {labels[judgedBy]}
     </span>
   );
 }
