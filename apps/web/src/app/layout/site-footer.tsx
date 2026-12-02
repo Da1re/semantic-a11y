@@ -45,16 +45,19 @@ export function SiteFooter() {
         </FooterColumn>
         <FooterColumn id="footer-project" title={footer.project}>
           <ul className="grid gap-2">
-            <li>
-              <a href="https://github.com/Da1re/semantic-a11y" className={LINK}>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://www.npmjs.com/package/@dalre/semantic-a11y" className={LINK}>
-                npm
-              </a>
-            </li>
+            {[
+              ['GitHub', 'https://github.com/Da1re/semantic-a11y'],
+              ['npm', 'https://www.npmjs.com/package/@dalre/semantic-a11y'],
+            ].map(([label, href]) => (
+              <li key={href}>
+                {/* 새 창으로 열리는 것을 미리 알 수 있게 화살표와 숨김 글자로 알린다 */}
+                <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+                  {label}
+                  <span aria-hidden="true"> ↗</span>
+                  <span className="sr-only"> ({footer.newTab})</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </FooterColumn>
         <div className="col-span-2 lg:col-span-1">

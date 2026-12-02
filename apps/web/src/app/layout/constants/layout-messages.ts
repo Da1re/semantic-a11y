@@ -8,6 +8,7 @@ interface FooterMessages {
   tryNow: string;
   command: string;
   note: string;
+  newTab: string;
 }
 
 export const LAYOUT_MESSAGES: Record<
@@ -27,6 +28,7 @@ export const LAYOUT_MESSAGES: Record<
       tryNow: '바로 써 보기',
       command: 'npx @dalre/semantic-a11y <주소>',
       note: '샘플 페이지와 수치는 모두 가상이에요.',
+      newTab: '새 창으로 열림',
     },
   },
   en: {
@@ -42,6 +44,7 @@ export const LAYOUT_MESSAGES: Record<
       tryNow: 'Try it now',
       command: 'npx @dalre/semantic-a11y <url>',
       note: 'All sample pages and numbers are fictional.',
+      newTab: 'opens in a new tab',
     },
   },
 };
