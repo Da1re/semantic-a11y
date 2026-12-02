@@ -15,6 +15,8 @@ export interface PlaygroundState {
   selected: string | null;
   /** 키보드 초점이 있는 위반. 마우스를 올린 것(highlighted)과 달리 미리보기를 그 위치로 스크롤한다 */
   focused: string | null;
+  /** 상세에서 목록으로 돌아올 때 초점을 돌려줄 항목. 결과 칸이 상세와 목록을 바꿔 그려서 버튼이 새로 생기기 때문이다 */
+  returnTo: string | null;
   layers: Record<WebJudgedBy, boolean>;
   petFilter: Record<PetKind, boolean>;
   focusMode: boolean;
@@ -25,7 +27,8 @@ export interface PlaygroundState {
   changeLocale: (locale: ReportLocale) => void;
   highlight: (fingerprint: string | null) => void;
   focusItem: (fingerprint: string | null) => void;
-  toggleSelect: (fingerprint: string) => void;
+  openViolation: (fingerprint: string) => void;
+  closeViolation: () => void;
   toggleLayer: (judgedBy: WebJudgedBy) => void;
   togglePetFilter: (kind: PetKind) => void;
   toggleFocusMode: () => void;
@@ -41,13 +44,14 @@ type PlaygroundData = Pick<
   | 'highlighted'
   | 'selected'
   | 'focused'
+  | 'returnTo'
   | 'layers'
   | 'petFilter'
   | 'focusMode'
 >;
 
 // 결과가 바뀌면 이전 결과의 지문을 가리키는 강조·선택·초점이 남지 않도록 함께 비운다
-const NO_SELECTION = { highlighted: null, selected: null, focused: null } as const;
+const NO_SELECTION = { highlighted: null, selected: null, focused: null, returnTo: null } as const;
 
 // 새 대상을 점검하면 이전에 꺼 둔 친구 때문에 위반이 안 보이는 일이 없도록 넷 다 켠다
 const ALL_PETS: Record<PetKind, boolean> = { rabbit: true, bear: true, cat: true, dog: true };
@@ -78,7 +82,9 @@ export function createPlaygroundStore() {
     highlight: (highlighted) => set({ highlighted }),
     // 키보드 초점은 강조도 함께 옮겨서, 화살표·Tab으로 이동하면 오버레이가 따라오게 한다
     focusItem: (fingerprint) => set({ focused: fingerprint, highlighted: fingerprint }),
-    toggleSelect: (fingerprint) => set((state) => ({ selected: state.selected === fingerprint ? null : fingerprint })),
+    // 이전·다음으로 옮길 때 예전 초점·강조가 남으면 미리보기가 엉뚱한 위반으로 스크롤되므로 함께 비운다
+    openViolation: (fingerprint) => set({ ...NO_SELECTION, selected: fingerprint }),
+    closeViolation: () => set((state) => ({ selected: null, returnTo: state.selected })),
     toggleLayer: (judgedBy) => set((state) => ({ layers: { ...state.layers, [judgedBy]: !state.layers[judgedBy] } })),
     togglePetFilter: (kind) => set((state) => ({ petFilter: { ...state.petFilter, [kind]: !state.petFilter[kind] } })),
     toggleFocusMode: () => set((state) => ({ focusMode: !state.focusMode })),

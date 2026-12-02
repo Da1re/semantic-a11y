@@ -1,10 +1,10 @@
 import { useCurrentAudit } from '../../hooks/use-current-audit';
 import { isCleanReport } from '../../models/clean-report';
-import { isPetVisible } from '../../models/pet-filter';
+import { toShownViolations } from '../../models/violation-order';
 import { usePlaygroundStore } from '../../store/use-playground-store';
 import { ViolationItem } from './violation-item';
 
-// 아예 없는 것과 친구 필터로 가려 없는 것을 구분해 알린다
+// 아예 없는 것과 분야 필터로 가려 없는 것을 구분해 알린다
 function toEmptyText(total: number, shown: number): string | null {
   if (total === 0) return '규칙(axe)이 찾은 위반이 없어요.';
   if (shown === 0) return '고른 분야의 위반이 없어요. 위 "분야별로 보기"에서 다른 분야를 켜 보세요.';
@@ -17,10 +17,8 @@ export function ViolationList() {
   // 다 고친 결과는 위의 축하 화면이 대신 알린다
   if (!data || isCleanReport(data)) return null;
 
-  // 번호는 미리보기 핀과 맞아야 해서 거르기 전에 매긴다
-  const numbered = data.violations.map((violation, index) => ({ violation, number: index + 1 }));
-  const shown = numbered.filter(({ violation }) => isPetVisible(petFilter, violation));
-  const total = numbered.length;
+  const shown = toShownViolations(data.violations, petFilter);
+  const total = data.violations.length;
   const emptyText = toEmptyText(total, shown.length);
 
   return (
@@ -34,8 +32,8 @@ export function ViolationList() {
       ) : (
         <>
           <p className="mt-1 text-sm text-sub">
-            항목을 누르면 상세가 펼쳐지고 미리보기가 그 위치로 이동해요. 위·아래 화살표와 Home·End 키로 항목 사이를 옮겨 다닐
-            수 있어요.
+            항목을 누르면 이 칸에 상세가 열리고 미리보기가 그 위치로 이동해요. 위·아래 화살표와 Home·End 키로 항목 사이를
+            옮겨 다닐 수 있어요.
           </p>
           <ol className="mt-3.5 grid gap-2.5">
             {shown.map(({ violation, number }) => (

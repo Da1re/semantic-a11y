@@ -19,7 +19,7 @@ export function ViolationDetail({ violation }: ViolationDetailProps) {
   ] as const;
 
   return (
-    <div className="grid gap-2.5 px-3.5 pb-3.5 text-sm min-[600px]:pl-[76px]">
+    <div className="grid gap-3 text-sm">
       <p lang={locale} className="whitespace-pre-line">
         {violation.reason[locale]}
       </p>
