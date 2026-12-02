@@ -9,8 +9,8 @@ export function CtaSection() {
         <PetTeam mode={PET_MODE.HAPPY} className="flex gap-[clamp(8px,2vw,20px)]" petClassName="w-[clamp(48px,7vw,72px)]" />
         <SectionHeading id="cta-title">샘플 세 개로 바로 해 볼 수 있어요</SectionHeading>
         <p className="text-sub">쇼핑몰 상품 상세, 회원가입 폼, 기관 공지·통계. 모두 직접 만든 가상 페이지예요.</p>
-        <Link to="/playground" className="btn-primary min-h-14 px-8 py-3 text-lg">
-          플레이그라운드 열기
+        <Link to="/try" className="btn-primary min-h-14 px-8 py-3 text-lg">
+          체험해 보기
         </Link>
       </div>
     </LandingBand>
