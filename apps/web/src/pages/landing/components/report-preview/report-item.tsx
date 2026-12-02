@@ -1,11 +1,11 @@
 import { SEVERITY_LABEL } from '@semantic-a11y/core';
-import { PET_NAME, PET_TONE, type PetKind } from '@/app/mascot';
+import { PET_NAME, PET_TONE, SeverityIcon, type PetKind } from '@/app/mascot';
 import { PetBadge } from '../../shared';
 
-// 심각도는 색만으로 알리지 않도록 느낌표 개수와 글자를 함께 쓴다. 글자는 실제 리포트와 같게 core 라벨을 쓴다
+// 심각도는 색만으로 알리지 않도록 모양이 다른 아이콘과 글자를 함께 쓴다. 글자는 실제 리포트와 같게 core 라벨을 쓴다
 const SEVERITY = {
-  critical: { mark: '!!', label: SEVERITY_LABEL.critical.ko, chip: 'bg-crit-soft text-crit', pin: 'bg-crit' },
-  serious: { mark: '!', label: SEVERITY_LABEL.serious.ko, chip: 'bg-ser-soft text-ser', pin: 'bg-ser' },
+  critical: { label: SEVERITY_LABEL.critical.ko, chip: 'bg-crit-soft text-crit', pin: 'bg-crit' },
+  serious: { label: SEVERITY_LABEL.serious.ko, chip: 'bg-ser-soft text-ser', pin: 'bg-ser' },
 } as const;
 
 interface ReportItemProps {
@@ -33,7 +33,7 @@ export function ReportItem({ no, kind, severity, title, reason }: ReportItemProp
             <span className="sr-only">번</span>
           </span>
           <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-px text-xs font-bold ${tone.chip}`}>
-            <span aria-hidden="true">{tone.mark}</span>
+            <SeverityIcon severity={severity} />
             {tone.label}
           </span>
           <span className="inline-flex rounded-lg bg-paper px-2 py-px text-xs font-bold text-ink inset-ring-[1.5px] inset-ring-line-strong">
