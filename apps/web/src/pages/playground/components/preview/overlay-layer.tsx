@@ -25,14 +25,14 @@ export function OverlayLayer({ doc }: OverlayLayerProps) {
   const active = usePlaygroundStore((state) => state.highlighted ?? state.selected);
   const selected = usePlaygroundStore((state) => state.selected);
   const focusMode = usePlaygroundStore((state) => state.focusMode);
-  const toggleSelect = usePlaygroundStore((state) => state.toggleSelect);
+  const openViolation = usePlaygroundStore((state) => state.openViolation);
   const violations = data?.violations ?? NO_VIOLATIONS;
   const boxes = useOverlayRects(doc, violations);
   useScrollToSelected(doc, violations);
 
   // 집중 모드는 선택한 위반이 있을 때만 켜진다. 선택이 없으면 평소처럼 모두 보인다
   const focused = focusMode ? boxes.find((box) => box.violation.fingerprint === selected) : undefined;
-  // 담당 친구 필터도 출처 레이어와 같은 자리에서 걸러, 목록에서 빠진 위반은 미리보기 핀에서도 빠진다
+  // 분야 필터도 출처 레이어와 같은 자리에서 걸러, 목록에서 빠진 위반은 미리보기 핀에서도 빠진다
   const isShown = (box: OverlayBoxData) =>
     isLayerVisible(layers, box.violation.judgedBy) && isPetVisible(petFilter, box.violation);
   const visible = focused ? [focused] : boxes.filter(isShown);
@@ -45,7 +45,7 @@ export function OverlayLayer({ doc }: OverlayLayerProps) {
           key={box.violation.fingerprint}
           box={box}
           emphasis={toEmphasis(active, box.violation.fingerprint)}
-          onSelect={toggleSelect}
+          onSelect={openViolation}
         />
       ))}
     </div>,
