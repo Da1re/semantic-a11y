@@ -13,7 +13,7 @@ const MESSAGES: Record<
 > = {
   ko: {
     label:
-      '터미널 예시. npx semantic-a11y https://shop.example --lang ko 를 실행하면 위반 13건과 확인 필요 3건을 찾아 앞 5건을 보여 주고, 리포트를 report.md로 써요.',
+      '터미널 예시. npx @dalre/semantic-a11y https://shop.example --lang ko 를 실행하면 위반 13건과 확인 필요 3건을 찾아 앞 5건을 보여 주고, 리포트를 report.md로 써요.',
     lang: 'ko',
     head: '위반 13 · △ 확인 필요 3 · 규칙 3 / AI 11 / 키보드 2',
     report: '리포트:',
@@ -27,7 +27,7 @@ const MESSAGES: Record<
   },
   en: {
     label:
-      'Terminal example. Running npx semantic-a11y https://shop.example --lang en finds 13 violations and 3 items that need review, shows the first 5, and writes the report to report.md.',
+      'Terminal example. Running npx @dalre/semantic-a11y https://shop.example --lang en finds 13 violations and 3 items that need review, shows the first 5, and writes the report to report.md.',
     lang: 'en',
     head: 'Violations 13 · △ Needs review 3 · Rule 3 / AI 11 / Keyboard 2',
     report: 'Report:',
@@ -69,7 +69,7 @@ export function TerminalCard() {
         aria-hidden="true"
         className={`font-mono text-xs leading-[1.8] whitespace-pre-wrap wrap-anywhere sm:text-[13.5px] ${wideLayout}`}
       >
-        <span className="text-[#c9bedb]">$</span> npx semantic-a11y https://shop.example --lang {messages.lang}
+        <span className="text-[#c9bedb]">$</span> npx @dalre/semantic-a11y https://shop.example --lang {messages.lang}
         {'\n'}
         <span className="text-[#ffd36e]">✖</span> {messages.head}
         {'  '}https://shop.example/{'\n'}
