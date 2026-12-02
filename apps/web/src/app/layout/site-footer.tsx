@@ -6,12 +6,12 @@ import { FooterColumn } from './footer-column';
 
 const LINK = 'text-[15px] underline-offset-4 hover:text-wood-light hover:underline';
 
-// 친구들이 잔디 줄 위에 서 있는 다마고치 바닥. 바탕이 어두워 초점선은 연한 코코아로 바꾼다
+// 친구들이 잔디 줄 위에 서 있는 다마고치 바닥
 export function SiteFooter() {
   const { navItems, footer } = useMessages(LAYOUT_MESSAGES);
 
   return (
-    <footer className="relative mt-18 bg-ground text-ground-ink [&_a:focus-visible]:outline-wood-light">
+    <footer className="relative mt-18 bg-ground text-ground-ink">
       <PetTeam className="absolute -top-11 left-[clamp(16px,8vw,120px)] flex" petClassName="-ml-3 w-11.5 first:ml-0" />
       <div
         aria-hidden="true"

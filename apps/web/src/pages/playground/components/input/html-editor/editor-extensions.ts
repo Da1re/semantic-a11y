@@ -26,7 +26,7 @@ const theme = EditorView.theme({
   },
   '&:has([aria-invalid="true"])': { borderColor: 'var(--color-crit)' },
   // 편집 영역은 기본 테마가 outline을 지워서, 전역 포커스 표시와 같은 테두리를 편집기 바깥에 그린다
-  '&.cm-focused': { outline: '3px solid var(--color-primary)', outlineOffset: '2px' },
+  '&.cm-focused': { outline: '3px solid var(--color-focus)', outlineOffset: '2px' },
   '.cm-scroller': { overflow: 'auto', borderRadius: '14px', fontFamily: 'var(--font-mono)', lineHeight: '1.6' },
   '.cm-content, .cm-gutter': { minHeight: '16rem' },
   '.cm-content': { padding: '12px 0', caretColor: 'var(--color-ink)' },
