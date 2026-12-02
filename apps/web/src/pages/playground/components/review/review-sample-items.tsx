@@ -1,23 +1,19 @@
 import type { SampleId } from '../../constants/sample';
-import { useAuditQuery } from '../../hooks/query/use-audit-query';
 import { ReviewItem } from './review-item';
+import { ReviewEmpty, useReviewItems } from './sample-group';
 
 interface ReviewSampleItemsProps {
   sampleId: SampleId;
 }
 
-// 직접 점검 쿼리를 불러서, 플레이그라운드에서 이미 점검한 샘플은 캐시를 그대로 쓴다.
-// 검수 대기열은 AI 연결 없이 샘플의 mock 판정만 모은다(키를 이 페이지까지 들고 오지 않는다)
 export function ReviewSampleItems({ sampleId }: ReviewSampleItemsProps) {
-  const { data, error } = useAuditQuery({ kind: 'sample', sampleId, llm: null }, null);
-  if (error) return <p className="mt-3 rounded-lg bg-red-50 p-3 text-red-800">{error.message}</p>;
-  if (!data) return <p className="mt-3 text-slate-700">점검하고 있습니다.</p>;
-
-  const items = data.violations.filter((violation) => violation.needsReview);
-  if (items.length === 0) return <p className="mt-3 text-slate-700">확인이 필요한 판정이 없습니다.</p>;
+  const { items, error } = useReviewItems(sampleId);
+  if (error) return <p className="mt-3.5 rounded-2xl bg-crit-soft p-3 text-crit">{error.message}</p>;
+  if (!items) return <p className="mt-3.5 text-sub">점검하고 있어요.</p>;
+  if (items.length === 0) return <ReviewEmpty />;
 
   return (
-    <ol className="mt-4 space-y-4">
+    <ol className="mt-3.5 grid gap-3.5">
       {items.map((violation) => (
         <ReviewItem key={violation.fingerprint} violation={violation} />
       ))}
