@@ -1,8 +1,7 @@
-import { JUDGED_BY, JUDGED_BY_LABEL } from '../../../constants/judged-by';
-import type { JudgeMode } from '../../../engine/types';
+import { JUDGED_BY_LABEL, evaluateReport, hasAiResult } from '@semantic-a11y/core';
+import type { JudgeMode } from '@semantic-a11y/core';
+import { WEB_JUDGED_BY } from '@/pages/playground/constants/web-judged-by';
 import { useCurrentAudit } from '../../../hooks/use-current-audit';
-import { evaluateReport } from '../../../models/evaluate-judgements';
-import { hasAiResult } from '../../../models/judge-mode';
 import { SAMPLE_CATALOG } from '../../../samples';
 import { usePlaygroundStore } from '../../../store/use-playground-store';
 
@@ -49,7 +48,7 @@ export function AccuracyPanel() {
           </tr>
         </thead>
         <tbody>
-          {Object.values(JUDGED_BY).map((judgedBy) => (
+          {WEB_JUDGED_BY.map((judgedBy) => (
             <tr key={judgedBy} className="border-t border-slate-200">
               <th scope="row" className="py-1 text-left font-semibold">
                 {JUDGED_BY_LABEL[judgedBy].ko} <span className="font-normal text-slate-600">(라벨 {rows[judgedBy].labels})</span>

@@ -1,4 +1,4 @@
-import { LLM_PROVIDER, LLM_PROVIDER_LABEL } from '../../constants/llm-provider';
+import { LLM_PROVIDER, LLM_PROVIDER_LABEL } from '@semantic-a11y/core';
 import { useCurrentAudit } from '../../hooks/use-current-audit';
 
 const formatNumber = (value: number) => value.toLocaleString('ko-KR');

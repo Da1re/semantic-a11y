@@ -1,4 +1,4 @@
-import type { Violation } from '../engine/types';
+import type { Violation } from '@semantic-a11y/core';
 
 export interface OverlayBoxData {
   violation: Violation;

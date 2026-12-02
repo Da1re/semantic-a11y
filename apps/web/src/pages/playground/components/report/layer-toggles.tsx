@@ -1,5 +1,6 @@
-import { JUDGED_BY, JUDGED_BY_LABEL } from '../../constants/judged-by';
-import { SEVERITY, SEVERITY_LABEL } from '../../constants/severity';
+import { JUDGED_BY_LABEL, SEVERITY, SEVERITY_LABEL } from '@semantic-a11y/core';
+import { WEB_JUDGED_BY } from '../../constants/web-judged-by';
+
 import { usePlaygroundStore } from '../../store/use-playground-store';
 
 const LINE = {
@@ -19,7 +20,7 @@ export function LayerToggles() {
     <fieldset className="rounded-lg border border-slate-200 p-3">
       <legend className="px-1 text-sm font-semibold">미리보기 표시</legend>
       <div className="flex flex-wrap gap-x-5 gap-y-2">
-        {Object.values(JUDGED_BY).map((judgedBy) => (
+        {WEB_JUDGED_BY.map((judgedBy) => (
           <label key={judgedBy} className="flex cursor-pointer items-center gap-2 text-sm">
             <input
               type="checkbox"

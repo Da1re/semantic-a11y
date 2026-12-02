@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useId } from 'react';
 import { useForm } from 'react-hook-form';
-import { findManualResponseError } from '../../../engine/judge/manual/parse-manual-response';
+import { findManualResponseError } from '@semantic-a11y/core';
 import { withManualResponse } from '../../../models/audit-target';
 import { usePlaygroundStore } from '../../../store/use-playground-store';
 

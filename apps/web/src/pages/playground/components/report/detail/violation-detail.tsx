@@ -1,6 +1,6 @@
-import { SEVERITY_LABEL } from '../../../constants/severity';
-import type { Violation } from '../../../engine/types';
-import { toSourceText, toStandardText } from '../../../models/violation-text';
+import { SEVERITY_LABEL, toSourceText, toStandardText } from '@semantic-a11y/core';
+import type { Violation } from '@semantic-a11y/core';
+
 import { usePlaygroundStore } from '../../../store/use-playground-store';
 import { CodeBlock } from './code-block';
 import { FixSection } from './fix-section';
