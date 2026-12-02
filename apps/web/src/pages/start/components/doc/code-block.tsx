@@ -1,9 +1,15 @@
+import { useMessages, type SiteLocale } from '@/app/i18n';
 import { useCopyText, type CopyStatus } from '../../hooks';
 
-const STATUS_MESSAGE: Record<CopyStatus, string> = {
-  idle: '',
-  copied: '복사했어요.',
-  failed: '복사하지 못했어요. 아래 코드를 직접 선택해 복사해 주세요.',
+const MESSAGES: Record<SiteLocale, { copy: string; status: Record<CopyStatus, string> }> = {
+  ko: {
+    copy: '복사',
+    status: { idle: '', copied: '복사했어요.', failed: '복사하지 못했어요. 아래 코드를 직접 선택해 복사해 주세요.' },
+  },
+  en: {
+    copy: 'Copy',
+    status: { idle: '', copied: 'Copied.', failed: 'Couldn’t copy. Please select the code below and copy it yourself.' },
+  },
 };
 
 // 접힌 줄이 맨 앞에서 다시 시작하면 YAML 들여쓰기를 잘못 읽게 되므로, 그 줄의 들여쓰기보다 더 들어가서 이어지게 한다
@@ -19,6 +25,7 @@ interface CodeBlockProps {
 }
 
 export function CodeBlock({ caption, code }: CodeBlockProps) {
+  const messages = useMessages(MESSAGES);
   const { status, copy } = useCopyText();
 
   return (
@@ -28,10 +35,11 @@ export function CodeBlock({ caption, code }: CodeBlockProps) {
         <div className="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
           {/* 복사 결과를 화면낭독기에도 알리려고 처음부터 상태 영역을 둔다. 저절로 지우지 않는다(KWCAG 6.2.1) */}
           <span role="status" className="text-sm text-sub">
-            {STATUS_MESSAGE[status]}
+            {messages.status[status]}
           </span>
           <button type="button" onClick={() => copy(code)} className="btn-secondary min-h-9 px-3 text-sm">
-            복사<span className="sr-only"> · {caption}</span>
+            {messages.copy}
+            <span className="sr-only"> · {caption}</span>
           </button>
         </div>
       </div>
