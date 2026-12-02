@@ -1,6 +1,7 @@
 import { useMessages } from '@/app/i18n';
 import { PIXEL_ICON, PixelIcon, useMotionStore } from '@/app/mascot';
 import { useScrolledDown } from './hooks/use-scrolled-down';
+import { getPageScroller } from './models/page-scroller';
 
 // 올라간 뒤 키보드 사용자가 맨 위에서 다시 시작하도록 초점을 헤더 첫 링크(처음으로)로 옮긴다.
 // 푸터(진한 코코아) 위에서도 보이도록 연한 테두리를 두른다
@@ -12,7 +13,7 @@ export function ScrollTopButton() {
 
   const toTop = () => {
     const still = paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
+    getPageScroller().scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' });
     document.querySelector<HTMLElement>('header a')?.focus({ preventScroll: true });
   };
 
