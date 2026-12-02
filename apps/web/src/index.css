@@ -227,30 +227,30 @@
     color: var(--color-ink);
   }
 
-  /* 안쪽 스크롤(결과 칸·터미널·편집기)만 코코아 알약 모양. 페이지 본문 영역(#page-scroll)은 늘 보이면 과해서 브라우저 기본으로 둔다(맥은 스크롤할 때만 보임).
+  /* 스크롤바는 코코아 알약 모양(메뉴바 아래 본문 영역과 결과 칸·터미널·편집기).
      어두운 칸은 --scrollbar-thumb·--scrollbar-track을 바꿔 쓴다.
      표준 속성(scrollbar-color)을 주면 크롬이 둥근 모양을 무시하므로 그 속성은 파이어폭스에만 준다 */
-  body *:not(#page-scroll)::-webkit-scrollbar {
+  body *::-webkit-scrollbar {
     width: 12px;
     height: 12px;
   }
-  body *:not(#page-scroll)::-webkit-scrollbar-track {
+  body *::-webkit-scrollbar-track {
     border-radius: 999px;
     background: var(--scrollbar-track, transparent);
   }
-  body *:not(#page-scroll)::-webkit-scrollbar-thumb {
+  body *::-webkit-scrollbar-thumb {
     border: 3px solid transparent;
     border-radius: 999px;
     background: var(--scrollbar-thumb, var(--color-primary)) padding-box;
   }
-  body *:not(#page-scroll)::-webkit-scrollbar-thumb:hover {
+  body *::-webkit-scrollbar-thumb:hover {
     background-color: var(--scrollbar-thumb-hover, var(--color-primary-deep));
   }
-  body *:not(#page-scroll)::-webkit-scrollbar-corner {
+  body *::-webkit-scrollbar-corner {
     background: transparent;
   }
   @supports not selector(::-webkit-scrollbar) {
-    body *:not(#page-scroll) {
+    body * {
       scrollbar-color: var(--scrollbar-thumb, var(--color-primary)) var(--scrollbar-track, transparent);
       scrollbar-width: thin;
     }
