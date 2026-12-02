@@ -1,16 +1,11 @@
-import type { Severity } from '@semantic-a11y/core';
+import { SEVERITY_TONE } from '../../constants/severity-tone';
 import type { Emphasis, OverlayBoxData } from '../../models/overlay-box';
+import { readThemeColor } from '../../models/theme-color';
 
-const SEVERITY_COLOR: Record<Severity, string> = {
-  critical: 'rgb(185, 28, 28)',
-  serious: 'rgb(194, 65, 12)',
-  moderate: 'rgb(3, 105, 161)',
-};
-
-const EMPHASIS_STYLE: Record<Emphasis, { borderWidth: number; opacity: number; background: string }> = {
-  normal: { borderWidth: 2, opacity: 1, background: 'transparent' },
-  active: { borderWidth: 4, opacity: 1, background: 'rgba(37, 99, 235, 0.1)' },
-  dimmed: { borderWidth: 2, opacity: 0.25, background: 'transparent' },
+const EMPHASIS_STYLE: Record<Emphasis, { borderWidth: number; opacity: number; tint: number }> = {
+  normal: { borderWidth: 2, opacity: 1, tint: 0 },
+  active: { borderWidth: 4, opacity: 1, tint: 12 },
+  dimmed: { borderWidth: 2, opacity: 0.25, tint: 0 },
 };
 
 interface OverlayBoxProps {
@@ -22,8 +17,8 @@ interface OverlayBoxProps {
 // 샘플 문서 안에 그려서 Tailwind 클래스가 없다. 그래서 인라인 스타일을 쓴다
 export function OverlayBox({ box, emphasis, onSelect }: OverlayBoxProps) {
   const { violation, number, stackIndex, rect } = box;
-  const color = SEVERITY_COLOR[violation.severity];
-  const { borderWidth, opacity, background } = EMPHASIS_STYLE[emphasis];
+  const color = readThemeColor(SEVERITY_TONE[violation.severity].token);
+  const { borderWidth, opacity, tint } = EMPHASIS_STYLE[emphasis];
   const isRule = violation.judgedBy === 'rule';
 
   return (
@@ -35,7 +30,7 @@ export function OverlayBox({ box, emphasis, onSelect }: OverlayBoxProps) {
           boxSizing: 'border-box',
           border: `${borderWidth}px ${isRule ? 'solid' : 'dashed'} ${color}`,
           borderRadius: 4,
-          background,
+          background: `color-mix(in srgb, ${color} ${tint}%, transparent)`,
           opacity,
           pointerEvents: 'none',
         }}

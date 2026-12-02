@@ -5,12 +5,14 @@ import type { AuditReport, AuditSource } from '@semantic-a11y/core';
 import { toWebReportContext } from '../models/report-context';
 import { toRejectedSet } from '../models/review-decision';
 
-import { toPrintHtml } from '../models/to-print-html';
 import { usePlaygroundStore } from '../store/use-playground-store';
 import { useReviewStore } from '../store/use-review-store';
 import { useCurrentAudit } from './use-current-audit';
 
-type ExportRun = (report: AuditReport, context: ReportContext, fileStem: string) => string;
+/** 화면이 언어별 문장으로 바꾼다. 리포트 언어와 화면 언어가 다를 수 있어서 여기서는 문장을 만들지 않는다 */
+export type ExportStatus = 'idle' | 'json' | 'markdown' | 'print-opened' | 'popup-blocked';
+
+type ExportRun = (report: AuditReport, context: ReportContext, fileStem: string) => ExportStatus;
 
 function toFileStem(source: AuditSource, view: string): string {
   // 파일 이름에 쓸 수 없는 글자(출처 키의 ':' 등)를 하이픈으로 바꾼다. 샘플은 지금처럼 id만 쓴다
@@ -28,25 +30,31 @@ function download(content: string, type: string, fileName: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1_000);
 }
 
-function exportJson(report: AuditReport, context: ReportContext, fileStem: string): string {
+function exportJson(report: AuditReport, context: ReportContext, fileStem: string): ExportStatus {
   download(toReportJson(report, context), 'application/json', `${fileStem}.json`);
-  return 'JSON 파일을 내려받았습니다.';
+  return 'json';
 }
 
-function exportMarkdown(report: AuditReport, context: ReportContext, fileStem: string): string {
+function exportMarkdown(report: AuditReport, context: ReportContext, fileStem: string): ExportStatus {
   download(toMarkdown(toReportDocument(report, context)), 'text/markdown', `${fileStem}-${context.locale}.md`);
-  return 'Markdown 파일을 내려받았습니다.';
+  return 'markdown';
 }
 
-// 전역 print CSS를 건드리지 않으려고, 리포트만 담은 문서를 새 창에 띄워 인쇄한다
-function printPdf(report: AuditReport, context: ReportContext): string {
-  const html = toPrintHtml(toReportDocument(report, context));
-  const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  const opened = window.open(url, '_blank');
-  // 새 창이 문서를 다 읽기 전에 주소를 없애면 빈 창이 뜨므로 넉넉히 기다렸다 해제한다
-  setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  if (!opened) return '팝업이 차단되어 인쇄 창을 열지 못했습니다. 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.';
-  return '인쇄 창을 열었습니다. 대상에서 "PDF로 저장"을 고르면 PDF 파일이 됩니다.';
+// 전역 print CSS를 건드리지 않으려고, 리포트만 담은 문서를 새 창에 띄워 인쇄한다.
+// 팝업 차단을 피하려고 창은 누른 순간 열고, 글꼴 정의까지 든 무거운 리포트 모듈은 그다음에 불러와 채운다
+function printPdf(report: AuditReport, context: ReportContext): ExportStatus {
+  const opened = window.open('', '_blank');
+  if (!opened) return 'popup-blocked';
+  import('../models/print-report/to-report-print-html')
+    .then(({ toReportPrintHtml }) => {
+      const html = toReportPrintHtml(report, context, window.location.origin);
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      opened.location.href = url;
+      // 새 창이 문서를 다 읽기 전에 주소를 없애면 빈 창이 뜨므로 넉넉히 기다렸다 해제한다
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    })
+    .catch(() => opened.close());
+  return 'print-opened';
 }
 
 export function useExportReport() {
@@ -54,13 +62,13 @@ export function useExportReport() {
   const locale = usePlaygroundStore((state) => state.locale);
   const view = usePlaygroundStore((state) => state.view);
   const decisions = useReviewStore((state) => state.decisions);
-  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<ExportStatus>('idle');
 
   const run = (exportRun: ExportRun) => () => {
     if (!report) return;
     const context = toWebReportContext(report.source, { locale, view, generatedAt: new Date(), rejected: toRejectedSet(decisions) });
-    setMessage(exportRun(report, context, toFileStem(report.source, view)));
+    setStatus(exportRun(report, context, toFileStem(report.source, view)));
   };
 
-  return { exportJson: run(exportJson), exportMarkdown: run(exportMarkdown), printPdf: run(printPdf), message };
+  return { exportJson: run(exportJson), exportMarkdown: run(exportMarkdown), printPdf: run(printPdf), status };
 }

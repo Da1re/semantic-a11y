@@ -1,15 +1,23 @@
 import { useRef, useState } from 'react';
-import { REVIEW_STATUS_LABEL } from '../../constants/review-status';
+import { useLocaleStore, useMessages, type SiteLocale } from '@/app/i18n';
+import { REVIEW_STATUS } from '../../constants/review-status';
 import { useReviewStore } from '../../store/use-review-store';
+import { SMALL_BUTTON } from './constants/small-button';
+import { toDecisionText } from './models/to-decision-text';
 import { RejectForm } from './reject-form';
 
-const BUTTON_CLASS = 'rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold hover:border-slate-500';
+const MESSAGES: Record<SiteLocale, { reason: string; undo: string; approve: string; reject: string }> = {
+  ko: { reason: '사유:', undo: '되돌리기', approve: '승인', reject: '반려' },
+  en: { reason: 'Reason:', undo: 'Undo', approve: 'Approve', reject: 'Reject' },
+};
 
 interface ReviewActionsProps {
   fingerprint: string;
 }
 
 export function ReviewActions({ fingerprint }: ReviewActionsProps) {
+  const messages = useMessages(MESSAGES);
+  const locale = useLocaleStore((state) => state.locale);
   const decision = useReviewStore((state) => state.decisions[fingerprint]);
   const approve = useReviewStore((state) => state.approve);
   const reject = useReviewStore((state) => state.reject);
@@ -30,32 +38,36 @@ export function ReviewActions({ fingerprint }: ReviewActionsProps) {
     setIsRejecting(false);
     focusAfterRender(rejectButtonRef);
   };
-  const statusText = decision ? REVIEW_STATUS_LABEL[decision.status].ko : '아직 검수하지 않았습니다.';
-  const rejectReason = decision?.status === 'rejected' ? ` · 사유: ${decision.reason}` : '';
+  const rejectReason = decision?.status === REVIEW_STATUS.REJECTED ? ` ${messages.reason} ${decision.reason}` : '';
 
   return (
-    <div className="space-y-2 border-t border-slate-200 pt-3">
-      <p ref={statusRef} tabIndex={-1} className="text-sm font-semibold">
-        {statusText}
+    <div className="flex flex-wrap items-center gap-2.5 border-t-2 border-dashed border-line pt-3">
+      <p ref={statusRef} tabIndex={-1} className="basis-full text-sm font-bold">
+        {toDecisionText(decision, isRejecting, locale)}
         <span className="font-normal">{rejectReason}</span>
       </p>
       {decision && (
-        <button type="button" onClick={() => decide(() => undo(fingerprint))} className={BUTTON_CLASS}>
-          되돌리기
+        <button type="button" onClick={() => decide(() => undo(fingerprint))} className={`btn-secondary ${SMALL_BUTTON}`}>
+          {messages.undo}
         </button>
       )}
       {!decision && isRejecting && (
         <RejectForm onSubmit={(reason) => decide(() => reject(fingerprint, reason))} onCancel={cancelReject} />
       )}
       {!decision && !isRejecting && (
-        <div className="flex gap-2">
-          <button type="button" onClick={() => decide(() => approve(fingerprint))} className={BUTTON_CLASS}>
-            승인
+        <>
+          <button type="button" onClick={() => decide(() => approve(fingerprint))} className={`btn-primary ${SMALL_BUTTON}`}>
+            {messages.approve}
           </button>
-          <button ref={rejectButtonRef} type="button" onClick={() => setIsRejecting(true)} className={BUTTON_CLASS}>
-            반려
+          <button
+            ref={rejectButtonRef}
+            type="button"
+            onClick={() => setIsRejecting(true)}
+            className={`btn-secondary ${SMALL_BUTTON}`}
+          >
+            {messages.reject}
           </button>
-        </div>
+        </>
       )}
     </div>
   );

@@ -19,7 +19,7 @@ type AiConnectionData = Pick<AiConnectionState, 'connection' | 'rememberStatus'>
 
 const INITIAL_STATE: AiConnectionData = { connection: null, rememberStatus: 'none' };
 
-// 키를 화면 밖 전역에 두지 않으려고 플레이그라운드 페이지 단위로 만든다. 다른 페이지로 가면 함께 사라진다
+// 키를 화면 밖 전역에 두지 않으려고 체험하기 페이지 단위로 만든다. 다른 페이지로 가면 함께 사라진다
 export function createAiConnectionStore() {
   return createStore<AiConnectionState>()((set) => ({
     ...INITIAL_STATE,

@@ -14,7 +14,7 @@ export interface ReviewState {
 
 const INITIAL_DECISIONS: ReviewState['decisions'] = {};
 
-// 플레이그라운드와 검수 페이지가 각자 Provider를 두되 같은 키를 읽어서, 라우터를 건드리지 않고 결정을 공유한다
+// 점검과 사람 확인 페이지가 각자 Provider를 두되 같은 키를 읽어서, 라우터를 건드리지 않고 결정을 공유한다
 export function createReviewStore() {
   return createStore<ReviewState>()(
     persist(

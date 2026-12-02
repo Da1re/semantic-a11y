@@ -17,7 +17,8 @@ export default defineConfig([
       jsxA11y.flatConfigs.recommended,
     ],
     plugins: { 'react-refresh': reactRefresh },
-    languageOptions: { ecmaVersion: 2022, globals: globals.browser },
+    // 루트를 연 에디터가 설정 세 개를 함께 읽으면 tsconfig 기준 폴더를 못 정해서 이 파일의 폴더로 고정한다
+    languageOptions: { ecmaVersion: 2022, globals: globals.browser, parserOptions: { tsconfigRootDir: import.meta.dirname } },
     rules: {
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-explicit-any': 'error',

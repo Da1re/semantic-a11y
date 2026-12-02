@@ -1,4 +1,5 @@
 import { LLM_PROVIDER } from '@semantic-a11y/core';
+import { useMessages, type SiteLocale } from '@/app/i18n';
 import { useAiConnectionActions } from '../../hooks/use-ai-connection-actions';
 import { useAiConnectionStore } from '../../store/use-ai-connection-store';
 
@@ -11,28 +12,33 @@ interface AiConnectionActionsProps {
   onClose: () => void;
 }
 
-const PRIMARY = 'h-10 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800';
-const SECONDARY = 'h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold hover:bg-slate-50';
+const BUTTON = 'btn-secondary min-h-[38px] px-3.5 py-1.5 text-sm';
+
+const MESSAGES: Record<SiteLocale, { settings: string; off: string; disconnect: string; manual: string; key: string }> = {
+  ko: { settings: '설정', off: '끄기', disconnect: '연결 끊기', manual: '내 AI로 판정', key: 'API 키 연결' },
+  en: { settings: 'Settings', off: 'Turn off', disconnect: 'Disconnect', manual: 'Judge with my AI', key: 'Connect API key' },
+};
 
 export function AiConnectionActions({ view, bodyId, onToggle, onClose }: AiConnectionActionsProps) {
   const isConnected = useAiConnectionStore((state) => state.connection !== null);
   const isManual = useAiConnectionStore((state) => state.connection?.provider === LLM_PROVIDER.MANUAL);
   const { disconnect } = useAiConnectionActions();
+  const messages = useMessages(MESSAGES);
 
   if (isConnected) {
     // 내 AI는 키가 없어 "연결"이 아니라 판정 방식을 켜 둔 것이라 설정·끄기 문구를 달리한다
     const settingsView = isManual ? 'manual' : 'settings';
-    const offLabel = isManual ? '끄기' : '연결 끊기';
+    const offLabel = isManual ? messages.off : messages.disconnect;
     return (
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           aria-expanded={view === settingsView}
           aria-controls={bodyId}
           onClick={() => onToggle(settingsView)}
-          className={SECONDARY}
+          className={BUTTON}
         >
-          설정
+          {messages.settings}
         </button>
         <button
           type="button"
@@ -40,7 +46,7 @@ export function AiConnectionActions({ view, bodyId, onToggle, onClose }: AiConne
             disconnect();
             onClose();
           }}
-          className={SECONDARY}
+          className={BUTTON}
         >
           {offLabel}
         </button>
@@ -50,11 +56,11 @@ export function AiConnectionActions({ view, bodyId, onToggle, onClose }: AiConne
 
   return (
     <div className="flex flex-wrap gap-2">
-      <button type="button" aria-expanded={view === 'manual'} aria-controls={bodyId} onClick={() => onToggle('manual')} className={PRIMARY}>
-        내 AI로 판정
+      <button type="button" aria-expanded={view === 'manual'} aria-controls={bodyId} onClick={() => onToggle('manual')} className={BUTTON}>
+        {messages.manual}
       </button>
-      <button type="button" aria-expanded={view === 'key'} aria-controls={bodyId} onClick={() => onToggle('key')} className={SECONDARY}>
-        Claude API 키 입력
+      <button type="button" aria-expanded={view === 'key'} aria-controls={bodyId} onClick={() => onToggle('key')} className={BUTTON}>
+        {messages.key}
       </button>
     </div>
   );

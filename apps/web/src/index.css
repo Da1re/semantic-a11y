@@ -1,17 +1,341 @@
 @import 'tailwindcss';
+/* Pretendard(SIL OFL 1.1, 라이선스 public/fonts/pretendard/LICENSE.txt). 한글 전체 파일은 2MB가 넘어서,
+   화면에 나온 글자가 든 조각만 받도록 유니코드 범위로 나눈 92개 파일을 쓴다 */
+@import './fonts/pretendard.css';
 
+/* HS활공굴림(토활공): 인쇄·웹사이트·임베딩·BI/CI·OFL(수정·복제·공유) 모두 허용, 글꼴 파일 자체의 유료 판매만 금지.
+   출처: 배포처 이용 범위 https://blog.naver.com/hp0/224471962233 (2026-12-02 확인).
+   Bold 파일은 '킨·컴' 같은 일부 ㅋ 음절에 가는 대각선이 들어 있어 싣지 않는다.
+   600·700은 브라우저가 Medium을 굵게 그린다(합성 굵기). 굵기는 거의 같고 대각선이 없다 */
+@font-face {
+  font-family: 'HSHwalgongGulim';
+  src: url('/fonts/hs-hwalgong-gulim-regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HSHwalgongGulim';
+  src: url('/fonts/hs-hwalgong-gulim-medium.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+
+/* Silkscreen(SIL OFL 1.1, public/fonts/silkscreen/OFL.txt): 헤더 언어 버튼의 픽셀 글자. 라틴 글자만 있어 3.5KB */
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('/fonts/silkscreen/silkscreen-regular-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 글자에 쓰는 짝은 모두 4.5:1 이상(종이 위 글자 14.4, 보조 글자 6.7, 코코아 위 흰 글자 8.5) */
 @theme {
-  --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  /* 읽고 고치는 본문은 또렷한 Pretendard, 첫인상을 만드는 제목·메뉴·버튼만 HS활공굴림(display) */
+  --font-sans: 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --font-display: 'HSHwalgongGulim', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+  --font-pixel: 'Silkscreen', 'HSHwalgongGulim', ui-monospace, monospace;
+
+  --color-paper: #fffaf2;
+  --color-surface: #ffffff;
+  --color-ink: #2b2433;
+  --color-sub: #5e5668;
+  --color-line: #ebe2d6;
+  --color-line-strong: #d8ccbb;
+
+  --color-primary: #6b4426;
+  --color-primary-deep: #4a2e18;
+  --color-primary-soft: #fff1d9;
+  --color-secondary: #fff3de;
+  --color-point: #ff7fa6;
+  /* 포커스 테두리: 포인트 핑크를 진하게 해서 크림·LCD·코코아 푸터 어디서나 3:1 이상(가장 낮은 LCD 3.0) */
+  --color-focus: #e64a80;
+
+  --color-rabbit: #ffd6e4;
+  --color-rabbit-ink: #7d3f5c;
+  --color-bear: #cdeee1;
+  --color-bear-ink: #2f5c4f;
+  --color-cat: #e3d9fb;
+  --color-cat-ink: #4b3c80;
+  --color-dog: #f6e2c0;
+  --color-dog-ink: #7a4a14;
+
+  --color-crit: #9e1f3f;
+  --color-crit-soft: #ffe3ea;
+  --color-ser: #8a4a00;
+  --color-ser-soft: #ffeed2;
+  --color-mod: #2f5d73;
+  --color-mod-soft: #e3f1f7;
+
+  --color-lcd: #e3eadf;
+  --color-lcd-grid: rgb(60 80 60 / 0.06);
+  --color-lcd-stripe: rgb(60 80 60 / 0.16);
+  --color-lcd-stripe-soft: rgb(60 80 60 / 0.08);
+  --color-talk: #fdf1d3;
+  --color-talk-ink: #3d2a14;
+  --color-wood: #8b5a2b;
+  --color-wood-light: #d9a066;
+  --color-grass: #9cc98a;
+  --color-grass-deep: #86b874;
+  --color-soil: #5c391f;
+  /* 푸터 바닥은 밝은 화면·어두운 화면 모두 진한 코코아라 글자색도 따로 둔다 */
+  --color-ground: #4a2e18;
+  --color-ground-ink: #fff1d9;
 }
 
-/* 키보드 사용자를 위해 포커스 표시를 브라우저 기본보다 분명하게 */
-:focus-visible {
-  outline: 3px solid var(--color-blue-600);
-  outline-offset: 2px;
+/* 밤 다마고치: 바탕은 어두운 코코아로, 진한 색(글자·버튼·심각도·친구 글자)은 밝게, 연한 색(바탕 칩)은 어둡게 뒤집는다.
+   글자에 쓰는 짝은 모두 4.5:1 이상(바탕 위 글자 14.9, 보조 글자 8.4, 버튼 위 글자 8.7, 심각도 칩 7.1 이상) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-paper: #1c1814;
+  --color-surface: #27211c;
+  --color-ink: #f2ebe3;
+  --color-sub: #bdb1a4;
+  --color-line: #3a312a;
+  --color-line-strong: #54483e;
+
+  --color-primary: #e3ab74;
+  --color-primary-deep: #f4c896;
+  --color-primary-soft: #3a2a1c;
+  --color-secondary: #30271f;
+  --color-focus: #ff7fa6;
+
+  --color-rabbit: #4a2a3a;
+  --color-rabbit-ink: #ffc2d8;
+  --color-bear: #1f3c33;
+  --color-bear-ink: #a6e4cc;
+  --color-cat: #342b52;
+  --color-cat-ink: #d6c9ff;
+  --color-dog: #433219;
+  --color-dog-ink: #f3d19c;
+
+  --color-crit: #ff8fa8;
+  --color-crit-soft: #3f1823;
+  --color-ser: #f2b562;
+  --color-ser-soft: #3b2812;
+  --color-mod: #8ccbe6;
+  --color-mod-soft: #16303b;
+
+  --color-lcd: #1f2a23;
+  --color-lcd-grid: rgb(210 235 210 / 0.05);
+  --color-lcd-stripe: rgb(210 235 210 / 0.12);
+  --color-lcd-stripe-soft: rgb(210 235 210 / 0.05);
+  --color-talk: #2f2519;
+  --color-talk-ink: #f6e3c4;
+  --color-wood: #c99560;
+  --color-ground: #2b1c11;
 }
 
-/* Tailwind v4는 버튼 기본 커서가 default라 v3처럼 pointer로 되돌린다(공식 업그레이드 가이드 스니펫) */
+@utility lcd-screen {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-lcd);
+  background-image:
+    linear-gradient(var(--color-lcd-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-lcd-grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.18);
+}
+
+@utility talk-box {
+  border-radius: 6px;
+  background: var(--color-talk);
+  color: var(--color-talk-ink);
+  box-shadow:
+    0 0 0 3px var(--color-wood-light),
+    0 0 0 6px var(--color-wood);
+}
+
+/* 크기(여백·글자)는 쓰는 곳에서 정한다 */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: var(--color-paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  /* 어두운 화면에서는 주색이 밝아지므로 그림자는 주색을 어둡게 섞어 만든다 */
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--color-primary) 68%, black);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    filter 0.16s ease-out;
+  &:hover {
+    filter: brightness(1.12);
+  }
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--color-primary) 68%, black);
+  }
+  &:disabled {
+    opacity: 0.5;
+    transform: none;
+    filter: none;
+  }
+}
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  box-shadow:
+    inset 0 0 0 2px var(--color-line-strong),
+    0 3px 0 var(--color-line-strong);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    background-color 0.16s ease-out;
+  &:hover {
+    background: var(--color-secondary);
+  }
+  &:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 0 0 2px var(--color-line-strong),
+      0 1px 0 var(--color-line-strong);
+  }
+  &:disabled {
+    opacity: 0.5;
+    transform: none;
+  }
+}
+
+
 @layer base {
+  /* 키보드 사용자를 위해 포커스 표시를 브라우저 기본보다 분명하게, 모서리는 둥글게.
+     base 층에 두어 어두운 칸 같은 곳에서 쓰는 곳이 바꿀 수 있게 한다(둥근 모서리가 있는 요소는 자기 모서리를 따른다) */
+  :focus-visible {
+    border-radius: 6px;
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* 바로가기·차례로 옮겨 갈 때 본문 영역 맨 위에 딱 붙지 않게 조금 띄운다 */
+  #page-scroll {
+    scroll-padding-top: 1rem;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* 안쪽 스크롤(결과 칸·터미널·편집기)만 코코아 알약 모양. 페이지 본문 영역(#page-scroll)은 늘 보이면 과해서 브라우저 기본으로 둔다(맥은 스크롤할 때만 보임).
+     어두운 칸은 --scrollbar-thumb·--scrollbar-track을 바꿔 쓴다.
+     표준 속성(scrollbar-color)을 주면 크롬이 둥근 모양을 무시하므로 그 속성은 파이어폭스에만 준다 */
+  body *:not(#page-scroll)::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  body *:not(#page-scroll)::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: var(--scrollbar-track, transparent);
+  }
+  body *:not(#page-scroll)::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: var(--scrollbar-thumb, var(--color-primary)) padding-box;
+  }
+  body *:not(#page-scroll)::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover, var(--color-primary-deep));
+  }
+  body *:not(#page-scroll)::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    body *:not(#page-scroll) {
+      scrollbar-color: var(--scrollbar-thumb, var(--color-primary)) var(--scrollbar-track, transparent);
+      scrollbar-width: thin;
+    }
+  }
+
+  /* 펼치기(details)는 높이가 0에서 내용 높이까지 부드럽게 열린다. 지원하지 않는 브라우저는 그냥 바로 열린다 */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size 260ms ease-out,
+      opacity 260ms ease-out,
+      content-visibility 260ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details::details-content {
+      transition: none;
+    }
+  }
+
+  /* Pretendard는 기본 자간이 넓어 보여 살짝 좁힌다. HS활공굴림·픽셀 글자는 본래 자간으로 둔다 */
+  body,
+  .font-sans {
+    letter-spacing: -0.02em;
+  }
+  h1,
+  h2,
+  h3,
+  button,
+  summary,
+  .font-display,
+  .font-pixel {
+    letter-spacing: 0;
+  }
+
+  /* 누르는 것(버튼·펼치기)도 제목처럼 첫인상을 만드는 글자라 HS활공굴림. 긴 글을 담는 카드형 버튼은 쓰는 곳에서 font-sans로 되돌린다 */
+  h1,
+  h2,
+  h3,
+  button,
+  summary {
+    font-family: var(--font-display);
+  }
+
+  /* HS활공굴림은 Bold가 가장 굵어서, 제목만 같은 색 외곽선을 덧그려 더 굵게 보이게 한다(작은 글씨는 획 사이가 메워져서 뺀다) */
+  h1,
+  h2 {
+    -webkit-text-stroke: 0.035em currentColor;
+  }
+
+  /* 누르거나 올려서 색·테두리가 바뀌는 것은 모두 부드럽게 바뀌게 한다. 움직임 줄이기를 켜면 위치 이동은 빼고 색만 바뀐다 */
+  a,
+  button,
+  summary,
+  label,
+  input,
+  select,
+  textarea,
+  [role='button'] {
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity, filter, transform;
+    transition-duration: 160ms;
+    transition-timing-function: ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a,
+    button,
+    summary,
+    label,
+    input,
+    select,
+    textarea,
+    [role='button'] {
+      transition-property: color, background-color, border-color, text-decoration-color, box-shadow, opacity, filter;
+    }
+  }
+
+  /* Tailwind v4는 버튼 기본 커서가 default라 v3처럼 pointer로 되돌린다(공식 업그레이드 가이드 스니펫) */
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
