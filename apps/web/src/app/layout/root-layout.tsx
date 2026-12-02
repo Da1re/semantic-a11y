@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router';
+import { Outlet, ScrollRestoration } from 'react-router';
 import { MotionStoreProvider } from '@/app/mascot';
 import { SiteFooter } from '@/app/layout/site-footer';
 import { SiteHeader } from '@/app/layout/site-header';
@@ -22,6 +22,8 @@ export function RootLayout() {
         </main>
         <SiteFooter />
       </div>
+      {/* 새 페이지로 가면 맨 위에서 시작하고, 뒤로 가기는 보던 자리로 돌아간다 */}
+      <ScrollRestoration />
     </MotionStoreProvider>
   );
 }
