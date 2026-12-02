@@ -61,11 +61,15 @@ export const PET_PALETTE: Record<PetKind, PixelPalette> = {
 };
 
 // r 느낌표·하트 · k 글자
+// 속 칸을 7×7로 두고 그림은 5줄로 그려 위아래·양옆에 한 칸씩 비운다(꽉 차거나 한쪽으로 쏠려 보이지 않게)
+const BUBBLE_TOP = ['.ooooooo.', 'owwwwwwwo'];
+const BUBBLE_BOTTOM = ['owwwwwwwo', '.ooooooo.', '..oo.....'];
+
 export const EMOTE_ROWS: Record<Emote, PixelRows> = {
-  oops: ['.ooooooo.', 'owwwwwwwo', 'owwwrwwwo', 'owwwrwwwo', 'owwwrwwwo', 'owwwwwwwo', 'owwwrwwwo', '.ooooooo.', '..oo.....'],
-  done: ['.ooooooo.', 'owrrwrrwo', 'orrrrrrro', 'orrrrrrro', 'owrrrrrwo', 'owwrrrwwo', 'owwwrwwwo', '.ooooooo.', '..oo.....'],
-  zzz: ['.ooooooo.', 'owwwwwwwo', 'owkkkkkwo', 'owwwwkwwo', 'owwwkwwwo', 'owwkwwwwo', 'owkkkkkwo', '.ooooooo.', '..oo.....'],
-  ask: ['.ooooooo.', 'owwkkkwwo', 'owkwwwkwo', 'owwwwkwwo', 'owwwkwwwo', 'owwwwwwwo', 'owwwkwwwo', '.ooooooo.', '..oo.....'],
+  oops: [...BUBBLE_TOP, 'owwwrwwwo', 'owwwrwwwo', 'owwwrwwwo', 'owwwwwwwo', 'owwwrwwwo', ...BUBBLE_BOTTOM],
+  done: [...BUBBLE_TOP, 'owrrwrrwo', 'owrrrrrwo', 'owrrrrrwo', 'owwrrrwwo', 'owwwrwwwo', ...BUBBLE_BOTTOM],
+  zzz: [...BUBBLE_TOP, 'owkkkkkwo', 'owwwwkwwo', 'owwwkwwwo', 'owwkwwwwo', 'owkkkkkwo', ...BUBBLE_BOTTOM],
+  ask: [...BUBBLE_TOP, 'owwkkkwwo', 'owwwwwkwo', 'owwwkkwwo', 'owwwwwwwo', 'owwwkwwwo', ...BUBBLE_BOTTOM],
 };
 
 export const EMOTE_PALETTE: PixelPalette = { o: '#6b4a2b', w: '#fffaf0', r: '#ff6f61', k: '#6b4a2b' };
