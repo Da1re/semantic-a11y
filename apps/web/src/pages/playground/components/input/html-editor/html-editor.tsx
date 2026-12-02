@@ -11,6 +11,8 @@ export interface HtmlEditorProps {
   labelId: string;
   describedBy: string;
   invalid: boolean;
+  /** 빈 편집기에 보이는 안내 글. 화면 언어가 바뀌면 편집기를 다시 만들지 않고 이것만 바꾼다 */
+  placeholder: string;
 }
 
 export function HtmlEditor(props: HtmlEditorProps) {

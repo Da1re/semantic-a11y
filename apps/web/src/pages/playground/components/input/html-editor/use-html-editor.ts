@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Compartment } from '@codemirror/state';
-import { EditorView } from '@codemirror/view';
+import { EditorView, placeholder as placeholderText } from '@codemirror/view';
 import { HTML_EDITOR_EXTENSIONS } from './editor-extensions';
 import type { HtmlEditorProps } from './html-editor';
 
@@ -17,15 +17,16 @@ function toContentAttributes({ contentId, labelId, describedBy, invalid }: AttrO
 }
 
 export function useHtmlEditor(parentRef: RefObject<HTMLDivElement | null>, options: HtmlEditorProps) {
-  const { value, onChange, onBlur, fieldRef, contentId, labelId, describedBy, invalid } = options;
+  const { value, onChange, onBlur, fieldRef, contentId, labelId, describedBy, invalid, placeholder } = options;
   const [attrs] = useState(() => new Compartment());
+  const [hint] = useState(() => new Compartment());
   const viewRef = useRef<EditorView | null>(null);
   // 편집기는 한 번만 만들고, 바뀌는 처리기·값은 ref로 넘겨 다시 만들지 않는다(다시 만들면 커서·되돌리기 기록이 사라진다)
-  const latest = useRef({ value, onChange, onBlur, attrOptions: { contentId, labelId, describedBy, invalid } });
+  const latest = useRef({ value, onChange, onBlur, placeholder, attrOptions: { contentId, labelId, describedBy, invalid } });
   const emitted = useRef(value);
 
   useEffect(() => {
-    latest.current = { value, onChange, onBlur, attrOptions: { contentId, labelId, describedBy, invalid } };
+    latest.current = { value, onChange, onBlur, placeholder, attrOptions: { contentId, labelId, describedBy, invalid } };
   });
 
   useEffect(() => {
@@ -37,6 +38,7 @@ export function useHtmlEditor(parentRef: RefObject<HTMLDivElement | null>, optio
       extensions: [
         HTML_EDITOR_EXTENSIONS,
         attrs.of(toContentAttributes(latest.current.attrOptions)),
+        hint.of(placeholderText(latest.current.placeholder)),
         EditorView.updateListener.of((update) => {
           if (!update.docChanged) return;
           emitted.current = update.state.doc.toString();
@@ -50,7 +52,7 @@ export function useHtmlEditor(parentRef: RefObject<HTMLDivElement | null>, optio
       view.destroy();
       viewRef.current = null;
     };
-  }, [attrs, parentRef]);
+  }, [attrs, hint, parentRef]);
 
   // 제출할 때 오류가 있으면 react-hook-form이 이 칸으로 초점을 옮길 수 있게 편집 영역을 알려 준다
   useEffect(() => {
@@ -60,6 +62,10 @@ export function useHtmlEditor(parentRef: RefObject<HTMLDivElement | null>, optio
   useEffect(() => {
     viewRef.current?.dispatch({ effects: attrs.reconfigure(toContentAttributes({ contentId, labelId, describedBy, invalid })) });
   }, [attrs, contentId, labelId, describedBy, invalid]);
+
+  useEffect(() => {
+    viewRef.current?.dispatch({ effects: hint.reconfigure(placeholderText(placeholder)) });
+  }, [hint, placeholder]);
 
   // 폼 쪽에서 값을 바꾼 경우(초기화 등)에만 편집기 내용을 맞춘다. 방금 편집기가 보낸 값이면 건너뛴다
   useEffect(() => {
