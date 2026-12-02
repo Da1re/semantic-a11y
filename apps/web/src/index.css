@@ -217,6 +217,11 @@
     outline-offset: 2px;
   }
 
+  /* 위로 올라갈 때 다시 내려오는 헤더 밑에 키보드 초점·바로가기 대상이 숨지 않게 그만큼 띄운다 */
+  html {
+    scroll-padding-top: calc(var(--header-h, 0px) + 1rem);
+  }
+
   body {
     background: var(--color-paper);
     color: var(--color-ink);
