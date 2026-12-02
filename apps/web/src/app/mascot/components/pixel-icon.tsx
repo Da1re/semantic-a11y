@@ -1,4 +1,4 @@
-import { PIXEL_ICON_IMAGE, type PixelIconName } from '../models/pixel-icons';
+import { PIXEL_ICON_IMAGE, type PixelIconName } from '@semantic-a11y/core';
 import { PixelSvg } from './pixel-svg';
 
 interface PixelIconProps {

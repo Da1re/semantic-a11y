@@ -45,9 +45,9 @@ function exportMarkdown(report: AuditReport, context: ReportContext, fileStem: s
 function printPdf(report: AuditReport, context: ReportContext): ExportStatus {
   const opened = window.open('', '_blank');
   if (!opened) return 'popup-blocked';
-  import('../models/print-report/to-report-print-html')
-    .then(({ toReportPrintHtml }) => {
-      const html = toReportPrintHtml(report, context, window.location.origin);
+  import('../models/print-report/to-web-report-print-html')
+    .then(({ toWebReportPrintHtml }) => {
+      const html = toWebReportPrintHtml(report, context, window.location.origin);
       const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
       opened.location.href = url;
       // 새 창이 문서를 다 읽기 전에 주소를 없애면 빈 창이 뜨므로 넉넉히 기다렸다 해제한다

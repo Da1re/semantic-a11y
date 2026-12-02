@@ -1,7 +1,9 @@
 import { readFile } from 'node:fs/promises';
+import { basename, join, resolve } from 'node:path';
 import type { ExpectedLabel } from '@semantic-a11y/core';
+import type { Browser } from 'playwright-core';
 import { launchBrowser } from '../browser';
-import { printAccuracy, printSummary, toExitCode, writeReports } from '../output';
+import { printAccuracy, printSummary, toExitCode, writePdfReport, writeReports } from '../output';
 import { CliError, type CliOptions, type PageResult } from '../types';
 import { createCliJudge } from './create-cli-judge';
 import { resolveInput } from './resolve-input';
@@ -13,9 +15,29 @@ async function readExpected(path: string): Promise<ExpectedLabel[]> {
   return parsed as ExpectedLabel[];
 }
 
-async function report(results: PageResult[], options: CliOptions): Promise<0 | 1 | 2> {
-  const runDir = await writeReports(results, { outDir: options.outDir, locale: options.locale, generatedAt: new Date() });
-  process.stdout.write(printSummary(results, options.locale, runDir));
+// 로컬 폴더·파일은 임시 서버(127.0.0.1:포트)로 열어서, 보고서에는 그 주소 대신 이름·경로를 쓴다
+function toPdfNames(options: CliOptions, results: PageResult[]) {
+  const local = !/^https?:\/\//.test(options.input);
+  const labelOf = (url: string) => (local ? new URL(url).pathname : url);
+  const site = local ? basename(resolve(options.input)) : new URL(options.input).host;
+  const only = results.length === 1 ? results[0] : undefined;
+  return { labelOf, title: only && !local ? only.url : site };
+}
+
+// PDF는 덤이라 만들다 실패해도 점검 결과(종료 코드)는 그대로 두고 알리기만 한다
+async function writePdf(browser: Browser, results: PageResult[], options: CliOptions, runDir: string, generatedAt: Date) {
+  if (!options.pdf) return undefined;
+  const dirs = [runDir, join(options.outDir, 'latest')];
+  return writePdfReport(browser, results, { dirs, locale: options.locale, generatedAt, ...toPdfNames(options, results) })
+    .then((written) => (written ? ('written' as const) : undefined))
+    .catch(() => 'failed' as const);
+}
+
+async function report(browser: Browser, results: PageResult[], options: CliOptions): Promise<0 | 1 | 2> {
+  const generatedAt = new Date();
+  const runDir = await writeReports(results, { outDir: options.outDir, locale: options.locale, generatedAt });
+  const pdf = await writePdf(browser, results, options, runDir, generatedAt);
+  process.stdout.write(printSummary(results, options.locale, runDir, pdf));
   if (options.expect) process.stdout.write(printAccuracy(results, await readExpected(options.expect)));
   return toExitCode(results, options.strict);
 }
@@ -28,7 +50,7 @@ export async function runCheck(options: CliOptions): Promise<0 | 1 | 2> {
   });
   try {
     const results = await runSite({ browser, options, judge: createCliJudge(options) }, input);
-    return await report(results, options);
+    return await report(browser, results, options);
   } finally {
     await browser.close();
     await input.close();

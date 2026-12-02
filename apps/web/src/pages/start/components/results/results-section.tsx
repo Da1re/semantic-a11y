@@ -32,8 +32,12 @@ const MESSAGES: Record<SiteLocale, ResultsMessages> = {
     filesTitle: '리포트 파일',
     files: [
       <>
-        <InlineCode>.semantic-a11y/&lt;시각&gt;/report.md</InlineCode>와 <InlineCode>report.json</InlineCode>에 쓰고, 같은 내용을{' '}
-        <InlineCode>.semantic-a11y/latest/</InlineCode>에도 써요.
+        <InlineCode>.semantic-a11y/&lt;시각&gt;/report.md</InlineCode>·<InlineCode>report.json</InlineCode>·<InlineCode>report.pdf</InlineCode>에
+        쓰고, 같은 내용을 <InlineCode>.semantic-a11y/latest/</InlineCode>에도 써요.
+      </>,
+      <>
+        <InlineCode>report.pdf</InlineCode>는 체험하기의 PDF와 같은 디자인 보고서예요. 여러 페이지를 점검하면 페이지별로 묶어요. 필요 없으면{' '}
+        <InlineCode>--no-pdf</InlineCode>로 꺼요.
       </>,
       <>
         리포트 폴더 안에 <InlineCode>*</InlineCode> 한 줄짜리 <InlineCode>.gitignore</InlineCode>를 만들어 리포트가 커밋되지 않게
@@ -70,8 +74,12 @@ const MESSAGES: Record<SiteLocale, ResultsMessages> = {
     filesTitle: 'Report files',
     files: [
       <>
-        Written to <InlineCode>.semantic-a11y/&lt;timestamp&gt;/report.md</InlineCode> and <InlineCode>report.json</InlineCode>,
-        with the same content also written to <InlineCode>.semantic-a11y/latest/</InlineCode>.
+        Written to <InlineCode>.semantic-a11y/&lt;timestamp&gt;/report.md</InlineCode>, <InlineCode>report.json</InlineCode>, and{' '}
+        <InlineCode>report.pdf</InlineCode>, with the same content also written to <InlineCode>.semantic-a11y/latest/</InlineCode>.
+      </>,
+      <>
+        <InlineCode>report.pdf</InlineCode> is the same designed report as the PDF in Try it. Multiple pages are grouped page by
+        page. Turn it off with <InlineCode>--no-pdf</InlineCode>.
       </>,
       <>
         A one-line <InlineCode>.gitignore</InlineCode> containing <InlineCode>*</InlineCode> is created in the report folder so

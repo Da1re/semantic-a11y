@@ -1,5 +1,5 @@
 import { useMessages } from '@/app/i18n';
-import { PIXEL_ICON } from '../models/pixel-icons';
+import { PIXEL_ICON } from '@semantic-a11y/core';
 import { useMotionStore } from '../store/use-motion-store';
 import { PixelIcon } from './pixel-icon';
 

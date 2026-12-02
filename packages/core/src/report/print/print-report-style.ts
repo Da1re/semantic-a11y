@@ -1,7 +1,6 @@
-/* 인쇄 창 전용. 이 앱의 CSS를 불러오지 않는 별도 문서라 토큰 대신 값을 직접 쓴다(밝은 화면 색).
-   __ORIGIN__·__FOOTER__는 만들 때 바꿔 넣는다 */
-@font-face { font-family: 'HS'; src: url('__ORIGIN__/fonts/hs-hwalgong-gulim-medium.otf') format('opentype'); font-weight: 500; }
-@page {
+// 인쇄 문서 전용 스타일. 앱의 CSS를 불러오지 않는 별도 문서라 토큰 대신 값을 직접 쓴다(밝은 화면 색).
+// __FOOTER__는 만들 때 바닥글 문자열로 바꿔 넣고, 글꼴(@font-face)은 부르는 쪽이 따로 준다
+export const PRINT_STYLE = `@page {
   size: A4;
   margin: 16mm 15mm 20mm;
   @bottom-left { content: __FOOTER__; font: 8.5pt 'Pretendard Variable', sans-serif; color: #5e5668; }
@@ -27,6 +26,7 @@ code, pre { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spaci
 .cover-pets span { display: block; width: 84px; }
 .cover-pets span + span { margin-left: -17px; }
 .lcd h1 { margin: 7mm 0 0; font-size: 32pt; line-height: 1.2; -webkit-text-stroke: 0.035em currentColor; overflow-wrap: anywhere; }
+.lcd h1.long { font-size: 22pt; }
 .lcd-sub { margin: 4mm 0 0; color: #5e5668; font-size: 12pt; }
 .big { display: flex; align-items: center; gap: 8mm; margin-top: 14mm; }
 .total { display: flex; align-items: baseline; gap: 2mm; margin: 0; font-size: 14pt; font-weight: 700; white-space: nowrap; }
@@ -42,7 +42,8 @@ code, pre { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spaci
 .toc li::before { content: counter(toc); width: 6mm; font: 500 13pt 'HS', sans-serif; color: #6b4426; }
 .toc b { font-size: 12pt; }
 .toc span { flex: 1; color: #5e5668; font-size: 9.5pt; }
-.grass { position: absolute; left: 0; right: 0; bottom: 0; height: 5mm; background: repeating-linear-gradient(90deg, #9cc98a 0 3mm, #86b874 3mm 6mm); }
+/* PDF 뷰어마다 줄무늬 그라데이션을 다르게 그려서 단색 + 위쪽 진한 줄로 풀밭을 만든다 */
+.grass { position: absolute; left: 0; right: 0; bottom: 0; height: 5mm; background: #9cc98a; border-top: 1.2mm solid #86b874; }
 
 /* 한눈에 보기 */
 .summary { break-after: page; }
@@ -91,7 +92,10 @@ code, pre { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spaci
 .vcard header { display: flex; align-items: center; gap: 3mm; }
 .vcard header div { flex: 1; min-width: 0; }
 .who { margin: 0; font-size: 9pt; font-weight: 700; }
-.vcard h3 { margin: 0.5mm 0 0; font-size: 13pt; color: #2b2433; }
+.vcard h3, .vcard h4 { margin: 0.5mm 0 0; font-size: 13pt; font-weight: 500; color: #2b2433; font-family: 'HS', sans-serif; letter-spacing: 0; }
+.page-head { margin: 8mm 0 3mm; padding-top: 3mm; border-top: 0.5mm solid #ebe2d6; font-size: 12pt; color: #4a2e18; overflow-wrap: anywhere; }
+.page-head small { margin-left: 2mm; font: 500 9pt 'Pretendard Variable', sans-serif; color: #5e5668; }
+.first .where { margin: 0.5mm 0 0; color: #6b4426; font-size: 8.5pt; overflow-wrap: anywhere; }
 .tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1.5mm; max-width: 45mm; }
 .reason { margin: 3mm 0 0; }
 .meta { display: grid; grid-template-columns: auto 1fr; gap: 0.6mm 4mm; margin: 3mm 0 0; font-size: 9pt; }
@@ -114,3 +118,4 @@ code, pre { font-family: ui-monospace, 'SF Mono', Menlo, monospace; letter-spaci
 .kw .n { text-align: right; }
 .about { margin: 0; padding-left: 5mm; }
 .about li + li { margin-top: 1.5mm; }
+`;

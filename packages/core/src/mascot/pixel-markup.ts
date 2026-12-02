@@ -1,4 +1,4 @@
-import type { PetKind } from '../constants/pet';
+import type { PetKind } from './pet-identity';
 import { petImage, type PixelImage } from './pixel-art';
 import { PIXEL_ICON_IMAGE, type PixelIconName } from './pixel-icons';
 import { PET_FACE } from './pixel-sprites';
