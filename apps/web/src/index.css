@@ -150,6 +150,12 @@
     color: var(--color-ink);
   }
 
+  /* HS활공굴림은 Bold가 가장 굵어서, 제목만 같은 색 외곽선을 덧그려 더 굵게 보이게 한다(작은 글씨는 획 사이가 메워져서 뺀다) */
+  h1,
+  h2 {
+    -webkit-text-stroke: 0.035em currentColor;
+  }
+
   /* Tailwind v4는 버튼 기본 커서가 default라 v3처럼 pointer로 되돌린다(공식 업그레이드 가이드 스니펫) */
   button:not(:disabled),
   [role='button']:not(:disabled) {
