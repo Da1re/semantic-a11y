@@ -16,8 +16,8 @@ export function ReviewNote({ fingerprint }: ReviewNoteProps) {
   return (
     <p className="rounded-xl bg-primary-soft px-3 py-2 text-sm text-primary">
       {message}{' '}
-      <Link to="/playground/review" className="font-bold underline underline-offset-[3px]">
-        {decision ? '검수 대기열에서 바꾸기' : '검수 대기열에서 확인'}
+      <Link to="/try/review" className="font-bold underline underline-offset-[3px]">
+        {decision ? '사람 확인에서 바꾸기' : '사람 확인으로 가기'}
       </Link>
     </p>
   );

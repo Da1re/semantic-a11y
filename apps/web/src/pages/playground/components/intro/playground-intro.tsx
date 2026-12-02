@@ -1,8 +1,11 @@
+import { TryNav } from '../try-nav/try-nav';
+
 export function PlaygroundIntro() {
   return (
     <>
-      <h1 className="text-[clamp(28px,3.4vw,40px)] leading-[1.3] font-bold tracking-[-0.02em]">플레이그라운드</h1>
-      <p className="mt-3 max-w-[42em] text-sub">
+      <h1 className="text-[clamp(28px,3.4vw,40px)] leading-[1.3] font-bold tracking-[-0.02em]">체험하기</h1>
+      <TryNav />
+      <p className="mt-4 max-w-[42em] text-sub">
         샘플을 고르고 점검하기를 누르면, 규칙 엔진(axe-core)이 찾은 위반과 친구 넷이 의미로 다시 본 위반을 미리보기 위에
         표시해요.
       </p>

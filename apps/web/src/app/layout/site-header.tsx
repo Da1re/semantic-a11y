@@ -2,8 +2,9 @@ import { Link, NavLink } from 'react-router';
 import { MotionToggle, PetTeam } from '@/app/mascot';
 
 const NAV_ITEMS = [
-  { to: '/playground', label: '플레이그라운드' },
-  { to: '/playground/review', label: '검수 대기열' },
+  { to: '/try', label: '체험하기' },
+  { to: '/start', label: '시작하기' },
+  { to: '/how', label: '판정 방식' },
 ] as const;
 
 // 밑줄이 헤더 아랫선 위에 겹쳐 앉도록 링크를 줄 높이만큼 늘리고 밑줄을 아랫선 두께만큼 내린다.
@@ -29,7 +30,6 @@ export function SiteHeader() {
               <li key={item.to}>
                 <NavLink
                   to={item.to}
-                  end
                   className={({ isActive }) => `${NAV_LINK} ${isActive ? NAV_ACTIVE : NAV_IDLE}`}
                 >
                   {item.label}

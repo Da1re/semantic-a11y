@@ -21,7 +21,7 @@ export function HeroCopy() {
         알려 주는지, 색으로만 말하고 있지 않은지, 키보드로 닿는지를 나눠 맡아 다시 보고 고칠 코드까지 알려 줘요.
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-3.5">
-        <Link to="/playground" className="btn-primary min-h-14 px-8 py-3 text-lg">
+        <Link to="/try" className="btn-primary min-h-14 px-8 py-3 text-lg">
           샘플로 점검해 보기
         </Link>
         <a href="#cli" className="btn-secondary min-h-14 px-8 py-3 text-lg">

@@ -16,7 +16,7 @@ interface ReportItemProps {
   reason: string;
 }
 
-// 번호 핀이 네모면 AI 판정, 동그라미면 규칙 판정(플레이그라운드와 같은 약속)
+// 번호 핀이 네모면 AI 판정, 동그라미면 규칙 판정(체험하기 화면과 같은 약속)
 export function ReportItem({ no, kind, severity, title, reason }: ReportItemProps) {
   const tone = SEVERITY[severity];
 
