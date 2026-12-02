@@ -1,5 +1,6 @@
 import { createStore } from 'zustand/vanilla';
 import type { ReportLocale } from '@semantic-a11y/core';
+import type { PetKind } from '@/app/mascot';
 import type { WebJudgedBy } from '../constants/web-judged-by';
 
 import type { ReportView } from '../constants/report-view';
@@ -15,6 +16,7 @@ export interface PlaygroundState {
   /** 키보드 초점이 있는 위반. 마우스를 올린 것(highlighted)과 달리 미리보기를 그 위치로 스크롤한다 */
   focused: string | null;
   layers: Record<WebJudgedBy, boolean>;
+  petFilter: Record<PetKind, boolean>;
   focusMode: boolean;
   startAudit: (target: AuditTarget) => void;
   clearAudit: () => void;
@@ -25,17 +27,30 @@ export interface PlaygroundState {
   focusItem: (fingerprint: string | null) => void;
   toggleSelect: (fingerprint: string) => void;
   toggleLayer: (judgedBy: WebJudgedBy) => void;
+  togglePetFilter: (kind: PetKind) => void;
   toggleFocusMode: () => void;
   reset: () => void;
 }
 
 type PlaygroundData = Pick<
   PlaygroundState,
-  'auditTarget' | 'fixesApplied' | 'view' | 'locale' | 'highlighted' | 'selected' | 'focused' | 'layers' | 'focusMode'
+  | 'auditTarget'
+  | 'fixesApplied'
+  | 'view'
+  | 'locale'
+  | 'highlighted'
+  | 'selected'
+  | 'focused'
+  | 'layers'
+  | 'petFilter'
+  | 'focusMode'
 >;
 
 // 결과가 바뀌면 이전 결과의 지문을 가리키는 강조·선택·초점이 남지 않도록 함께 비운다
 const NO_SELECTION = { highlighted: null, selected: null, focused: null } as const;
+
+// 새 대상을 점검하면 이전에 꺼 둔 친구 때문에 위반이 안 보이는 일이 없도록 넷 다 켠다
+const ALL_PETS: Record<PetKind, boolean> = { rabbit: true, bear: true, cat: true, dog: true };
 
 const INITIAL_STATE: PlaygroundData = {
   auditTarget: null,
@@ -44,6 +59,7 @@ const INITIAL_STATE: PlaygroundData = {
   locale: 'ko',
   ...NO_SELECTION,
   layers: { rule: true, ai: true },
+  petFilter: ALL_PETS,
   focusMode: false,
 };
 
@@ -51,8 +67,9 @@ export function createPlaygroundStore() {
   return createStore<PlaygroundState>()((set) => ({
     ...INITIAL_STATE,
     // 점검 대상이 바뀌면 이전 대상의 수정 적용 상태도 새 결과와 어긋나므로 함께 비운다
-    startAudit: (auditTarget) => set({ auditTarget, fixesApplied: false, view: 'original', ...NO_SELECTION }),
-    clearAudit: () => set({ auditTarget: null, fixesApplied: false, view: 'original', ...NO_SELECTION }),
+    startAudit: (auditTarget) =>
+      set({ auditTarget, fixesApplied: false, view: 'original', petFilter: ALL_PETS, ...NO_SELECTION }),
+    clearAudit: () => set({ auditTarget: null, fixesApplied: false, view: 'original', petFilter: ALL_PETS, ...NO_SELECTION }),
     applyAllFixes: () => set({ fixesApplied: true, view: 'fixed', ...NO_SELECTION }),
     // 선택한 위반이 다른 보기에는 없을 수 있어서 선택을 비운다
     changeView: (view) => set({ view, ...NO_SELECTION }),
@@ -63,6 +80,7 @@ export function createPlaygroundStore() {
     focusItem: (fingerprint) => set({ focused: fingerprint, highlighted: fingerprint }),
     toggleSelect: (fingerprint) => set((state) => ({ selected: state.selected === fingerprint ? null : fingerprint })),
     toggleLayer: (judgedBy) => set((state) => ({ layers: { ...state.layers, [judgedBy]: !state.layers[judgedBy] } })),
+    togglePetFilter: (kind) => set((state) => ({ petFilter: { ...state.petFilter, [kind]: !state.petFilter[kind] } })),
     toggleFocusMode: () => set((state) => ({ focusMode: !state.focusMode })),
     reset: () => set(INITIAL_STATE),
   }));

@@ -26,7 +26,7 @@ export function AiSettingsForm({ onDone }: AiSettingsFormProps) {
           <ModelField />
           <button
             type="submit"
-            className="h-11 rounded-lg bg-blue-700 px-5 font-semibold text-white hover:bg-blue-800 md:mt-7.5"
+            className="btn-primary h-11 px-5 md:mt-7.5"
           >
             저장
           </button>

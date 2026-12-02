@@ -11,12 +11,12 @@ export function ReviewNote({ fingerprint }: ReviewNoteProps) {
   const decision = useReviewStore((state) => state.decisions[fingerprint]);
   const message = decision
     ? `검수 결과: ${REVIEW_STATUS_LABEL[decision.status].ko}.`
-    : 'AI 신뢰도가 70% 미만이라 사람 확인이 필요합니다.';
+    : 'AI 신뢰도가 70% 미만이라 사람 확인이 필요해요.';
 
   return (
-    <p className="rounded-md bg-violet-50 p-2 text-sm text-violet-900">
+    <p className="rounded-xl bg-primary-soft px-3 py-2 text-sm text-primary">
       {message}{' '}
-      <Link to="/playground/review" className="font-semibold underline">
+      <Link to="/playground/review" className="font-bold underline underline-offset-[3px]">
         {decision ? '검수 대기열에서 바꾸기' : '검수 대기열에서 확인'}
       </Link>
     </p>

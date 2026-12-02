@@ -4,7 +4,8 @@ import { useCurrentAudit } from '../../hooks/use-current-audit';
 import { useOverlayRects } from '../../hooks/use-overlay-rects';
 import { useScrollToSelected } from '../../hooks/use-scroll-to-selected';
 import { isLayerVisible } from '../../models/layer-visibility';
-import { toEmphasis } from '../../models/overlay-box';
+import { isPetVisible } from '../../models/pet-filter';
+import { toEmphasis, type OverlayBoxData } from '../../models/overlay-box';
 import { usePlaygroundStore } from '../../store/use-playground-store';
 import { FocusScrim } from './focus-scrim';
 import { OverlayBox } from './overlay-box';
@@ -20,6 +21,7 @@ interface OverlayLayerProps {
 export function OverlayLayer({ doc }: OverlayLayerProps) {
   const { data } = useCurrentAudit();
   const layers = usePlaygroundStore((state) => state.layers);
+  const petFilter = usePlaygroundStore((state) => state.petFilter);
   const active = usePlaygroundStore((state) => state.highlighted ?? state.selected);
   const selected = usePlaygroundStore((state) => state.selected);
   const focusMode = usePlaygroundStore((state) => state.focusMode);
@@ -30,7 +32,10 @@ export function OverlayLayer({ doc }: OverlayLayerProps) {
 
   // 집중 모드는 선택한 위반이 있을 때만 켜진다. 선택이 없으면 평소처럼 모두 보인다
   const focused = focusMode ? boxes.find((box) => box.violation.fingerprint === selected) : undefined;
-  const visible = focused ? [focused] : boxes.filter((box) => isLayerVisible(layers, box.violation.judgedBy));
+  // 담당 친구 필터도 출처 레이어와 같은 자리에서 걸러, 목록에서 빠진 위반은 미리보기 핀에서도 빠진다
+  const isShown = (box: OverlayBoxData) =>
+    isLayerVisible(layers, box.violation.judgedBy) && isPetVisible(petFilter, box.violation);
+  const visible = focused ? [focused] : boxes.filter(isShown);
 
   return createPortal(
     <div aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, zIndex: 2147483647 }}>

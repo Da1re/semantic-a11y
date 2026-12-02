@@ -25,8 +25,8 @@ export function FixComparison() {
       </p>
       <dl className="mt-2 grid grid-cols-3 gap-2">
         {items.map(([label, value]) => (
-          <div key={label} className="rounded-md bg-white p-2">
-            <dt className="text-xs text-slate-600">{label}</dt>
+          <div key={label} className="rounded-xl bg-surface px-2.5 py-2 inset-ring-2 inset-ring-line">
+            <dt className="text-xs text-sub">{label}</dt>
             <dd className="text-xl font-bold">{value}</dd>
           </div>
         ))}

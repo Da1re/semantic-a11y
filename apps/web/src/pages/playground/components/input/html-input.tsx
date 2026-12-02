@@ -15,12 +15,12 @@ export function HtmlInput() {
 
   return (
     <div>
-      <label htmlFor={inputId} className="block text-lg font-bold">
-        점검할 HTML <span className="text-sm font-normal text-slate-600">(필수)</span>
+      <label htmlFor={inputId} className="block text-[17px] font-bold">
+        점검할 HTML <span className="text-sm font-normal text-sub">(필수)</span>
       </label>
-      <p id={hintId} className="mt-1 text-sm text-slate-600">
-        페이지 소스 전체나 일부를 붙여 넣으세요. 스크립트와 이벤트 처리기는 실행되지 않게 정리한 뒤 점검하고, 50만 자까지
-        받습니다. AI를 연결하지 않으면 규칙(axe) 결과만 보여 줍니다.
+      <p id={hintId} className="mt-1 text-sm text-sub">
+        페이지 소스 전체나 일부를 붙여 넣어 주세요. 스크립트와 이벤트 처리기는 실행되지 않게 정리한 뒤 점검하고, 50만 자까지
+        받아요. AI를 연결하지 않으면 규칙(axe) 결과만 보여 줘요.
       </p>
       <textarea
         id={inputId}
@@ -33,13 +33,13 @@ export function HtmlInput() {
           validate: (value, { source }) => {
             if (source !== 'html') return true;
             if (value.trim() === '') return 'HTML을 붙여 넣어 주세요.';
-            return value.length <= 500_000 || 'HTML은 50만 자까지 붙여 넣을 수 있습니다.';
+            return value.length <= 500_000 || 'HTML은 50만 자까지 붙여 넣을 수 있어요.';
           },
         })}
-        className="mt-3 block w-full rounded-lg border border-slate-400 p-3 font-mono text-sm aria-invalid:border-red-700"
+        className="mt-3 block w-full rounded-2xl border-2 border-line-strong bg-surface p-3 font-mono text-sm aria-invalid:border-crit"
       />
       {error && (
-        <p id={errorId} className="mt-2 text-sm font-semibold text-red-800">
+        <p id={errorId} className="mt-2 text-sm font-semibold text-crit">
           {error}
         </p>
       )}

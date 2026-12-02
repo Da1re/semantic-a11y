@@ -11,7 +11,7 @@ import { SAMPLE_CATALOG, toFixedSampleHtml } from '../../samples';
 // AI 호출 실패는 "키 확인", "한도 초과"처럼 사용자가 할 일이 달라서 문구를 그대로 보여 준다
 function toAuditError(cause: unknown): Error {
   if (cause instanceof LlmError) return cause;
-  return new Error('점검을 실행하지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요.', { cause });
+  return new Error('점검을 실행하지 못했어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.', { cause });
 }
 
 function withAuditError(run: () => Promise<AuditReport>): Promise<AuditReport> {
@@ -24,7 +24,7 @@ async function createConnectedJudge(llm: LlmTarget, connection: AiConnection | n
   const { provider } = llm;
   // 점검 대상에는 키가 없어서, 그사이 연결을 끊었거나 제공자를 바꿨으면 이 결과를 다시 만들 수 없다
   if (provider === LLM_PROVIDER.MANUAL || connection?.provider !== provider) {
-    throw new LlmError('AI 연결이 끊겼거나 바뀌었습니다. AI 연결을 확인한 뒤 다시 점검해 주세요.');
+    throw new LlmError('AI 연결이 끊겼거나 바뀌었어요. AI 연결을 확인한 뒤 다시 점검해 주세요.');
   }
   // 기준서·제공자 어댑터는 AI를 연결한 사람만 쓰므로 첫 화면 번들에 넣지 않고 이때 불러온다
   const { createLlmJudge } = await import('@semantic-a11y/core/llm-judge');

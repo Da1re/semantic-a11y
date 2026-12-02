@@ -11,13 +11,13 @@ export function ManualJudgePanel() {
 
   const isAwaiting = data.judgeMode === 'awaiting';
   const lead = isAwaiting
-    ? '아래 순서대로 내 AI에게 판정을 받아 오면, 같은 검증기와 정답표로 채점해 결과에 더합니다.'
-    : '붙여 넣은 답으로 판정했습니다. 요청을 다시 보내거나 다른 답을 넣으려면 펼치세요.';
+    ? '아래 순서대로 내 AI에게 판정을 받아 오면, 같은 검증기와 정답표로 채점해 결과에 더해요.'
+    : '붙여 넣은 답으로 판정했어요. 요청을 다시 보내거나 다른 답을 넣으려면 펼쳐 주세요.';
 
   return (
-    <details open={isAwaiting} className="mt-4 rounded-lg border-2 border-blue-700 bg-blue-50/40 p-4">
-      <summary className="cursor-pointer font-bold text-slate-900">내 AI로 판정</summary>
-      <p className="mt-2 text-sm text-slate-700">{lead}</p>
+    <details open={isAwaiting} className="rounded-2xl bg-secondary p-4 inset-ring-2 inset-ring-primary">
+      <summary className="cursor-pointer font-bold">내 AI로 판정</summary>
+      <p className="mt-2 text-sm text-sub">{lead}</p>
       <ManualRequestSteps />
       <ManualResponseForm />
     </details>

@@ -40,14 +40,14 @@ export function ManualResponseForm() {
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...register('response', { validate: (value) => findManualResponseError(value) ?? true })}
-        className="w-full rounded-lg border border-slate-300 bg-white p-2 font-mono text-xs"
+        className="w-full rounded-xl border-2 border-line-strong bg-surface p-2 font-mono text-xs aria-invalid:border-crit"
       />
       {error && (
-        <p id={errorId} className="text-sm text-red-700">
+        <p id={errorId} className="text-sm font-semibold text-crit">
           {error}
         </p>
       )}
-      <button type="submit" className="h-10 rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white hover:bg-blue-800">
+      <button type="submit" className="btn-primary min-h-10 px-4 text-sm">
         판정 반영
       </button>
     </form>

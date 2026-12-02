@@ -8,9 +8,9 @@ import { MockSummaryLine } from './summary/mock-summary-line';
 
 const REMEMBER_TEXT: Record<RememberStatus, string> = {
   none: '',
-  saved: '이 탭에 암호화해 기억했습니다. 탭을 닫으면 지워집니다.',
-  restored: '이 탭에 기억해 둔 연결을 불러왔습니다.',
-  unavailable: '이 브라우저에서는 기억할 수 없어 새로고침하면 다시 연결해야 합니다.',
+  saved: '이 탭에 암호화해 기억했어요. 탭을 닫으면 지워져요.',
+  restored: '이 탭에 기억해 둔 연결을 불러왔어요.',
+  unavailable: '이 브라우저에서는 기억할 수 없어서 새로고침하면 다시 연결해야 해요.',
 };
 
 const SUMMARY_LINE = {
@@ -30,9 +30,9 @@ export function AiConnectionSummary() {
   const rememberStatus = useAiConnectionStore((state) => state.rememberStatus);
 
   return (
-    <div className="min-w-0 flex-1 text-sm">
+    <div className="min-w-0 flex-1 basis-60 text-sm text-sub">
       {SUMMARY_LINE[kind]}
-      <p role="status" className="mt-1 text-slate-600">
+      <p role="status" className="mt-1">
         {REMEMBER_TEXT[rememberStatus]}
       </p>
     </div>
