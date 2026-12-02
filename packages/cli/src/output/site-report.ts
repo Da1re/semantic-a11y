@@ -17,7 +17,7 @@ const TEXT = {
   },
 } as const;
 
-function toContext(url: string, locale: ReportLocale, generatedAt: Date): ReportContext {
+export function toReportContext(url: string, locale: ReportLocale, generatedAt: Date): ReportContext {
   return { locale, generatedAt, rejected: new Set(), targetLabel: url };
 }
 
@@ -33,7 +33,7 @@ function toRow(result: PageResult, locale: ReportLocale): string {
 // 페이지마다 웹과 같은 리포트 문서를 쓰고, 한 파일 안에서 제목 단계가 겹치지 않게 한 단계씩 내린다
 function toPageSection(result: PageResult, locale: ReportLocale, generatedAt: Date): string[] {
   if (!result.report) return [];
-  const markdown = toMarkdown(toReportDocument(result.report, toContext(result.url, locale, generatedAt)));
+  const markdown = toMarkdown(toReportDocument(result.report, toReportContext(result.url, locale, generatedAt)));
   return [markdown.replace(/^(#{1,5}) /gm, '#$1 ')];
 }
 
@@ -45,7 +45,7 @@ export function toSiteMarkdown(results: PageResult[], locale: ReportLocale, gene
 
 function toPageJson(result: PageResult, generatedAt: Date): unknown {
   if (!result.report) return { url: result.url, error: result.error ?? null, skipped: result.skipped ?? null };
-  return JSON.parse(toReportJson(result.report, toContext(result.url, 'ko', generatedAt)));
+  return JSON.parse(toReportJson(result.report, toReportContext(result.url, 'ko', generatedAt)));
 }
 
 export function toSiteJson(results: PageResult[], generatedAt: Date): string {

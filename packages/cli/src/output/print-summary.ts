@@ -3,8 +3,8 @@ import type { PageResult } from '../types';
 import { toPageCounts } from './page-counts';
 
 const TEXT = {
-  ko: { violations: '위반', review: '확인 필요', rule: '규칙', ai: 'AI', keyboard: '키보드', notConnected: '미연결', notRun: '안 함', failed: '검사 못 함', skipped: '건너뜀', report: '리포트' },
-  en: { violations: 'Violations', review: 'Needs review', rule: 'Rule', ai: 'AI', keyboard: 'Keyboard', notConnected: 'not connected', notRun: 'not run', failed: 'Not checked', skipped: 'Skipped', report: 'Report' },
+  ko: { violations: '위반', review: '확인 필요', rule: '규칙', ai: 'AI', keyboard: '키보드', notConnected: '미연결', notRun: '안 함', failed: '검사 못 함', skipped: '건너뜀', report: '리포트', pdf: 'PDF', pdfFailed: 'PDF 보고서를 만들지 못했어요' },
+  en: { violations: 'Violations', review: 'Needs review', rule: 'Rule', ai: 'AI', keyboard: 'Keyboard', notConnected: 'not connected', notRun: 'not run', failed: 'Not checked', skipped: 'Skipped', report: 'Report', pdf: 'PDF', pdfFailed: "Couldn't create the PDF report" },
 } as const;
 
 // 색을 쓰지 않아도 뜻이 전해지게 기호와 글자를 함께 쓴다
@@ -33,7 +33,11 @@ function toPageLines(result: PageResult, locale: ReportLocale): string[] {
   return [head, ...warning, ...top];
 }
 
-export function printSummary(results: PageResult[], locale: ReportLocale, runDir: string): string {
+/** pdf: 디자인 PDF를 썼으면 'written', 만들려다 실패했으면 'failed', 끈 경우(--no-pdf·MCP)는 넘기지 않는다 */
+export function printSummary(results: PageResult[], locale: ReportLocale, runDir: string, pdf?: 'written' | 'failed'): string {
+  const text = TEXT[locale];
   const lines = results.flatMap((result) => toPageLines(result, locale));
-  return [...lines, '', `${TEXT[locale].report}: ${runDir}/report.md`, ''].join('\n');
+  const pdfLines: Record<'written' | 'failed', string[]> = { written: [`${text.pdf}: ${runDir}/report.pdf`], failed: [`! ${text.pdfFailed}`] };
+  const pdfLine = pdf ? pdfLines[pdf] : [];
+  return [...lines, '', `${text.report}: ${runDir}/report.md`, ...pdfLine, ''].join('\n');
 }

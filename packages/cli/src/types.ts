@@ -14,6 +14,8 @@ export interface CliOptions {
   strict: boolean;
   locale: ReportLocale;
   outDir: string;
+  /** 디자인 PDF 보고서(report.pdf)도 쓸지 */
+  pdf: boolean;
   expect?: string;
 }
 
