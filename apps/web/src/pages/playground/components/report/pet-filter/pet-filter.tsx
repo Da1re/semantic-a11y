@@ -12,7 +12,7 @@ export function PetFilter() {
 
   return (
     <fieldset>
-      <legend className="text-sm font-bold">담당 친구별로 보기</legend>
+      <legend className="text-sm font-bold">분야별로 보기</legend>
       <div className="mt-2 grid grid-cols-4 gap-1.5">
         {PET_KINDS.map((kind) => (
           <PetFilterButton key={kind} kind={kind} count={counts[kind]} />

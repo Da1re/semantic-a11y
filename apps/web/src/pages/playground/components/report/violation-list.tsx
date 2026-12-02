@@ -7,7 +7,7 @@ import { ViolationItem } from './violation-item';
 // 아예 없는 것과 친구 필터로 가려 없는 것을 구분해 알린다
 function toEmptyText(total: number, shown: number): string | null {
   if (total === 0) return '규칙(axe)이 찾은 위반이 없어요.';
-  if (shown === 0) return '고른 친구가 맡은 위반이 없어요. 위 "담당 친구별로 보기"에서 다른 친구를 켜 보세요.';
+  if (shown === 0) return '고른 분야의 위반이 없어요. 위 "분야별로 보기"에서 다른 분야를 켜 보세요.';
   return null;
 }
 
