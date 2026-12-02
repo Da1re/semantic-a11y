@@ -1,4 +1,4 @@
-import { LLM_MODEL_PRESET, LLM_PROVIDER, type LlmProviderId } from '../constants/llm-provider';
+import { LLM_MODEL_PRESET, LLM_PROVIDER, type LlmProviderId } from '@semantic-a11y/core';
 import type { LlmTarget } from './audit-target';
 
 export interface AiConnection {

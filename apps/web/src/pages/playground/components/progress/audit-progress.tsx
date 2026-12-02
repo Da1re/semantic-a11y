@@ -1,4 +1,4 @@
-import { LLM_PROVIDER } from '../../constants/llm-provider';
+import { LLM_PROVIDER } from '@semantic-a11y/core';
 import type { LlmTarget } from '../../models/audit-target';
 import { usePlaygroundStore } from '../../store/use-playground-store';
 

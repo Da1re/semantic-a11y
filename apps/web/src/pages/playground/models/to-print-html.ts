@@ -1,4 +1,4 @@
-import type { ReportDocument, ReportDocumentItem } from './report-document';
+import type { ReportDocument, ReportDocumentItem } from '@semantic-a11y/core';
 
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 

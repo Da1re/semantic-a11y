@@ -1,4 +1,4 @@
-import type { AuditReport, Violation } from '../engine/types';
+import type { AuditReport, Violation } from '@semantic-a11y/core';
 
 export interface ReportComparison {
   resolved: Violation[];

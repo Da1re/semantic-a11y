@@ -1,4 +1,4 @@
-import type { ImageAttachment } from '../candidate-images';
+import type { ImageAttachment } from '@semantic-a11y/core';
 
 const CELL = 480;
 const LABEL_HEIGHT = 48;

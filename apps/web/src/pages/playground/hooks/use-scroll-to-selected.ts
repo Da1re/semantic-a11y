@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { Violation } from '../engine/types';
+import type { Violation } from '@semantic-a11y/core';
 import { usePlaygroundStore } from '../store/use-playground-store';
 
 export function useScrollToSelected(doc: Document, violations: Violation[]) {

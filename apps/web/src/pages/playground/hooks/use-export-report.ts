@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import type { AuditReport, AuditSource } from '../engine/types';
-import { toReportDocument, toReportJson, type ReportContext } from '../models/report-document';
+import { toMarkdown, toReportDocument, toReportJson, toSourceKey, type ReportContext } from '@semantic-a11y/core';
+import type { AuditReport, AuditSource } from '@semantic-a11y/core';
+
+import { toWebReportContext } from '../models/report-context';
 import { toRejectedSet } from '../models/review-decision';
-import { toMarkdown } from '../models/to-markdown';
+
 import { toPrintHtml } from '../models/to-print-html';
 import { usePlaygroundStore } from '../store/use-playground-store';
 import { useReviewStore } from '../store/use-review-store';
@@ -11,7 +13,8 @@ import { useCurrentAudit } from './use-current-audit';
 type ExportRun = (report: AuditReport, context: ReportContext, fileStem: string) => string;
 
 function toFileStem(source: AuditSource, view: string): string {
-  const target = source.kind === 'sample' ? source.sampleId : `html-${source.hash}`;
+  // 파일 이름에 쓸 수 없는 글자(출처 키의 ':' 등)를 하이픈으로 바꾼다. 샘플은 지금처럼 id만 쓴다
+  const target = source.kind === 'sample' ? source.sampleId : toSourceKey(source).replace(/[^a-zA-Z0-9-]+/g, '-');
   return `semantic-a11y-${target}-${view}`;
 }
 
@@ -55,7 +58,7 @@ export function useExportReport() {
 
   const run = (exportRun: ExportRun) => () => {
     if (!report) return;
-    const context: ReportContext = { locale, view, generatedAt: new Date(), rejected: toRejectedSet(decisions) };
+    const context = toWebReportContext(report.source, { locale, view, generatedAt: new Date(), rejected: toRejectedSet(decisions) });
     setMessage(exportRun(report, context, toFileStem(report.source, view)));
   };
 
