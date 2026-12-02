@@ -67,9 +67,11 @@ const INITIAL_STATE: PlaygroundData = {
   focusMode: false,
 };
 
-export function createPlaygroundStore() {
+// 리포트 언어처럼 페이지가 열릴 때 정해지는 초기값은 Provider가 넘긴다. reset도 그 값으로 돌아간다
+export function createPlaygroundStore(init: Partial<PlaygroundData> = {}) {
+  const initialState: PlaygroundData = { ...INITIAL_STATE, ...init };
   return createStore<PlaygroundState>()((set) => ({
-    ...INITIAL_STATE,
+    ...initialState,
     // 점검 대상이 바뀌면 이전 대상의 수정 적용 상태도 새 결과와 어긋나므로 함께 비운다
     startAudit: (auditTarget) =>
       set({ auditTarget, fixesApplied: false, view: 'original', petFilter: ALL_PETS, ...NO_SELECTION }),
@@ -88,7 +90,7 @@ export function createPlaygroundStore() {
     toggleLayer: (judgedBy) => set((state) => ({ layers: { ...state.layers, [judgedBy]: !state.layers[judgedBy] } })),
     togglePetFilter: (kind) => set((state) => ({ petFilter: { ...state.petFilter, [kind]: !state.petFilter[kind] } })),
     toggleFocusMode: () => set((state) => ({ focusMode: !state.focusMode })),
-    reset: () => set(INITIAL_STATE),
+    reset: () => set(initialState),
   }));
 }
 

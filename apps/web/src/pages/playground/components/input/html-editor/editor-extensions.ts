@@ -1,7 +1,7 @@
 import { minimalSetup } from 'codemirror';
 import { html } from '@codemirror/lang-html';
 import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
-import { EditorView, lineNumbers, placeholder } from '@codemirror/view';
+import { EditorView, lineNumbers } from '@codemirror/view';
 import { tags } from '@lezer/highlight';
 
 // 흰 바탕(surface)에서 모두 4.5:1 이상인 친구 글자색으로 문법을 칠한다
@@ -40,7 +40,8 @@ const theme = EditorView.theme({
 });
 
 // Tab은 일부러 붙잡지 않는다(indentWithTab 없음). 키보드 사용자가 Tab으로 편집기를 빠져나갈 수 있어야 해서다.
-// 붙여 넣는 HTML은 문서 일부인 경우가 많아 닫는 태그 짝 맞춤 경고와 자동 닫기는 끈다
+// 붙여 넣는 HTML은 문서 일부인 경우가 많아 닫는 태그 짝 맞춤 경고와 자동 닫기는 끈다.
+// 안내 글(placeholder)은 화면 언어를 따라 바뀌어야 해서 여기 두지 않고 편집기 훅이 따로 갈아 끼운다
 export const HTML_EDITOR_EXTENSIONS = [
   minimalSetup,
   lineNumbers(),
@@ -48,5 +49,4 @@ export const HTML_EDITOR_EXTENSIONS = [
   html({ matchClosingTags: false, autoCloseTags: false }),
   syntaxHighlighting(highlightStyle),
   theme,
-  placeholder('여기에 HTML을 붙여 넣어 주세요. 예: <main>…</main>'),
 ];

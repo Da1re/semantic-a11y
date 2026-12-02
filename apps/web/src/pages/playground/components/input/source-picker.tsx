@@ -1,15 +1,23 @@
 import { useFormContext } from 'react-hook-form';
+import { useLocaleStore, useMessages, type SiteLocale } from '@/app/i18n';
 import { INPUT_SOURCE, INPUT_SOURCE_LABEL } from '../../constants/input-source';
 import type { AuditFormValues } from '../../models/audit-form';
 import { usePlaygroundStore } from '../../store/use-playground-store';
 
+const MESSAGES: Record<SiteLocale, { legend: string }> = {
+  ko: { legend: '입력 방식' },
+  en: { legend: 'Input method' },
+};
+
 export function SourcePicker() {
   const { register } = useFormContext<AuditFormValues>();
   const clearAudit = usePlaygroundStore((state) => state.clearAudit);
+  const messages = useMessages(MESSAGES);
+  const locale = useLocaleStore((state) => state.locale);
 
   return (
     <fieldset>
-      <legend className="text-[17px] font-bold">입력 방식</legend>
+      <legend className="text-[17px] font-bold">{messages.legend}</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {Object.values(INPUT_SOURCE).map((source) => (
           <label
@@ -23,7 +31,7 @@ export function SourcePicker() {
               {...register('source', { onChange: clearAudit })}
               className="size-[18px] cursor-pointer accent-primary"
             />
-            {INPUT_SOURCE_LABEL[source].ko}
+            {INPUT_SOURCE_LABEL[source][locale]}
           </label>
         ))}
       </div>
