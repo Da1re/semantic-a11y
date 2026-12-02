@@ -1,4 +1,5 @@
-import { KWCAG, type ReportLocale } from '@semantic-a11y/core';
+import { KWCAG } from '../../constants/kwcag-catalog';
+import type { ReportLocale } from '../../constants/report-locale';
 import { esc, petName, petTile, pin, reviewTag, sevChip, sourceTag } from './print-report-parts';
 import { PRINT_TEXT } from './print-report-text';
 import { SEVERITY_ORDER, type PrintItem } from './to-print-items';
@@ -9,12 +10,12 @@ function toCodeHtml({ violation }: PrintItem, locale: ReportLocale): string {
   return `<div class="fix"><div><p>${esc(code.now)}</p><pre>${esc(violation.fix.before)}</pre></div><div class="after"><p>${esc(code.fix)}</p><pre>${esc(violation.fix.after)}</pre></div></div>`;
 }
 
-function toCard(item: PrintItem, locale: ReportLocale): string {
+function toCard(item: PrintItem, locale: ReportLocale, heading: 'h3' | 'h4'): string {
   const text = PRINT_TEXT[locale];
   const { violation } = item;
   return `<article class="vcard">
   <header>${pin(item)}${petTile(item.pet, 'sm')}
-    <div><p class="who pet-ink-${item.pet}">${esc(text.foundBy(petName(item.pet, locale)))}</p><h3>${esc(item.title)}</h3></div>
+    <div><p class="who pet-ink-${item.pet}">${esc(text.foundBy(petName(item.pet, locale)))}</p><${heading}>${esc(item.title)}</${heading}></div>
     <span class="tags">${sevChip(violation.severity, locale)}${sourceTag(item, locale)}${reviewTag(item, locale)}</span></header>
   <p class="reason">${esc(violation.reason[locale])}</p>
   <dl class="meta"><div><dt>${esc(text.meta.standard)}</dt><dd>${esc(item.standard)}</dd></div><div><dt>${esc(text.meta.source)}</dt><dd>${esc(item.source)}</dd></div><div><dt>${esc(text.meta.selector)}</dt><dd><code>${esc(violation.selector)}</code></dd></div></dl>
@@ -22,10 +23,24 @@ function toCard(item: PrintItem, locale: ReportLocale): string {
 </article>`;
 }
 
-// 위반 하나씩: 심각한 것부터 카드로, 지금 코드와 고칠 코드를 나란히
-export function toCardsHtml(items: PrintItem[], locale: ReportLocale): string {
+/** 여러 페이지를 묶을 때 페이지마다 카드를 모은다 */
+export interface PrintGroup {
+  page: string;
+  items: PrintItem[];
+}
+
+function toGroup(group: PrintGroup, locale: ReportLocale): string {
   const text = PRINT_TEXT[locale];
-  const body = items.length ? items.map((item) => toCard(item, locale)).join('') : `<p class="empty">${esc(text.noViolations)}</p>`;
+  const cards = group.items.map((item) => toCard(item, locale, 'h4')).join('');
+  return `<h3 class="page-head">${esc(group.page)} <small>${esc(text.cardsSub(group.items.length))}</small></h3>${cards}`;
+}
+
+// 위반 하나씩: 심각한 것부터 카드로, 지금 코드와 고칠 코드를 나란히. 여러 페이지면 페이지별로 묶는다
+export function toCardsHtml(groups: PrintGroup[], locale: ReportLocale): string {
+  const text = PRINT_TEXT[locale];
+  const items = groups.flatMap((group) => group.items);
+  const single = groups.length === 1 ? items.map((item) => toCard(item, locale, 'h3')).join('') : groups.map((group) => toGroup(group, locale)).join('');
+  const body = items.length ? single : `<p class="empty">${esc(text.noViolations)}</p>`;
   return `<section class="cards"><h2>${esc(text.cardsTitle)} <small>${esc(text.cardsSub(items.length))}</small></h2>${body}</section>`;
 }
 
