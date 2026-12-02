@@ -1,23 +1,28 @@
+import { useMessages, type SiteLocale } from '@/app/i18n';
 import type { SampleId } from '../../constants/sample';
-import { useAuditQuery } from '../../hooks/query/use-audit-query';
 import { ReviewItem } from './review-item';
+import { ReviewEmpty, useReviewItems } from './sample-group';
+
+// 검수 대기열은 AI 연결 없이 샘플 mock 판정만 돌려서, 날 수 있는 오류는 점검 실행 실패 하나뿐이다.
+// 점검 쿼리의 오류 문장은 한국어로 정규화돼 있어 이 화면 언어에 맞춘 문장을 따로 둔다
+const MESSAGES: Record<SiteLocale, { error: string; loading: string }> = {
+  ko: { error: '점검을 실행하지 못했어요. 페이지를 새로고침한 뒤 다시 시도해 주세요.', loading: '점검하고 있어요.' },
+  en: { error: "We couldn't run the check. Refresh the page and try again.", loading: 'Running the check…' },
+};
 
 interface ReviewSampleItemsProps {
   sampleId: SampleId;
 }
 
-// 직접 점검 쿼리를 불러서, 플레이그라운드에서 이미 점검한 샘플은 캐시를 그대로 쓴다.
-// 검수 대기열은 AI 연결 없이 샘플의 mock 판정만 모은다(키를 이 페이지까지 들고 오지 않는다)
 export function ReviewSampleItems({ sampleId }: ReviewSampleItemsProps) {
-  const { data, error } = useAuditQuery({ kind: 'sample', sampleId, llm: null }, null);
-  if (error) return <p className="mt-3 rounded-lg bg-red-50 p-3 text-red-800">{error.message}</p>;
-  if (!data) return <p className="mt-3 text-slate-700">점검하고 있습니다.</p>;
-
-  const items = data.violations.filter((violation) => violation.needsReview);
-  if (items.length === 0) return <p className="mt-3 text-slate-700">확인이 필요한 판정이 없습니다.</p>;
+  const messages = useMessages(MESSAGES);
+  const { items, error } = useReviewItems(sampleId);
+  if (error) return <p className="mt-3.5 rounded-2xl bg-crit-soft p-3 text-crit">{messages.error}</p>;
+  if (!items) return <p className="mt-3.5 text-sub">{messages.loading}</p>;
+  if (items.length === 0) return <ReviewEmpty />;
 
   return (
-    <ol className="mt-4 space-y-4">
+    <ol className="mt-3.5 grid gap-3.5">
       {items.map((violation) => (
         <ReviewItem key={violation.fingerprint} violation={violation} />
       ))}

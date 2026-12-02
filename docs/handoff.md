@@ -73,7 +73,7 @@ apps/web/src/pages/playground/engine/   웹 전용으로 남은 것: audit-html(
 2. (끝남, 11/27) 자기 점검에서 찾은 'PDF로 인쇄' 새 창 안내를 'PDF로 인쇄(새 창)'으로 고쳤다. 남은 자기 점검은 AI 판정(3번 시연 때)
 3. Claude Code 시연(수빈과): `claude mcp add semantic-a11y -- node <레포 절대경로>/packages/cli/dist/cli.js mcp` 뒤 "localhost:5173/playground 접근성 검사해 줘". 자기 점검의 AI 판정도 이때 한다. 시연 내용을 세션 기록에
 4. 키보드만으로·VoiceOver로 랜딩 → 플레이그라운드 점검 → 결과 목록 → 내보내기 한 번(수빈과)
-5. npm 배포: 수빈이 `npm login` 뒤 `cd packages/cli && npm publish`. 빈 폴더에서 `npx semantic-a11y --help`. 이름은 11/27 기준 비어 있음
+5. npm 배포: 이름 `semantic-a11y`는 기존 `semantica11y`와 비슷하다고 npm이 막아서(12/2) `@dalre/semantic-a11y`로 올린다. 수빈이 `npm login` 뒤 `cd packages/cli && npm publish`(publishConfig로 공개). 빈 폴더에서 `npx @dalre/semantic-a11y --help`
 6. 나눠서 커밋(승인 뒤): core 이동 / 두 단계 분리 / 리포트 일반화 / CLI 기본 / 크롤 / 키보드 / AI 묶음 / MCP / 자기 점검 수정. 설계·계획 문서는 커밋하지 않는다(수빈 11/27) → main에 합쳐 배포(Vercel이 apps/web 밖 packages/core를 빌드에 넣는지 첫 배포에서 확인)
 7. PPT(`docs/local/final-ppt.md`)에 결과 숫자·시연 반영 → 슬라이드
 8. 랜딩 리디자인: 레퍼런스 3~5장 받기 → 시안 2~3개 → 확정 뒤 구현. 후원 링크(받을 계정 미정)

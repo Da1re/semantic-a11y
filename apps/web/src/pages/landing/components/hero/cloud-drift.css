@@ -1,0 +1,22 @@
+@keyframes hero-cloud-drift {
+  from {
+    left: -12%;
+  }
+  to {
+    left: 104%;
+  }
+}
+
+html[data-motion='on'] .hero-cloud {
+  animation: hero-cloud-drift 46s linear infinite;
+}
+
+html[data-motion='on'] .hero-cloud-2 {
+  animation-duration: 64s;
+  animation-delay: -30s;
+}
+
+html[data-motion='on'] .hero-cloud-3 {
+  animation-duration: 54s;
+  animation-delay: -14s;
+}

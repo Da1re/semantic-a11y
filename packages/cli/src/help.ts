@@ -1,8 +1,9 @@
 export const HELP_TEXT = `semantic-a11y — 규칙 엔진이 통과시킨 접근성 문제까지 찾는 검사 도구 (KWCAG 2.2·WCAG)
 
 사용법
-  npx semantic-a11y <주소|폴더|HTML 파일> [옵션]
-  npx semantic-a11y mcp                 코딩 AI(Claude Code·Copilot·Codex 등)용 MCP 서버
+  npx @dalre/semantic-a11y <주소|폴더|HTML 파일> [옵션]
+  npx @dalre/semantic-a11y mcp          코딩 AI(Claude Code·Copilot·Codex 등)용 MCP 서버
+  (설치해 두면 명령 이름은 semantic-a11y)
 
 옵션
   --pages "/,/list"      검사할 경로를 고정합니다(없으면 같은 사이트 링크를 따라갑니다. HTML 파일 하나는 그 페이지만)

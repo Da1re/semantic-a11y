@@ -1,9 +1,15 @@
 import { FormProvider, useForm } from 'react-hook-form';
+import { useMessages, type SiteLocale } from '@/app/i18n';
 import { useAiConnectionActions } from '../../hooks/use-ai-connection-actions';
 import { toAiConnection, toConnectionFormValues, type AiConnectionFormValues } from '../../models/ai-connection';
 import { ApiKeyField } from './fields/api-key-field';
 import { ConnectionOptions } from './fields/connection-options';
 import { ModelField } from './fields/model-field';
+
+const MESSAGES: Record<SiteLocale, { form: string; submit: string }> = {
+  ko: { form: 'Claude API 키로 연결', submit: '연결' },
+  en: { form: 'Connect with a Claude API key', submit: 'Connect' },
+};
 
 interface AiConnectionFormProps {
   onDone: () => void;
@@ -13,6 +19,7 @@ interface AiConnectionFormProps {
 export function AiConnectionForm({ onDone }: AiConnectionFormProps) {
   const form = useForm<AiConnectionFormValues>({ defaultValues: toConnectionFormValues(null) });
   const { connect } = useAiConnectionActions();
+  const messages = useMessages(MESSAGES);
   const onSubmit = form.handleSubmit((values) => {
     connect(toAiConnection(values));
     onDone();
@@ -20,15 +27,15 @@ export function AiConnectionForm({ onDone }: AiConnectionFormProps) {
 
   return (
     <FormProvider {...form}>
-      <form onSubmit={onSubmit} noValidate aria-label="Claude API 키로 연결" className="space-y-3">
+      <form onSubmit={onSubmit} noValidate aria-label={messages.form} className="space-y-3">
         <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_18rem_auto] md:items-start">
           <ApiKeyField />
           <ModelField />
           <button
             type="submit"
-            className="h-11 rounded-lg bg-blue-700 px-5 font-semibold text-white hover:bg-blue-800 md:mt-7.5"
+            className="btn-primary h-11 px-5 md:mt-7.5"
           >
-            연결
+            {messages.submit}
           </button>
         </div>
         <ConnectionOptions />

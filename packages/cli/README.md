@@ -9,7 +9,7 @@
 ## 실행
 
 ```bash
-npx semantic-a11y http://localhost:5173
+npx @dalre/semantic-a11y http://localhost:5173
 ```
 
 필요한 것: Node.js 22 이상, Chrome. Chrome이 없으면 `npx playwright install chrome`으로 설치합니다.
@@ -73,7 +73,7 @@ jobs:
           node-version: 22
       - run: npm ci && npm run build
       - run: npx playwright install chrome
-      - run: npx semantic-a11y ./dist --judge none
+      - run: npx @dalre/semantic-a11y ./dist --judge none
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -88,7 +88,7 @@ AI 판정까지 하려면 저장소 시크릿에 `ANTHROPIC_API_KEY`를 넣고 �
 ### 1. API 키(CI용)
 
 ```bash
-ANTHROPIC_API_KEY=... npx semantic-a11y http://localhost:5173
+ANTHROPIC_API_KEY=... npx @dalre/semantic-a11y http://localhost:5173
 ```
 
 - 후보를 40개씩 나눠 보내고, 이미지도 함께 보냅니다(캔버스로 못 읽는 다른 출처 이미지는 화면 캡처로 채웁니다).
@@ -101,9 +101,9 @@ ANTHROPIC_API_KEY=... npx semantic-a11y http://localhost:5173
 
 | 도구 | 연결 명령 |
 | --- | --- |
-| Claude Code | `claude mcp add semantic-a11y -- npx -y semantic-a11y mcp` |
-| GitHub Copilot CLI | `copilot mcp add semantic-a11y -- npx -y semantic-a11y mcp` |
-| OpenAI Codex CLI | `codex mcp add semantic-a11y -- npx -y semantic-a11y mcp` |
+| Claude Code | `claude mcp add semantic-a11y -- npx -y @dalre/semantic-a11y mcp` |
+| GitHub Copilot CLI | `copilot mcp add semantic-a11y -- npx -y @dalre/semantic-a11y mcp` |
+| OpenAI Codex CLI | `codex mcp add semantic-a11y -- npx -y @dalre/semantic-a11y mcp` |
 
 연결한 뒤 "localhost:5173/list 접근성 검사해 줘"처럼 부탁하면 됩니다. 서버가 주는 도구는 넷입니다.
 

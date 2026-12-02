@@ -6,6 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="규칙 엔진이 못 보는 웹 접근성 문제를 AI가 의미로 판정하는 도구 (KWCAG 2.2 · WCAG)" />
     <title>semantic-a11y — AI 웹 접근성 의미 판정</title>
+    <!-- 그리기 전에 밝게·어둡게를 정해 첫 화면이 번쩍이지 않게 한다. 키는 app/theme/models/theme-preference.ts와 같다 -->
+    <script>
+      try {
+        const saved = localStorage.getItem('semantic-a11y:theme');
+        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

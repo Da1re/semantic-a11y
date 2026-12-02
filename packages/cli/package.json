@@ -1,5 +1,5 @@
 {
-  "name": "semantic-a11y",
+  "name": "@dalre/semantic-a11y",
   "version": "0.1.0",
   "description": "규칙 엔진이 통과시킨 접근성 문제까지 AI 판정과 키보드 실측으로 찾는 CLI·MCP 서버 (KWCAG 2.2·WCAG)",
   "type": "module",
@@ -9,6 +9,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=22"
   },
