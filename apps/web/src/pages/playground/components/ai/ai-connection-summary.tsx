@@ -1,4 +1,4 @@
-import { LLM_PROVIDER } from '../../constants/llm-provider';
+import { LLM_PROVIDER } from '@semantic-a11y/core';
 import type { AiConnection } from '../../models/ai-connection';
 import type { RememberStatus } from '../../store/ai-connection-store';
 import { useAiConnectionStore } from '../../store/use-ai-connection-store';

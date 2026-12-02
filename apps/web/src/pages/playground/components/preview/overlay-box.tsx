@@ -1,4 +1,4 @@
-import type { Severity } from '../../constants/severity';
+import type { Severity } from '@semantic-a11y/core';
 import type { Emphasis, OverlayBoxData } from '../../models/overlay-box';
 
 const SEVERITY_COLOR: Record<Severity, string> = {

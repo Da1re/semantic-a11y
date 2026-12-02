@@ -1,8 +1,9 @@
 import { createPortal } from 'react-dom';
-import type { Violation } from '../../engine/types';
+import type { Violation } from '@semantic-a11y/core';
 import { useCurrentAudit } from '../../hooks/use-current-audit';
 import { useOverlayRects } from '../../hooks/use-overlay-rects';
 import { useScrollToSelected } from '../../hooks/use-scroll-to-selected';
+import { isLayerVisible } from '../../models/layer-visibility';
 import { toEmphasis } from '../../models/overlay-box';
 import { usePlaygroundStore } from '../../store/use-playground-store';
 import { FocusScrim } from './focus-scrim';
@@ -29,7 +30,7 @@ export function OverlayLayer({ doc }: OverlayLayerProps) {
 
   // 집중 모드는 선택한 위반이 있을 때만 켜진다. 선택이 없으면 평소처럼 모두 보인다
   const focused = focusMode ? boxes.find((box) => box.violation.fingerprint === selected) : undefined;
-  const visible = focused ? [focused] : boxes.filter((box) => layers[box.violation.judgedBy]);
+  const visible = focused ? [focused] : boxes.filter((box) => isLayerVisible(layers, box.violation.judgedBy));
 
   return createPortal(
     <div aria-hidden="true" style={{ position: 'absolute', top: 0, left: 0, zIndex: 2147483647 }}>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>키보드 시험 페이지 | keyboard.example</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2937; background: #fff; }
+    a { color: #1d4ed8; }
+    button, input { font: inherit; }
+    :focus-visible { outline: 2px dashed #1d4ed8; outline-offset: 2px; }
+    header { padding: 12px 16px; border-bottom: 1px solid #d1d5db; }
+    .skip { position: absolute; left: -9999px; top: 8px; background: #fff; padding: 4px 8px; }
+    .skip:focus { left: 16px; }
+    .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 16px; }
+    nav.side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .row { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+    #row-delete { order: 3; }
+    .dialog-footer { display: flex; gap: 8px; justify-content: flex-end; }
+    .late { margin-top: 260px; }
+    .dot-menu { position: fixed; right: 16px; top: 40%; display: grid; gap: 8px; }
+    #no-outline-btn:focus-visible { outline: none; }
+    .focus-ring:focus-visible { outline: 2px solid #1d4ed8; }
+    .legacy button:focus-visible { outline: none !important; }
+    .field { display: inline-block; padding: 2px; border-radius: 6px; }
+    .field:focus-within { box-shadow: 0 0 0 3px #1d4ed8; }
+    .field button:focus-visible { outline: none; }
+    .scroll-box { height: 120px; overflow: auto; padding: 8px 8px 0; border: 1px solid #d1d5db; }
+    .scroll-box button { display: block; height: 30px; margin: 0; }
+    .card { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 8px 0 8px 8px; border: 1px solid #d1d5db; }
+    @media (max-width: 600px) {
+      .card { overflow: hidden; }
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .row input { width: 80px; }
+      .dialog-footer { flex-direction: column-reverse; align-items: stretch; }
+      .late { margin-top: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 결함: 건너뛰기 대상(#main-start)이 본문 뒤, 고정 점 메뉴 바로 앞에 있어 Enter 뒤 Tab이 메뉴로 간다(E37 유형) -->
+  <a id="skip-link" class="skip" href="#main-start">본문 바로가기</a>
+  <header><a href="#" id="home-link">keyboard.example</a></header>
+  <div class="layout">
+    <!-- 정상 짝: 2단 배치에서 사이드바 끝 → 오른쪽 본문 위쪽으로 가는 것은 정상 순서다 -->
+    <nav class="side" aria-label="옆 메뉴">
+      <ul>
+        <li><a href="#" id="side-1">공지</a></li>
+        <li><a href="#" id="side-2">자료실</a></li>
+        <li><a href="#" id="side-last">문의</a></li>
+      </ul>
+    </nav>
+    <main>
+      <h1>신청서</h1>
+      <p><a href="#" id="main-first">신청 안내 보기</a></p>
+      <section aria-labelledby="rows-title">
+        <h2 id="rows-title">참여자</h2>
+        <!-- 결함: 삭제 버튼이 DOM에서는 맨 앞인데 order로 맨 뒤에 보인다(E10·E11 유형) -->
+        <div class="row">
+          <button type="button" id="row-delete">행 삭제</button>
+          <label>이름 <input id="row-name"></label>
+          <label>인원 <input id="row-qty" inputmode="numeric"></label>
+        </div>
+      </section>
+      <section aria-labelledby="confirm-title">
+        <h2 id="confirm-title">제출 확인</h2>
+        <!-- 결함: 좁은 화면에서만 column-reverse로 확인을 위로 올려 Tab이 거꾸로 간다(모의 심사 C) -->
+        <div class="dialog-footer">
+          <button type="button" id="cancel-btn">취소</button>
+          <button type="button" id="confirm-btn">확인</button>
+        </div>
+      </section>
+      <section aria-labelledby="focus-title">
+        <h2 id="focus-title">첨부와 저장</h2>
+        <div class="row">
+          <!-- 정상 짝: 전역 :focus-visible 규칙으로 초점 때 점선 테두리가 생긴다 -->
+          <button type="button" id="good-btn">임시 저장</button>
+          <!-- 결함: outline을 지우고 다른 초점 표시가 없다(E25 유형) -->
+          <button type="button" id="no-outline-btn">미리 보기</button>
+          <!-- 결함: 초점 테두리 클래스를 붙였지만 뒤에 오는 규칙이 !important로 지운다(전역 규칙 함정) -->
+          <div class="legacy"><button type="button" id="fake-fixed-btn" class="focus-ring">불러오기</button></div>
+          <!-- 정상 짝: 버튼 자신의 스타일은 그대로지만 감싼 상자가 :focus-within으로 테두리를 그린다(화면 캡처로 알아봐야 한다) -->
+          <span class="field"><button type="button" id="within-btn">검색</button></span>
+        </div>
+        <!-- 결함: 스크롤 영역 끝 버튼의 초점 표시가 아래쪽에서 잘린다(모의 A) -->
+        <div class="scroll-box" role="group" aria-label="첨부 파일">
+          <button type="button" id="scroll-1">첨부 1</button>
+          <button type="button" id="scroll-2">첨부 2</button>
+          <button type="button" id="scroll-3">첨부 3</button>
+          <button type="button" id="scroll-4">첨부 4</button>
+          <button type="button" id="scroll-last">첨부 5</button>
+        </div>
+        <!-- 결함: 좁은 화면에서만 overflow: hidden 카드의 오른쪽 끝 삭제 버튼 초점 표시가 잘린다(모의 A) -->
+        <div class="card"><span>참여자 1</span><button type="button" id="card-delete">삭제</button></div>
+      </section>
+      <!-- React useId 같은 특수문자 id도 선택자로 다룰 수 있어야 한다 -->
+      <p class="late"><button type="button" id=":r0:">특수문자 id 버튼</button></p>
+    </main>
+  </div>
+  <a id="main-start"></a>
+  <!-- 결함: 화면 오른쪽에 고정된 점 메뉴가 DOM 맨 끝에 있어 가장 늦게 초점을 받는다(E8 유형) -->
+  <nav class="dot-menu" aria-label="영역 이동">
+    <a href="#rows-title" id="dot-1">참여자로</a>
+    <a href="#confirm-title" id="dot-2">제출 확인으로</a>
+  </nav>
+</body>
+</html>

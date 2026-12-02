@@ -1,4 +1,4 @@
-import { LLM_PROVIDER_LABEL } from '../../../constants/llm-provider';
+import { LLM_PROVIDER_LABEL } from '@semantic-a11y/core';
 import { useAiConnectionStore } from '../../../store/use-ai-connection-store';
 
 export function ApiSummaryLine() {

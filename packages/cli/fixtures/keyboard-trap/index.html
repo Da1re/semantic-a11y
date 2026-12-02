@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>키보드 트랩 시험 페이지 | keyboard.example</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 16px; }
+    :focus-visible { outline: 2px dashed #1d4ed8; outline-offset: 2px; }
+    #trap-widget { display: flex; gap: 8px; margin: 16px 0; padding: 12px; border: 1px solid #d1d5db; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>지도 위젯 시험</h1>
+    <p><button type="button" id="before-trap">앞 버튼</button></p>
+    <!-- 결함: 말풍선 끝에서 Tab을 누르면 첫 마커로 되돌아가 위젯 밖으로 나갈 수 없다(모의 심사 D) -->
+    <div id="trap-widget" role="group" aria-label="지도">
+      <button type="button" id="trap-a">마커 A</button>
+      <button type="button" id="trap-b">마커 B</button>
+      <button type="button" id="trap-c">말풍선 닫기</button>
+    </div>
+    <p><button type="button" id="after-trap">뒤 버튼</button></p>
+  </main>
+  <script>
+    document.getElementById('trap-c').addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || event.shiftKey) return;
+      event.preventDefault();
+      document.getElementById('trap-a').focus();
+    });
+  </script>
+</body>
+</html>

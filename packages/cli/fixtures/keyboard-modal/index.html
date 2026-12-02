@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>모달 시험 페이지 | keyboard.example</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 16px; }
+    :focus-visible { outline: 2px dashed #1d4ed8; outline-offset: 2px; }
+    #modal { margin-top: 24px; padding: 16px; border: 2px solid #1f2937; max-width: 360px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>배경 페이지</h1>
+    <p><a href="#" id="bg-1">배경 링크 1</a> · <a href="#" id="bg-2">배경 링크 2</a> · <a href="#" id="bg-3">배경 링크 3</a></p>
+  </main>
+  <!-- 정상 짝: 열린 모달이 초점을 안에 가두는 것은 의도된 동작이라 트랩이 아니다 -->
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title">약관 동의</h2>
+    <button type="button" id="modal-ok">동의</button>
+    <button type="button" id="modal-cancel">닫기</button>
+  </div>
+  <script>
+    const ok = document.getElementById('modal-ok');
+    const cancel = document.getElementById('modal-cancel');
+    ok.focus();
+    cancel.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || event.shiftKey) return;
+      event.preventDefault();
+      ok.focus();
+    });
+    ok.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab' || !event.shiftKey) return;
+      event.preventDefault();
+      cancel.focus();
+    });
+  </script>
+</body>
+</html>

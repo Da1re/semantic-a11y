@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iframe·웹 컴포넌트 시험 페이지 | keyboard.example</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1f2937; }
+    main { padding: 16px; }
+    :focus-visible { outline: 2px dashed #1d4ed8; outline-offset: 2px; }
+    #after-defect:focus-visible { outline: none; }
+    iframe { border: 1px solid #d1d5db; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>동영상과 저장 버튼</h1>
+    <p><button type="button" id="before-1">앞 버튼</button></p>
+    <!-- 정상 짝: 다른 출처 iframe(동영상·지도·결제 위젯) 안에서 Tab이 움직여도 트랩이 아니다 -->
+    <iframe id="video-frame" title="동영상 플레이어" width="400" height="80"></iframe>
+    <!-- 정상 짝: 같은 웹 컴포넌트를 두 번 써서 그림자 안 경로가 같아도 서로 다른 요소다 -->
+    <p><save-button id="save-btn" label="저장"></save-button> <save-button id="draft-btn" label="임시 저장"></save-button></p>
+    <p><button type="button" id="after-1">뒤 버튼</button></p>
+    <!-- 결함: iframe·웹 컴포넌트 뒤까지 걸음이 이어지는지 확인용. 초점 표시를 지웠다 -->
+    <p><button type="button" id="after-defect">초점 표시 없는 버튼</button></p>
+  </main>
+  <script>
+    // 같은 서버를 다른 호스트 이름으로 불러 다른 출처로 만든다(127.0.0.1 ↔ localhost)
+    const other = location.hostname === 'localhost' ? '127.0.0.1' : 'localhost';
+    document.getElementById('video-frame').src = location.protocol + '//' + other + ':' + location.port + '/frame.html';
+    customElements.define('save-button', class extends HTMLElement {
+      connectedCallback() {
+        const root = this.attachShadow({ mode: 'open' });
+        root.innerHTML = '<style>button:focus-visible { outline: 2px dashed #1d4ed8; outline-offset: 2px; }</style><button type="button">' + this.getAttribute('label') + '</button>';
+      }
+    });
+  </script>
+</body>
+</html>

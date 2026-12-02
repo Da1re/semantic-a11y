@@ -1,6 +1,7 @@
 import { createStore } from 'zustand/vanilla';
-import type { JudgedBy } from '../constants/judged-by';
-import type { ReportLocale } from '../constants/report-locale';
+import type { ReportLocale } from '@semantic-a11y/core';
+import type { WebJudgedBy } from '../constants/web-judged-by';
+
 import type { ReportView } from '../constants/report-view';
 import type { AuditTarget } from '../models/audit-target';
 
@@ -13,7 +14,7 @@ export interface PlaygroundState {
   selected: string | null;
   /** 키보드 초점이 있는 위반. 마우스를 올린 것(highlighted)과 달리 미리보기를 그 위치로 스크롤한다 */
   focused: string | null;
-  layers: Record<JudgedBy, boolean>;
+  layers: Record<WebJudgedBy, boolean>;
   focusMode: boolean;
   startAudit: (target: AuditTarget) => void;
   clearAudit: () => void;
@@ -23,7 +24,7 @@ export interface PlaygroundState {
   highlight: (fingerprint: string | null) => void;
   focusItem: (fingerprint: string | null) => void;
   toggleSelect: (fingerprint: string) => void;
-  toggleLayer: (judgedBy: JudgedBy) => void;
+  toggleLayer: (judgedBy: WebJudgedBy) => void;
   toggleFocusMode: () => void;
   reset: () => void;
 }

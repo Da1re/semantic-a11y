@@ -1,5 +1,5 @@
 import { skipToken, useQuery } from '@tanstack/react-query';
-import { fingerprint } from '../../engine/fingerprint';
+import { fingerprint } from '@semantic-a11y/core';
 import type { AiConnection } from '../../models/ai-connection';
 import type { AuditTarget } from '../../models/audit-target';
 import { fetchAudit } from './audit-query';

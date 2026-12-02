@@ -10,6 +10,8 @@
     "build": "pnpm --filter @semantic-a11y/web build",
     "preview": "pnpm --filter @semantic-a11y/web preview",
     "typecheck": "pnpm -r typecheck",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "build:cli": "pnpm --filter ./packages/cli build",
+    "cli": "node packages/cli/dist/cli.js"
   }
 }

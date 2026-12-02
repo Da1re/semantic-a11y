@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Violation } from '../engine/types';
+import type { Violation } from '@semantic-a11y/core';
 import type { OverlayBoxData } from '../models/overlay-box';
 
 function measure(doc: Document, violations: Violation[]): OverlayBoxData[] {

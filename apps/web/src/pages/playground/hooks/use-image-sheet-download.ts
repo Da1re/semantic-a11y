@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ImageAttachment } from '../engine/judge/candidate-images';
+import type { ImageAttachment } from '@semantic-a11y/core';
 
 export type SheetStatus = 'idle' | 'working' | 'done' | 'failed';
 
