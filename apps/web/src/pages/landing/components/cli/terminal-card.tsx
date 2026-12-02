@@ -19,7 +19,7 @@ export function TerminalCard() {
   return (
     <div
       role="img"
-      aria-label="터미널 예시. npx semantic-a11y https://shop.example --lang ko 를 실행하면 위반 13건과 확인 필요 1건을 찾아 앞 5건을 보여 주고, 리포트를 report.md로 써요."
+      aria-label="터미널 예시. npx semantic-a11y https://shop.example --lang ko 를 실행하면 위반 13건과 확인 필요 3건을 찾아 앞 5건을 보여 주고, 리포트를 report.md로 써요."
       className="relative mt-10 rounded-[20px] bg-[#211b29] px-4.5 pt-4 pb-5.5 text-[#efe9f7] shadow-[0_24px_40px_-28px_rgb(33_27_41/0.8)] lg:mt-0"
     >
       <span aria-hidden="true" className="absolute -top-11.5 right-5 w-14.5">
@@ -35,7 +35,7 @@ export function TerminalCard() {
         className="font-mono text-xs leading-[1.8] whitespace-pre-wrap wrap-anywhere sm:overflow-x-auto sm:text-[13.5px] sm:whitespace-pre"
       >
         <span className="text-[#c9bedb]">$</span> npx semantic-a11y https://shop.example --lang ko{'\n'}
-        <span className="text-[#ffd36e]">✖</span> 위반 13 · △ 확인 필요 1 · 규칙 3 / AI 11 / 키보드 0{'  '}https://shop.example/{'\n'}
+        <span className="text-[#ffd36e]">✖</span> 위반 13 · △ 확인 필요 3 · 규칙 3 / AI 11 / 키보드 2{'  '}https://shop.example/{'\n'}
         {TOP_VIOLATIONS.map((line) => (
           <span key={line}>{`    - ${line}\n`}</span>
         ))}
