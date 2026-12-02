@@ -21,18 +21,136 @@
   font-display: swap;
 }
 
+/* 글자에 쓰는 짝은 모두 4.5:1 이상(종이 위 글자 14.4, 보조 글자 6.7, 코코아 위 흰 글자 8.5) */
 @theme {
   --font-sans: 'HSHwalgongGulim', 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', system-ui, sans-serif;
+
+  --color-paper: #fffaf2;
+  --color-surface: #ffffff;
+  --color-ink: #2b2433;
+  --color-sub: #5e5668;
+  --color-line: #ebe2d6;
+  --color-line-strong: #d8ccbb;
+
+  --color-primary: #6b4426;
+  --color-primary-deep: #4a2e18;
+  --color-primary-soft: #fff1d9;
+  --color-secondary: #fff3de;
+  --color-point: #ff7fa6;
+
+  --color-rabbit: #ffd6e4;
+  --color-rabbit-ink: #7d3f5c;
+  --color-bear: #cdeee1;
+  --color-bear-ink: #2f5c4f;
+  --color-cat: #e3d9fb;
+  --color-cat-ink: #4b3c80;
+  --color-dog: #f6e2c0;
+  --color-dog-ink: #7a4a14;
+
+  --color-crit: #9e1f3f;
+  --color-crit-soft: #ffe3ea;
+  --color-ser: #8a4a00;
+  --color-ser-soft: #ffeed2;
+  --color-mod: #2f5d73;
+  --color-mod-soft: #e3f1f7;
+
+  --color-lcd: #e3eadf;
+  --color-talk: #fdf1d3;
+  --color-talk-ink: #3d2a14;
+  --color-wood: #8b5a2b;
+  --color-wood-light: #d9a066;
+}
+
+@utility lcd-screen {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-lcd);
+  background-image:
+    linear-gradient(rgb(60 80 60 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(60 80 60 / 0.06) 1px, transparent 1px);
+  background-size: 12px 12px;
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.18);
+}
+
+@utility talk-box {
+  border-radius: 6px;
+  background: var(--color-talk);
+  color: var(--color-talk-ink);
+  box-shadow:
+    0 0 0 3px var(--color-wood-light),
+    0 0 0 6px var(--color-wood);
+}
+
+/* 크기(여백·글자)는 쓰는 곳에서 정한다 */
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 14px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 0 var(--color-primary-deep);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+  &:hover {
+    filter: brightness(1.12);
+  }
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--color-primary-deep);
+  }
+  &:disabled {
+    opacity: 0.5;
+    transform: none;
+    filter: none;
+  }
+}
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow:
+    inset 0 0 0 2px var(--color-line-strong),
+    0 3px 0 var(--color-line-strong);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+  &:hover {
+    background: var(--color-secondary);
+  }
+  &:active {
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 0 0 2px var(--color-line-strong),
+      0 1px 0 var(--color-line-strong);
+  }
+  &:disabled {
+    opacity: 0.5;
+    transform: none;
+  }
 }
 
 /* 키보드 사용자를 위해 포커스 표시를 브라우저 기본보다 분명하게 */
 :focus-visible {
-  outline: 3px solid var(--color-blue-600);
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* Tailwind v4는 버튼 기본 커서가 default라 v3처럼 pointer로 되돌린다(공식 업그레이드 가이드 스니펫) */
 @layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Tailwind v4는 버튼 기본 커서가 default라 v3처럼 pointer로 되돌린다(공식 업그레이드 가이드 스니펫) */
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
