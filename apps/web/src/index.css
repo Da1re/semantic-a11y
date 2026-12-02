@@ -68,6 +68,9 @@
   --color-talk-ink: #3d2a14;
   --color-wood: #8b5a2b;
   --color-wood-light: #d9a066;
+  --color-grass: #9cc98a;
+  --color-grass-deep: #86b874;
+  --color-soil: #5c391f;
 }
 
 @utility lcd-screen {
