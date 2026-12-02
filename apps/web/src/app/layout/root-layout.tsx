@@ -2,8 +2,11 @@ import { Outlet } from 'react-router';
 import { MotionStoreProvider } from '@/app/mascot';
 import { SiteFooter } from '@/app/layout/site-footer';
 import { SiteHeader } from '@/app/layout/site-header';
+import { usePageTitle } from './hooks/use-page-title';
 
 export function RootLayout() {
+  usePageTitle();
+
   return (
     <MotionStoreProvider>
       <div className="flex min-h-dvh flex-col break-keep bg-paper text-ink">
