@@ -32,6 +32,7 @@ npx @dalre/semantic-a11y http://localhost:5173
 | `--max-pages 20` | 따라갈 페이지 수 상한입니다. |
 | `--viewport pc,mobile` | 키보드 검사를 할 화면 폭입니다. |
 | `--no-keyboard` | 키보드 검사를 끕니다. |
+| `--no-pdf` | 디자인 PDF 보고서(`report.pdf`)를 만들지 않습니다. |
 | `--exclude <선택자>` | 검사에서 뺄 영역입니다(광고·서드파티 위젯 등). 여러 번 쓸 수 있습니다. |
 | `--judge none\|api` | AI 판정 방식입니다. 기본값은 `ANTHROPIC_API_KEY`가 있으면 `api`, 없으면 `none`입니다. |
 | `--model <id>` | AI 판정 모델입니다(기본 `claude-sonnet-5-5`). |
@@ -43,7 +44,8 @@ npx @dalre/semantic-a11y http://localhost:5173
 ## 결과
 
 - 터미널에 페이지마다 요약이 나옵니다(✖ 위반 있음, ✔ 없음, △ 사람 확인 필요, – 건너뜀).
-- 리포트는 `.semantic-a11y/<시각>/report.md`와 `report.json`에 쓰고, 같은 내용을 `.semantic-a11y/latest/`에도 씁니다.
+- 리포트는 `.semantic-a11y/<시각>/report.md`·`report.json`·`report.pdf`에 쓰고, 같은 내용을 `.semantic-a11y/latest/`에도 씁니다.
+- `report.pdf`는 웹 체험하기의 PDF와 같은 디자인 보고서(표지·한눈에 보기·위반 카드·KWCAG 부록)입니다. 여러 페이지는 페이지별로 묶고, 화면낭독기가 읽을 수 있는 태그 PDF로 씁니다. 글꼴은 배포 사이트·CDN에서 받고, 오프라인이면 기본 글꼴로 만듭니다.
 - 리포트 폴더 안에 `*` 한 줄짜리 `.gitignore`를 만들어 리포트가 커밋되지 않게 합니다.
 - 수정 코드는 브라우저에 그려진 HTML 기준의 제안입니다. 소스(JSX 등)에 옮기는 일은 사람이나 코딩 AI가 합니다.
 
