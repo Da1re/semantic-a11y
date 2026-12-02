@@ -1,0 +1,5 @@
+[
+  { "id": "frm-01", "selector": "#video-frame", "kwcag": "6.1.1", "judgedBy": "keyboard", "answer": "pass", "note": "다른 출처 iframe 안에서 Tab이 움직여도 트랩이 아님" },
+  { "id": "frm-02", "selector": "#save-btn >>> button", "kwcag": "6.1.1", "judgedBy": "keyboard", "answer": "pass", "note": "같은 웹 컴포넌트 두 개는 다른 요소라 순환이 아님" },
+  { "id": "frm-03", "selector": "#after-defect", "kwcag": "6.1.2", "judgedBy": "keyboard", "answer": "fail", "note": "iframe·웹 컴포넌트 뒤까지 걸음이 이어져야 찾는다" }
+]
