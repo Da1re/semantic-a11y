@@ -1,11 +1,9 @@
 import { Link, NavLink } from 'react-router';
+import { LocaleToggle, useMessages } from '@/app/i18n';
 import { MotionToggle, PetTeam } from '@/app/mascot';
+import { LAYOUT_MESSAGES } from './constants/layout-messages';
 
-const NAV_ITEMS = [
-  { to: '/try', label: '체험하기' },
-  { to: '/start', label: '시작하기' },
-  { to: '/how', label: '판정 방식' },
-] as const;
+const NAV_PATHS = ['/try', '/start', '/how'] as const;
 
 // 밑줄이 헤더 아랫선 위에 겹쳐 앉도록 링크를 줄 높이만큼 늘리고 밑줄을 아랫선 두께만큼 내린다.
 // 현재 페이지는 색만으로 구분하지 않도록 밑줄과 굵기를 함께 바꾼다
@@ -15,30 +13,35 @@ const NAV_ACTIVE = 'font-bold text-primary after:scale-x-100 after:bg-primary';
 const NAV_IDLE = 'font-medium text-sub hover:text-primary after:scale-x-0 after:bg-line-strong hover:after:scale-x-100';
 
 export function SiteHeader() {
+  const messages = useMessages(LAYOUT_MESSAGES);
+
   return (
     <header className="border-b-2 border-line bg-paper">
       <div className="mx-auto flex max-w-6xl flex-wrap items-stretch gap-x-6 px-4 sm:px-6">
         {/* 글자 로고가 없어서 링크 이름은 숨김 글자로 준다 */}
         <Link to="/" className="my-2.5 self-center rounded-xl py-1.5 pr-1.5 pl-4">
-          <PetTeam className="flex" petClassName="-ml-3 w-10" />
-          <span className="sr-only">semantic-a11y 처음으로</span>
+          <PetTeam className="flex" petClassName="-ml-3 w-8 sm:w-10" />
+          <span className="sr-only">{messages.home}</span>
         </Link>
         {/* 폰에서는 메뉴를 늘 마지막 줄에 두어야 밑줄이 헤더 아랫선에 붙는다 */}
-        <nav aria-label="주요 메뉴" className="order-last basis-full sm:order-none sm:basis-auto">
+        <nav aria-label={messages.nav} className="order-last basis-full sm:order-none sm:basis-auto">
           <ul className="flex h-full gap-4 sm:gap-8">
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to}>
+            {NAV_PATHS.map((path) => (
+              <li key={path}>
                 <NavLink
-                  to={item.to}
+                  to={path}
                   className={({ isActive }) => `${NAV_LINK} ${isActive ? NAV_ACTIVE : NAV_IDLE}`}
                 >
-                  {item.label}
+                  {messages.navItems[path]}
                 </NavLink>
               </li>
             ))}
           </ul>
         </nav>
-        <MotionToggle className="my-2.5 ml-auto self-center" />
+        <div className="my-2.5 ml-auto flex items-center gap-2 self-center">
+          <LocaleToggle />
+          <MotionToggle />
+        </div>
       </div>
     </header>
   );

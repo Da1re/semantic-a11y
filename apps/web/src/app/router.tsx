@@ -11,10 +11,10 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { path: '/', element: <LandingPage /> },
-      { path: '/try', element: <PlaygroundPage />, handle: { title: '체험하기' } },
-      { path: '/try/review', element: <ReviewPage />, handle: { title: '사람 확인 · 체험하기' } },
-      { path: '/start', element: <StartPage />, handle: { title: '시작하기' } },
-      { path: '/how', element: <HowPage />, handle: { title: '판정 방식' } },
+      { path: '/try', element: <PlaygroundPage />, handle: { title: { ko: '체험하기', en: 'Try it' } } },
+      { path: '/try/review', element: <ReviewPage />, handle: { title: { ko: '사람 확인 · 체험하기', en: 'Human review · Try it' } } },
+      { path: '/start', element: <StartPage />, handle: { title: { ko: '시작하기', en: 'Get started' } } },
+      { path: '/how', element: <HowPage />, handle: { title: { ko: '판정 방식', en: 'How it works' } } },
       // 예전 주소(README·공유된 링크)로 들어와도 새 주소로 보낸다
       { path: '/playground', element: <Navigate to="/try" replace /> },
       { path: '/playground/review', element: <Navigate to="/try/review" replace /> },

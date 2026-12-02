@@ -1,3 +1,4 @@
+import { useMessages } from '@/app/i18n';
 import { useMotionStore } from '../store/use-motion-store';
 
 interface MotionToggleProps {
@@ -8,6 +9,7 @@ interface MotionToggleProps {
 export function MotionToggle({ className = '' }: MotionToggleProps) {
   const paused = useMotionStore((state) => state.paused);
   const togglePaused = useMotionStore((state) => state.togglePaused);
+  const label = useMessages({ ko: '움직임 멈추기', en: 'Pause motion' });
   const glyph = paused ? (
     <span className="h-0 w-0 border-y-[6px] border-l-[10px] border-y-transparent border-l-current" />
   ) : (
@@ -27,7 +29,7 @@ export function MotionToggle({ className = '' }: MotionToggleProps) {
       <span aria-hidden="true" className="flex w-3 justify-center">
         {glyph}
       </span>
-      움직임 멈추기
+      <span className="max-sm:sr-only">{label}</span>
     </button>
   );
 }
