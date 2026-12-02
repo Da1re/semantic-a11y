@@ -1,5 +1,6 @@
-import { SEVERITY_LABEL, type ReportLocale, type Severity } from '@semantic-a11y/core';
-import { PET_NAME, petSvgMarkup, pixelIconSvgMarkup, type PetKind } from '@/app/mascot';
+import type { ReportLocale } from '../../constants/report-locale';
+import { SEVERITY_LABEL, type Severity } from '../../constants/severity';
+import { PET_NAME, petSvgMarkup, pixelIconSvgMarkup, type PetKind } from '../../mascot';
 import type { PrintItem } from './to-print-items';
 import { PRINT_TEXT } from './print-report-text';
 

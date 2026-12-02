@@ -1,5 +1,5 @@
 import { PET_MODE, type PetMode } from '../constants/pet';
-import { EMOTE, PET_FACE, type Emote, type PetFace } from './pixel-sprites';
+import { EMOTE, PET_FACE, type Emote, type PetFace } from '@semantic-a11y/core';
 
 /** x·y는 그림 크기 대비 % */
 export interface PetFrame {
