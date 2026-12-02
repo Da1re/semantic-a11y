@@ -1,10 +1,17 @@
 import { SEVERITY_LABEL, toSourceText, toStandardText } from '@semantic-a11y/core';
 import type { Violation } from '@semantic-a11y/core';
+import { useMessages, type SiteLocale } from '@/app/i18n';
 
 import { usePlaygroundStore } from '../../../store/use-playground-store';
 import { CodeBlock } from './code-block';
 import { FixSection } from './fix-section';
 import { ReviewNote } from './review-note';
+
+// 항목 이름은 화면 언어, 값(근거·기준·출처)은 리포트 언어를 따른다
+const MESSAGES: Record<SiteLocale, { standard: string; severity: string; source: string; snippet: string }> = {
+  ko: { standard: '기준', severity: '심각도', source: '출처', snippet: '코드 조각' },
+  en: { standard: 'Standard', severity: 'Severity', source: 'Source', snippet: 'Code snippet' },
+};
 
 interface ViolationDetailProps {
   violation: Violation;
@@ -12,10 +19,11 @@ interface ViolationDetailProps {
 
 export function ViolationDetail({ violation }: ViolationDetailProps) {
   const locale = usePlaygroundStore((state) => state.locale);
+  const messages = useMessages(MESSAGES);
   const meta = [
-    ['기준', toStandardText(violation, locale)],
-    ['심각도', SEVERITY_LABEL[violation.severity][locale]],
-    ['출처', toSourceText(violation, locale)],
+    [messages.standard, toStandardText(violation, locale)],
+    [messages.severity, SEVERITY_LABEL[violation.severity][locale]],
+    [messages.source, toSourceText(violation, locale)],
   ] as const;
 
   return (
@@ -32,7 +40,7 @@ export function ViolationDetail({ violation }: ViolationDetailProps) {
         ))}
       </dl>
       {violation.needsReview && <ReviewNote fingerprint={violation.fingerprint} />}
-      <CodeBlock label="코드 조각" code={violation.snippet} />
+      <CodeBlock label={messages.snippet} code={violation.snippet} />
       <FixSection fix={violation.fix} />
     </div>
   );
