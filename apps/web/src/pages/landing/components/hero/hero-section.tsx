@@ -18,7 +18,7 @@ export function HeroSection() {
         </div>
         <span
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-5.5 bg-[repeating-linear-gradient(90deg,rgb(60_80_60/0.16)_0_12px,rgb(60_80_60/0.08)_12px_24px)]"
+          className="absolute inset-x-0 bottom-0 h-5.5 bg-[repeating-linear-gradient(90deg,var(--color-lcd-stripe)_0_12px,var(--color-lcd-stripe-soft)_12px_24px)]"
         />
       </div>
       <div aria-hidden="true" className="flex justify-center gap-4.5 pt-3">

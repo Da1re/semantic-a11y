@@ -54,7 +54,7 @@ export function ReportItem({ no, kind, severity, title, reason }: ReportItemProp
       </div>
       <div>
         <p className="flex flex-wrap items-center gap-1.5">
-          <span className={`grid size-6 place-items-center rounded-md text-xs font-bold text-white ${tone.pin}`}>
+          <span className={`grid size-6 place-items-center rounded-md text-xs font-bold text-paper ${tone.pin}`}>
             {messages.pin(no)}
           </span>
           <span className={`inline-flex items-center gap-1 rounded-lg px-2 py-px text-xs font-bold ${tone.chip}`}>

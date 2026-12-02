@@ -21,7 +21,7 @@ export function TryNav() {
               to={path}
               end
               className={({ isActive }) =>
-                `inline-flex rounded-xl px-4 py-2 font-display text-sm font-semibold ${isActive ? 'bg-primary text-white' : 'bg-surface text-ink inset-ring-2 inset-ring-line-strong hover:bg-secondary'}`
+                `inline-flex rounded-xl px-4 py-2 font-display text-sm font-semibold ${isActive ? 'bg-primary text-paper' : 'bg-surface text-ink inset-ring-2 inset-ring-line-strong hover:bg-secondary'}`
               }
             >
               {messages.tabs[path]}
