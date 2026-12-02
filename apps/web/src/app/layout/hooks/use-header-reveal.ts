@@ -10,12 +10,26 @@ export function useHeaderReveal(headerRef: RefObject<HTMLElement | null>): boole
   useEffect(() => {
     const scroller = getPageScroller();
     let lastY = scroller.scrollTop;
+    let current = false;
+    let lockUntil = 0;
     const onScroll = () => {
       const y = scroller.scrollTop;
+      const now = performance.now();
+      // 접고 펴는 동안 본문 칸 높이가 바뀌며 스크롤 위치가 저절로 움직이는데, 그걸 사람이 움직인 것으로 읽으면 떨린다
+      if (now < lockUntil) {
+        lastY = y;
+        return;
+      }
       // 손 떨림 같은 몇 픽셀 움직임에는 반응하지 않고, 맨 위 근처에서는 늘 보인다
       if (Math.abs(y - lastY) < 6) return;
-      setHidden(y > 120 && y > lastY);
+      const next = y > 120 && y > lastY;
+      const atBottom = scroller.scrollHeight - scroller.clientHeight - y < 4;
       lastY = y;
+      // 맨 아래에서 칸이 커져 당겨진 위치는 위로 올린 것으로 치지 않는다
+      if (next === current || (atBottom && !next)) return;
+      current = next;
+      lockUntil = now + 320;
+      setHidden(next);
     };
     scroller.addEventListener('scroll', onScroll, { passive: true });
     return () => scroller.removeEventListener('scroll', onScroll);
