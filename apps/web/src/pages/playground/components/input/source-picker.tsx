@@ -9,19 +9,19 @@ export function SourcePicker() {
 
   return (
     <fieldset>
-      <legend className="text-lg font-bold">입력 방식</legend>
+      <legend className="text-[17px] font-bold">입력 방식</legend>
       <div className="mt-2 flex flex-wrap gap-2">
         {Object.values(INPUT_SOURCE).map((source) => (
           <label
             key={source}
-            className="flex cursor-pointer items-center gap-2 rounded-lg border-2 border-slate-200 px-4 py-2 font-semibold hover:border-slate-400 has-checked:border-blue-700 has-checked:bg-blue-50"
+            className="flex cursor-pointer items-center gap-2 rounded-xl bg-surface px-4 py-2 font-semibold inset-ring-2 inset-ring-line-strong has-checked:bg-primary-soft has-checked:text-primary has-checked:inset-ring-primary"
           >
             <input
               type="radio"
               value={source}
               // 입력 방식을 바꾸면 미리보기가 바뀌어 이전 결과와 어긋나므로 결과 표시를 비운다
               {...register('source', { onChange: clearAudit })}
-              className="size-4 accent-blue-700"
+              className="size-[18px] cursor-pointer accent-primary"
             />
             {INPUT_SOURCE_LABEL[source].ko}
           </label>

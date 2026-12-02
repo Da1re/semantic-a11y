@@ -13,8 +13,8 @@ const COLUMNS = [
 ] as const;
 
 const NOTE: Record<JudgeMode, string> = {
-  mock: 'mock 판정은 정답에 맞춰 준비한 결과라 AI 줄이 모두 맞음인 것이 정상입니다. 실제 성능은 AI를 연결해 확인하세요.',
-  llm: '요소와 KWCAG 항목이 정답 라벨과 같아야 맞음으로 셉니다. "정답표 밖"은 정답 라벨이 다루지 않은 판정입니다.',
+  mock: 'mock 판정은 정답에 맞춰 준비한 결과라 AI 줄이 모두 맞음인 것이 정상이에요. 실제 성능은 AI를 연결해 확인해 보세요.',
+  llm: '요소와 KWCAG 항목이 정답 라벨과 같아야 맞음으로 세요. "정답표 밖"은 정답 라벨이 다루지 않은 판정이에요.',
   disconnected: '',
   awaiting: '',
 };
@@ -30,13 +30,13 @@ export function AccuracyPanel() {
   const rows = evaluateReport(data, SAMPLE_CATALOG[sampleId].expected);
 
   return (
-    <section aria-labelledby="accuracy-title" className="mt-4 rounded-lg border border-slate-200 p-3">
-      <h3 id="accuracy-title" className="font-bold">
+    <section aria-labelledby="accuracy-title" className="rounded-2xl bg-surface px-3.5 py-3 inset-ring-2 inset-ring-line">
+      <h3 id="accuracy-title" className="text-sm font-bold">
         정답 대비
       </h3>
       <table className="mt-2 w-full text-sm">
         <thead>
-          <tr className="text-left text-slate-600">
+          <tr className="text-left text-sub">
             <th scope="col" className="py-1 font-semibold">
               판정
             </th>
@@ -49,9 +49,9 @@ export function AccuracyPanel() {
         </thead>
         <tbody>
           {WEB_JUDGED_BY.map((judgedBy) => (
-            <tr key={judgedBy} className="border-t border-slate-200">
+            <tr key={judgedBy} className="border-t-2 border-line">
               <th scope="row" className="py-1 text-left font-semibold">
-                {JUDGED_BY_LABEL[judgedBy].ko} <span className="font-normal text-slate-600">(라벨 {rows[judgedBy].labels})</span>
+                {JUDGED_BY_LABEL[judgedBy].ko} <span className="font-normal text-sub">(라벨 {rows[judgedBy].labels})</span>
               </th>
               {COLUMNS.map(([key]) => (
                 <td key={key} className="py-1 text-right tabular-nums">
@@ -62,7 +62,7 @@ export function AccuracyPanel() {
           ))}
         </tbody>
       </table>
-      <p className="mt-2 text-xs text-slate-600">{NOTE[data.judgeMode]}</p>
+      <p className="mt-2 text-[13px] text-sub">{NOTE[data.judgeMode]}</p>
     </section>
   );
 }

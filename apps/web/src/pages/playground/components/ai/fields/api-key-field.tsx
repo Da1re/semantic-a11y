@@ -22,7 +22,7 @@ export function ApiKeyField() {
           href="https://platform.claude.com/settings/keys"
           target="_blank"
           rel="noreferrer"
-          className="text-sm text-blue-700 underline"
+          className="text-sm text-primary underline underline-offset-[3px]"
         >
           키 발급(새 창)
         </a>
@@ -37,10 +37,10 @@ export function ApiKeyField() {
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...register('apiKey', { validate: (value) => value.trim() !== '' || 'API 키를 넣어 주세요.' })}
-        className="mt-1.5 block h-11 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm aria-invalid:border-red-700"
+        className="mt-1.5 block h-11 w-full rounded-xl border-2 border-line-strong bg-surface px-3 font-mono text-sm aria-invalid:border-crit"
       />
       {error && (
-        <p id={errorId} className="mt-1 text-sm font-semibold text-red-800">
+        <p id={errorId} className="mt-1 text-sm font-semibold text-crit">
           {error}
         </p>
       )}

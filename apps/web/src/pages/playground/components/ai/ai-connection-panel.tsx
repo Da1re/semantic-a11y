@@ -20,15 +20,15 @@ export function AiConnectionPanel() {
   };
 
   return (
-    <section aria-labelledby="ai-connection-title" className="mt-6 rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-3.5">
-        <h2 id="ai-connection-title" className="font-bold">
+    <section aria-labelledby="ai-connection-title" className="mt-[22px] rounded-3xl bg-surface inset-ring-2 inset-ring-line">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-[18px] py-3.5">
+        <h2 id="ai-connection-title" className="text-[17px] font-bold">
           AI 판정
         </h2>
         <AiConnectionSummary />
         <AiConnectionActions view={view} bodyId={bodyId} onToggle={toggle} onClose={close} />
       </div>
-      <div id={bodyId} hidden={view === null} className="border-t border-slate-200 px-5 py-4">
+      <div id={bodyId} hidden={view === null} className="border-t-2 border-line px-[18px] py-4">
         {view && body[view]}
       </div>
     </section>

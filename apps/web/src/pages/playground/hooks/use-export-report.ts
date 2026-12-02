@@ -30,12 +30,12 @@ function download(content: string, type: string, fileName: string) {
 
 function exportJson(report: AuditReport, context: ReportContext, fileStem: string): string {
   download(toReportJson(report, context), 'application/json', `${fileStem}.json`);
-  return 'JSON 파일을 내려받았습니다.';
+  return 'JSON 파일을 내려받았어요.';
 }
 
 function exportMarkdown(report: AuditReport, context: ReportContext, fileStem: string): string {
   download(toMarkdown(toReportDocument(report, context)), 'text/markdown', `${fileStem}-${context.locale}.md`);
-  return 'Markdown 파일을 내려받았습니다.';
+  return 'Markdown 파일을 내려받았어요.';
 }
 
 // 전역 print CSS를 건드리지 않으려고, 리포트만 담은 문서를 새 창에 띄워 인쇄한다
@@ -45,8 +45,8 @@ function printPdf(report: AuditReport, context: ReportContext): string {
   const opened = window.open(url, '_blank');
   // 새 창이 문서를 다 읽기 전에 주소를 없애면 빈 창이 뜨므로 넉넉히 기다렸다 해제한다
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  if (!opened) return '팝업이 차단되어 인쇄 창을 열지 못했습니다. 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.';
-  return '인쇄 창을 열었습니다. 대상에서 "PDF로 저장"을 고르면 PDF 파일이 됩니다.';
+  if (!opened) return '팝업이 차단되어 인쇄 창을 열지 못했어요. 이 사이트의 팝업을 허용한 뒤 다시 눌러 주세요.';
+  return '인쇄 창을 열었어요. 대상에서 "PDF로 저장"을 고르면 PDF 파일이 돼요.';
 }
 
 export function useExportReport() {

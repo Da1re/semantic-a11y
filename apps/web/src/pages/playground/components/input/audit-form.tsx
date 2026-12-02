@@ -25,15 +25,14 @@ export function AuditForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
+    <form onSubmit={onSubmit} noValidate className="mt-7 grid gap-[22px]">
       <SourcePicker />
       {SOURCE_INPUT[source]}
-      <button
-        type="submit"
-        className="inline-flex items-center rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800"
-      >
-        점검하기
-      </button>
+      <div>
+        <button type="submit" className="btn-primary min-h-14 rounded-2xl px-8 py-3 text-lg">
+          점검하기
+        </button>
+      </div>
     </form>
   );
 }

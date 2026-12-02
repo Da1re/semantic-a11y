@@ -23,7 +23,7 @@ export function ModelField() {
       <select
         id={selectId}
         {...register('modelChoice')}
-        className="mt-1.5 block h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+        className="mt-1.5 block h-11 w-full cursor-pointer rounded-xl border-2 border-line-strong bg-surface px-3 text-sm"
       >
         {LLM_MODEL_PRESET[provider].map((preset) => (
           <option key={preset.id} value={preset.id}>
@@ -48,10 +48,10 @@ export function ModelField() {
             {...register('customModel', {
               validate: (value, { modelChoice: choice }) => choice !== CUSTOM_MODEL || value.trim() !== '' || '모델 id를 적어 주세요.',
             })}
-            className="block h-11 w-full rounded-lg border border-slate-300 px-3 font-mono text-sm aria-invalid:border-red-700"
+            className="block h-11 w-full rounded-xl border-2 border-line-strong bg-surface px-3 font-mono text-sm aria-invalid:border-crit"
           />
           {error && (
-            <p id={errorId} className="mt-1 text-sm font-semibold text-red-800">
+            <p id={errorId} className="mt-1 text-sm font-semibold text-crit">
               {error}
             </p>
           )}

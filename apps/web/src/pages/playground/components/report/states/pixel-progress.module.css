@@ -1,0 +1,16 @@
+/* 움직임을 켠 경우에만 칸이 차례로 켜진다. 멈추면 기본 모습(앞 다섯 칸이 켜진 막대)이 그대로 남는다.
+   키프레임은 Tailwind 유틸리티로 만들 수 없고 전역 index.css는 이 작업 범위 밖이라 이 막대 곁에 둔다 */
+:global(html[data-motion='on']) .cell {
+  animation: lit 1.8s steps(1) infinite;
+}
+
+@keyframes lit {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  41%,
+  100% {
+    opacity: 0.25;
+  }
+}

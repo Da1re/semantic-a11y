@@ -1,20 +1,19 @@
 import { useExportReport } from '../../../hooks/use-export-report';
 
-const BUTTON_CLASS =
-  'rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold hover:border-slate-500';
+const BUTTON_CLASS = 'btn-secondary min-h-[38px] px-3.5 py-1.5 text-sm';
 
 export function ExportActions() {
   const { exportJson, exportMarkdown, printPdf, message } = useExportReport();
 
   return (
-    <section aria-labelledby="export-title" className="mt-4 rounded-lg border border-slate-200 p-3">
-      <h3 id="export-title" className="text-sm font-semibold">
+    <section aria-labelledby="export-title" className="rounded-2xl bg-surface px-3.5 py-3 inset-ring-2 inset-ring-line">
+      <h3 id="export-title" className="text-sm font-bold">
         리포트 내보내기
       </h3>
-      <p className="mt-1 text-xs text-slate-600">
-        Markdown과 PDF는 위에서 고른 언어로, JSON은 한·영 근거를 모두 담아 지금 보는 결과를 내보냅니다.
+      <p className="mt-1 text-[13px] text-sub">
+        Markdown과 PDF는 위에서 고른 언어로, JSON은 한·영 근거를 모두 담아 지금 보는 결과를 내보내요.
       </p>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-2.5 flex flex-wrap gap-2">
         <button type="button" onClick={exportJson} className={BUTTON_CLASS}>
           JSON 내려받기
         </button>
@@ -25,7 +24,7 @@ export function ExportActions() {
           PDF로 인쇄(새 창)
         </button>
       </div>
-      <p role="status" className="mt-2 text-sm text-slate-700">
+      <p role="status" className="mt-2 text-sm text-sub">
         {message}
       </p>
     </section>
