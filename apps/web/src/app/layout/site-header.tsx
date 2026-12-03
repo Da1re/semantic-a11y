@@ -21,13 +21,13 @@ export function SiteHeader() {
   const messages = useMessages(LAYOUT_MESSAGES);
   const headerRef = useRef<HTMLElement>(null);
   const hidden = useHeaderReveal(headerRef);
-  // 접을 때는 메뉴바 높이만큼 위로 빼서 본문 영역이 그 자리까지 늘어난다. 키보드 초점이 들어오면 다시 내려온다
-  const position = hidden ? 'mt-[calc(var(--header-h,0px)*-1)] focus-within:mt-0' : '';
+  // 숨길 때는 본문 위로 밀어 올린다. 키보드 초점이 들어오면 다시 내려온다
+  const position = hidden ? '-translate-y-full focus-within:translate-y-0' : '';
 
   return (
     <header
       ref={headerRef}
-      className={`relative z-40 shrink-0 border-b-2 border-line bg-paper transition-[margin] duration-200 motion-reduce:transition-none ${position}`}
+      className={`absolute inset-x-0 top-0 z-40 border-b-2 border-line bg-paper transition-transform duration-300 ease-out motion-reduce:transition-none print:static ${position}`}
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-stretch gap-x-6 px-4 sm:px-6">
         {/* 글자 로고가 없어서 링크 이름은 숨김 글자로 준다 */}
