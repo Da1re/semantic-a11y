@@ -217,9 +217,13 @@
     outline-offset: 2px;
   }
 
-  /* 바로가기·차례로 옮겨 갈 때 본문 영역 맨 위에 딱 붙지 않게 조금 띄운다 */
+  /* 바로가기·차례·키보드 초점이 떠 있는 메뉴바 밑에 숨지 않게 메뉴바 높이만큼 더 띄운다.
+     본문 스크롤바는 메뉴바 아래에서부터 시작한다(메뉴바 옆에 스크롤바가 보이지 않게) */
   #page-scroll {
-    scroll-padding-top: 1rem;
+    scroll-padding-top: calc(var(--header-h, 0px) + 1rem);
+  }
+  #page-scroll::-webkit-scrollbar-track {
+    margin-top: var(--header-h, 0px);
   }
 
   body {
