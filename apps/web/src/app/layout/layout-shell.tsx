@@ -19,8 +19,9 @@ export function LayoutShell() {
 
   return (
     <>
-      {/* 메뉴바 옆에 스크롤바가 생기지 않게 화면을 메뉴바 + 본문 영역으로 나누고 본문 영역만 스크롤한다. 인쇄할 때는 다시 펼친다 */}
-      <div className="flex h-dvh flex-col overflow-hidden break-keep bg-paper text-ink print:block print:h-auto print:overflow-visible">
+      {/* 메뉴바는 본문 위에 떠 있고 본문 영역만 스크롤한다. 메뉴바가 본문 스크롤바의 위쪽을 덮어 메뉴바 옆에는 스크롤바가 보이지 않는다.
+          인쇄할 때는 다시 펼친다 */}
+      <div className="relative h-dvh overflow-hidden break-keep bg-paper text-ink print:h-auto print:overflow-visible">
         {/* Tab을 처음 누르면 보이는 바로가기. 본문과 메뉴로 바로 건너뛸 수 있다 */}
         {[
           ['#main', messages.skip],
@@ -36,8 +37,8 @@ export function LayoutShell() {
         ))}
         <SiteHeader />
         {/* relative: 안쪽의 절대 위치 요소가 이 영역 밖으로 새어 문서 전체가 스크롤되지 않게 이 영역을 기준으로 삼는다 */}
-        <div id={PAGE_SCROLL_ID} ref={scrollRef} className="relative min-h-0 flex-1 overflow-y-auto print:overflow-visible">
-          <div className="flex min-h-full flex-col">
+        <div id={PAGE_SCROLL_ID} ref={scrollRef} className="relative h-full overflow-y-auto print:h-auto print:overflow-visible">
+          <div className="flex min-h-full flex-col pt-(--header-h) print:pt-0">
             <main id="main" className="flex-1">
               <Outlet />
             </main>

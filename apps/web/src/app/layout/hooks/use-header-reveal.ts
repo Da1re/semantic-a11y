@@ -1,53 +1,48 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
 import { getPageScroller } from '../models/page-scroller';
 
-// 아래로 읽는 동안은 메뉴바를 접어 본문을 넓게 쓰고, 위로 올리면 다시 보여 준다.
-// 고정 칸(결과 칸·차례)의 높이 계산에 쓰도록 지금 메뉴바가 차지하는 높이를 --header-offset으로,
-// 접을 때 쓸 메뉴바 높이를 늘 --header-h로 문서에 알린다
+// 아래로 읽는 동안은 메뉴바를 위로 밀어 숨기고, 위로 올리면 다시 보여 준다(맨 위 근처에서는 늘 보인다).
+// 메뉴바는 본문 위에 떠 있어서 숨겨도 본문 칸 크기가 그대로라 스크롤 위치가 흔들리지 않는다
 export function useHeaderReveal(headerRef: RefObject<HTMLElement | null>): boolean {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const scroller = getPageScroller();
-    let lastY = scroller.scrollTop;
-    let current = false;
-    let lockUntil = 0;
+    let anchorY = scroller.scrollTop;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = Math.max(scroller.scrollTop, 0);
+      // 손 떨림 같은 작은 움직임(10px 안)에는 방향을 바꾸지 않는다
+      if (y >= 120 && Math.abs(y - anchorY) <= 10) return;
+      setHidden(y >= 120 && y > anchorY);
+      anchorY = y;
+    };
     const onScroll = () => {
-      const y = scroller.scrollTop;
-      const now = performance.now();
-      // 접고 펴는 동안 본문 칸 높이가 바뀌며 스크롤 위치가 저절로 움직이는데, 그걸 사람이 움직인 것으로 읽으면 떨린다
-      if (now < lockUntil) {
-        lastY = y;
-        return;
-      }
-      // 손 떨림 같은 몇 픽셀 움직임에는 반응하지 않고, 맨 위 근처에서는 늘 보인다
-      if (Math.abs(y - lastY) < 6) return;
-      const next = y > 120 && y > lastY;
-      const atBottom = scroller.scrollHeight - scroller.clientHeight - y < 4;
-      lastY = y;
-      // 맨 아래에서 칸이 커져 당겨진 위치는 위로 올린 것으로 치지 않는다
-      if (next === current || (atBottom && !next)) return;
-      current = next;
-      lockUntil = now + 320;
-      setHidden(next);
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
     };
     scroller.addEventListener('scroll', onScroll, { passive: true });
     return () => scroller.removeEventListener('scroll', onScroll);
   }, []);
 
-  useEffect(() => {
+  // 첫 화면을 그리기 전에 메뉴바 높이를 알려야 본문이 메뉴바 밑으로 한 번 숨었다 내려오지 않는다
+  useLayoutEffect(() => {
     const header = headerRef.current;
     if (!header) return;
     const root = document.documentElement;
-    const apply = () => {
-      root.style.setProperty('--header-h', `${header.offsetHeight}px`);
-      root.style.setProperty('--header-offset', hidden ? '0px' : `${header.offsetHeight}px`);
-    };
+    const apply = () => root.style.setProperty('--header-h', `${header.offsetHeight}px`);
     apply();
     const observer = new ResizeObserver(apply);
     observer.observe(header);
     return () => observer.disconnect();
-  }, [headerRef, hidden]);
+  }, [headerRef]);
+
+  // 결과 칸·차례 같은 고정 칸이 떠 있는 메뉴바에 가리지 않게 지금 메뉴바가 차지하는 높이를 알린다
+  useEffect(() => {
+    document.documentElement.style.setProperty('--header-offset', hidden ? '0px' : 'var(--header-h)');
+  }, [hidden]);
 
   return hidden;
 }

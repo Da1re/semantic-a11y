@@ -43,7 +43,7 @@ export function StartPage() {
       <StartHeader />
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,46em)_16rem] lg:gap-12">
         {/* 폰에서 차례가 본문보다 먼저 보이고 읽히도록 앞에 두고, 넓은 화면에서만 오른쪽으로 보낸다 */}
-        <div className="lg:sticky lg:top-6 lg:order-last lg:self-start">
+        <div className="lg:sticky lg:top-[calc(var(--header-offset,0px)+1.5rem)] lg:order-last lg:self-start lg:transition-[top] lg:duration-300 motion-reduce:transition-none">
           <PageToc items={sections} />
         </div>
         <div className="min-w-0 space-y-14">
