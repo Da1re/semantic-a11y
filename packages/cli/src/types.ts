@@ -16,6 +16,8 @@ export interface CliOptions {
   outDir: string;
   /** 디자인 PDF 보고서(report.pdf)도 쓸지 */
   pdf: boolean;
+  /** 검사 전에 보이는 크롬 창을 띄워 사람이 직접 로그인할지. 비밀번호는 도구를 거치지 않는다 */
+  login: boolean;
   expect?: string;
 }
 

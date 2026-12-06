@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import type { ExpectedLabel } from '@semantic-a11y/core';
 import type { Browser } from 'playwright-core';
-import { launchBrowser } from '../browser';
+import { launchBrowser, rememberLogin, waitForLogin } from '../browser';
 import { printAccuracy, printSummary, toExitCode, writePdfReport, writeReports } from '../output';
 import { CliError, type CliOptions, type PageResult } from '../types';
 import { createCliJudge } from './create-cli-judge';
@@ -42,6 +42,12 @@ async function report(browser: Browser, results: PageResult[], options: CliOptio
   return toExitCode(results, options.strict);
 }
 
+// 로그인 창은 검사 브라우저와 따로 띄운다. 검사 창까지 화면에 뜨면 페이지마다 창이 번쩍인다
+async function prepareLogin(browser: Browser, startUrl: string, login: boolean): Promise<void> {
+  if (!login) return;
+  rememberLogin(browser, await waitForLogin(startUrl));
+}
+
 export async function runCheck(options: CliOptions): Promise<0 | 1 | 2> {
   const browser = await launchBrowser();
   const input = await resolveInput(options.input).catch(async (error: unknown) => {
@@ -49,6 +55,7 @@ export async function runCheck(options: CliOptions): Promise<0 | 1 | 2> {
     throw error;
   });
   try {
+    await prepareLogin(browser, input.startUrl, options.login);
     const results = await runSite({ browser, options, judge: createCliJudge(options) }, input);
     return await report(browser, results, options);
   } finally {
