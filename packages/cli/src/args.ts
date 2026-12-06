@@ -8,6 +8,7 @@ const OPTIONS = {
   viewport: { type: 'string' },
   'no-keyboard': { type: 'boolean' },
   'no-pdf': { type: 'boolean' },
+  login: { type: 'boolean' },
   exclude: { type: 'string', multiple: true },
   judge: { type: 'string' },
   model: { type: 'string' },
@@ -81,6 +82,7 @@ export function defaultOptions(input: string): CliOptions {
     locale: 'ko',
     outDir: '.semantic-a11y',
     pdf: true,
+    login: false,
   };
 }
 
@@ -106,6 +108,7 @@ export function parseCliArgs(argv: string[]): ParsedArgs {
       locale: toLocale(values.lang),
       outDir: values.out ?? base.outDir,
       pdf: !values['no-pdf'],
+      login: values.login ?? base.login,
       expect: values.expect,
     },
   };

@@ -11,6 +11,7 @@ export const HELP_TEXT = `semantic-a11y — 규칙 엔진이 통과시킨 접근
   --viewport pc,mobile   키보드 검사 화면 폭(pc 1440×900, mobile 390×844)
   --no-keyboard          키보드 검사를 끕니다
   --exclude <선택자>     검사에서 뺄 영역(여러 번 쓸 수 있습니다)
+  --login                검사 전에 크롬 창을 띄웁니다. 직접 로그인하고 Enter를 누르면 로그인한 화면을 검사합니다(터미널에서만)
   --judge none|api       AI 판정. 기본은 ANTHROPIC_API_KEY가 있으면 api, 없으면 none
   --model <id>           AI 판정 모델(기본 claude-sonnet-5-5)
   --max-candidates 300   페이지당 AI 판정 상한(비용)
