@@ -1,11 +1,6 @@
 # semantic-a11y — 작업 가이드
 
-AI 코딩 에이전트와 사람이 이 레포에서 작업할 때 따르는 규칙이다. 결정의 배경은 아래 문서에 있다.
-
-- 프로젝트 허브(현황·결정 로그·다음 할 일): https://claude.ai/code/artifact/8d186f8c-8c57-4749-800d-05ea9aacf9df
-- 1단계 설계(플레이그라운드): https://claude.ai/code/artifact/e716fb75-8072-4768-beb6-619afa8a9ed9
-- 세션 기록: `docs/history/YYYY-MM-DD.md`, 조사 노트: `docs/research/`
-- **새 세션은 `docs/handoff.md`(인수인계: 현재 상태·결정·할 일)부터 읽는다**
+AI 코딩 에이전트와 사람이 이 레포에서 작업할 때 따르는 규칙이다.
 
 ## 프로젝트 한 줄
 
@@ -98,7 +93,3 @@ apps/web/src/
 ## 완료 보고 전 자가 점검
 
 `pnpm typecheck`·`pnpm lint` 실행 후, 바꾼 파일을 다시 읽고 확인한다: 제어문 중첩 0건 / 중첩 삼항 0건 / 120줄 초과 없음 / props drilling 0건 / 1~2곳짜리 상수 없음 / 전역 파일 무단 수정 없음 / 요청 범위 밖 수정 없음.
-
-## 세션 기록
-
-작업 세션이 끝나면 `docs/history/YYYY-MM-DD.md`에 한 일·결정·다음 할 일을 남기고, 허브 문서의 결정 로그와 다음 할 일을 갱신한다.
