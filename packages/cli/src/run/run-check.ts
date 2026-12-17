@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
-import type { ExpectedLabel } from '@semantic-a11y/core';
+import type { ExpectedLabel, ReportLocale } from '@semantic-a11y/core';
 import type { Browser } from 'playwright-core';
 import { launchBrowser, rememberLogin, waitForLogin } from '../browser';
 import { printAccuracy, printSummary, toExitCode, writePdfReport, writeReports } from '../output';
@@ -33,12 +33,20 @@ async function writePdf(browser: Browser, results: PageResult[], options: CliOpt
     .catch(() => 'failed' as const);
 }
 
+// CI 로그나 코딩 AI가 읽는 출력에는 볼 사람이 없어서, 사람이 터미널에서 직접 돌렸을 때만 의견 창구를 알린다
+function printFeedback(locale: ReportLocale): void {
+  if (!process.stdout.isTTY || process.env.CI) return;
+  const ask = locale === 'ko' ? '결과가 이상하거나 불편했나요? 알려 주세요' : 'Results look wrong, or something got in your way? Let me know';
+  process.stdout.write(`\n${ask}: https://github.com/Da1re/semantic-a11y/issues/new/choose\n`);
+}
+
 async function report(browser: Browser, results: PageResult[], options: CliOptions): Promise<0 | 1 | 2> {
   const generatedAt = new Date();
   const runDir = await writeReports(results, { outDir: options.outDir, locale: options.locale, generatedAt });
   const pdf = await writePdf(browser, results, options, runDir, generatedAt);
   process.stdout.write(printSummary(results, options.locale, runDir, pdf));
   if (options.expect) process.stdout.write(printAccuracy(results, await readExpected(options.expect)));
+  printFeedback(options.locale);
   return toExitCode(results, options.strict);
 }
 

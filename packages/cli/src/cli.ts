@@ -7,7 +7,7 @@ import { CliError } from './types';
 function toMessage(error: unknown): string {
   if (error instanceof CliError) return error.message;
   const detail = error instanceof Error ? error.message : String(error);
-  return `예상하지 못한 오류로 멈췄습니다: ${detail}`;
+  return `예상하지 못한 오류로 멈췄습니다: ${detail}\n내부 주소는 지우고 이 메시지를 이슈로 알려 주세요: https://github.com/Da1re/semantic-a11y/issues/new/choose`;
 }
 
 async function main(argv: string[]): Promise<number> {
