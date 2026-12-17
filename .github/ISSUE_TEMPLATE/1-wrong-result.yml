@@ -1,0 +1,53 @@
+name: 검사 결과가 이상해요
+description: 잘못 잡았거나, 놓쳤거나, 설명·수정 코드가 이상할 때
+title: '[검사 결과] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        알려 주셔서 고마워요. 여기는 **누구나 볼 수 있는 공개 페이지**예요.
+        회사 화면, 내부 주소, 개인정보는 지우고 문제가 되는 부분만 비슷하게 바꿔서 적어 주세요. English is fine, too.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 무엇이 이상했나요?
+      options:
+        - 문제가 아닌데 위반이라고 했어요
+        - 문제인데 잡지 못했어요
+        - 위반은 맞는데 설명이나 수정 코드가 이상해요
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: 문제가 된 HTML
+      description: 그 요소와 바로 바깥 요소까지만 있으면 충분해요.
+      placeholder: <a href="/notice"><img src="notice.png" alt="이미지"></a>
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 도구는 뭐라고 했고, 원래는 어떻게 나와야 하나요?
+      description: 리포트에 적힌 판정 출처(규칙·AI·키보드)와 검사 항목 번호도 적어 주시면 원인을 찾기 쉬워요.
+      placeholder: 위반 없음으로 나왔는데, alt가 "이미지"라서 어디로 가는 링크인지 알 수 없어요.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: 어디서 썼나요?
+      options:
+        - 웹 체험하기
+        - CLI (npx)
+        - 코딩 AI에 연결해서 (MCP)
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 올리기 전에 확인해 주세요
+      options:
+        - label: 회사 화면, 내부 주소, 개인정보가 없거나 지웠어요.
+          required: true
