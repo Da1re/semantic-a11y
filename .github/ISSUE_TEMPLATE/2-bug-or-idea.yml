@@ -1,0 +1,36 @@
+name: 오류 신고 · 의견
+description: 실행이 안 되거나, 있으면 좋겠는 기능이 있을 때
+title: '[오류·의견] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        한 줄만 적어도 괜찮아요. 여기는 **누구나 볼 수 있는 공개 페이지**라서 회사 화면, 내부 주소, 개인정보는 지우고 올려 주세요. English is fine, too.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 어떤 이야기인가요?
+      options:
+        - 오류가 났어요
+        - 이런 기능이 있으면 좋겠어요
+        - 그 밖의 의견
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 내용
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 실행한 명령과 오류 메시지 (오류일 때만)
+      description: 내부 주소는 example.com처럼 바꿔 주세요.
+      placeholder: npx @dalre/semantic-a11y http://localhost:5173
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: 사용 환경 (오류일 때만)
+      placeholder: macOS, Node 22
